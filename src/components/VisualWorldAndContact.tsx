@@ -84,10 +84,10 @@ export function VisualWorldAndContact({
 
   return (
     <>
-      {/* PROJE BAŞLAT / İLETİŞİM (Dark Smoked Luxury Surface, Direct Working WhatsApp Flow) */}
+      {/* PROJE BAŞLAT / İLETİŞİM (Deep Dark Plum Luxury Surface, Direct Working WhatsApp Flow) */}
       <section
         id="contact"
-        className="bg-[#141519] text-[#F2EFE9] py-16 lg:py-24 border-t border-white/10"
+        className="bg-[#180923] text-[#FAF6EE] py-16 lg:py-24 border-t border-white/10"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-5 flex flex-col justify-between space-y-10">
@@ -98,7 +98,7 @@ export function VisualWorldAndContact({
               <h2 className="font-editorial text-4xl sm:text-5xl font-normal tracking-tight">
                 {t.contact.title}
               </h2>
-              <p className="mt-4 text-sm sm:text-base text-[#D4CFC6]/75 leading-relaxed max-w-md">
+              <p className="mt-4 text-sm sm:text-base text-[#EADFF2]/75 leading-relaxed max-w-md">
                 {t.contact.subtitle}
               </p>
             </div>
@@ -227,10 +227,10 @@ export function VisualWorldAndContact({
                     id="contact-type"
                     value={projectType}
                     onChange={(e) => setProjectType(e.target.value)}
-                    className="w-full px-0 py-2.5 bg-[#141519] border-b border-white/20 text-sm text-[#F2EFE9] focus:outline-none focus:border-[#B81D2B]"
+                    className="w-full px-0 py-2.5 bg-[#180923] border-b border-white/20 text-sm text-[#FAF6EE] focus:outline-none focus:border-[#B81D2B]"
                   >
                     {t.contact.projectTypes.map((type) => (
-                      <option key={type} value={type} className="bg-[#16171C]">
+                      <option key={type} value={type} className="bg-[#1E0C2A]">
                         {type}
                       </option>
                     ))}
@@ -240,7 +240,7 @@ export function VisualWorldAndContact({
                 <div>
                   <label
                     htmlFor="contact-lang"
-                    className="block text-[10px] tracking-[0.18em] uppercase text-[#D4CFC6]/60 mb-2"
+                    className="block text-[10px] tracking-[0.18em] uppercase text-[#EADFF2]/60 mb-2"
                   >
                     {t.contact.preferredLangLabel}
                   </label>
@@ -248,13 +248,13 @@ export function VisualWorldAndContact({
                     id="contact-lang"
                     value={preferredLanguage}
                     onChange={(e) => setPreferredLanguage(e.target.value)}
-                    className="w-full px-0 py-2.5 bg-[#141519] border-b border-white/20 text-sm text-[#F2EFE9] focus:outline-none focus:border-[#B81D2B]"
+                    className="w-full px-0 py-2.5 bg-[#180923] border-b border-white/20 text-sm text-[#FAF6EE] focus:outline-none focus:border-[#B81D2B]"
                   >
                     {SUPPORTED_LOCALES.map((loc) => (
                       <option
                         key={loc}
                         value={LOCALE_META[loc].nativeName}
-                        className="bg-[#16171C]"
+                        className="bg-[#1E0C2A]"
                       >
                         {LOCALE_META[loc].nativeName}
                       </option>
@@ -303,8 +303,8 @@ export function VisualWorldAndContact({
         </div>
       </section>
 
-      {/* DARK SMOKED LUXURY FOOTER — Exact Ref 1 EN EDITIONS wordmark, clean minimal bottom-right EN EDITIONS BY EDA + short bio */}
-      <footer className="bg-[#0E0F13] text-[#F2EFE9] border-t border-white/10 pt-16 pb-12">
+      {/* DEEP PLUM LUXURY FOOTER — Exact Ref 1 EN EDITIONS wordmark, clean minimal bottom-right EN EDITIONS BY EDA + short bio */}
+      <footer className="bg-[#11061A] text-[#FAF6EE] border-t border-white/10 pt-16 pb-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-white/10 items-start">
             {/* Prominent Exact Reference 1 Typography Logo */}

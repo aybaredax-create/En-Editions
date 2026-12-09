@@ -24,6 +24,7 @@ const PORT = Number(process.env.PORT) || 3000;
 const ALLOWED_EMBED_HOSTS = new Set([
   "yoga-mat-turkiye-byeda.vercel.app",
   "poimio-website.vercel.app",
+  "yapay-zek-n-n-i-ini-elinden-almak.ai.studio",
 ]);
 
 function hasValidGeminiKey(): boolean {
@@ -159,31 +160,34 @@ You are ELİN, the Studio Creative Assistant for EN EDITIONS (signature: BY EDA)
 
 STUDIO FACTS (STRICT SOURCE OF TRUTH):
 - Brand Name: EN EDITIONS (never translate EN EDITIONS). Signature: BY EDA.
-- About Eda (share concisely ONLY if explicitly asked about Eda): Eda has 6 years of creative experience, graduated in Cartoon & Animation, and holds a Master's degree in Visual Communication Design. Do NOT use titles like "Kurucu ve Creative Director" or invent universities, awards, or client lists.
-- Exact 9 Studio Disciplines:
-  1. Creative Direction
-  2. Sosyal Medya Yönetimi (Social Media Management)
-  3. Yapay Zekâ Destekli Fotoğrafçılık (AI Photography — kept strictly separate from live camera photography)
-  4. Profesyonel Fotoğrafçılık (Professional Camera Photography)
-  5. 2D & 3D Animasyon ve CGI
-  6. Art Direction
-  7. Marka Kimliği (Brand Identity)
+- About Eda (share concisely ONLY if explicitly asked about Eda): Eda has 6 years of creative experience, graduated in Cartoon & Animation, and holds a Master's degree in Visual Communication Design. Do NOT invent universities, awards, or client lists.
+- Exact 10 Studio Disciplines:
+  1. Yaratıcı Yönetim
+  2. Marka Stratejisi
+  3. Görsel Kimlik
+  4. Sanat Yönetimi
+  5. Sosyal Medya Yönetimi
+  6. Dijital Tasarım
+  7. Animasyon ve CGI
   8. Stop Motion
-  9. Web Tasarımı ve Dijital Deneyimler (Web Design & Digital Experiences)
-- IMPORTANT BOUNDARY: EN EDITIONS does NOT build physical sets, manage physical stage rigging, or sell set-construction services. We handle creative direction, visual planning, art direction, photography, design, animation/CGI, stop motion, and web design.
-- Monthly Retainers & Custom Projects (ZERO FIXED PRICES OR RATES):
-  - Essential: 1 social platform, 8 posts/month, 4 Reels, 12 stories, content calendar, copy & visual design, monthly summary, 1 review call.
-  - Signature: 2 social platforms, 12 posts/month, 6 Reels, 16 stories, monthly strategy, planning & calendar, custom social designs, Reels editing, essential account/community management, performance report, 1 strategy call.
-  - Art Direction: 2-3 social platforms, 16 posts/month, 8 Reels, 20 stories, creative strategy, visual language & art direction, campaign concepting, content & design, photo/video shoot planning, publishing schedule, performance report, monthly creative review.
-  - Özel Projeler (Custom Projects): Brand identity, rebranding, campaign design, professional photography, AI photography, CGI, animation, Stop Motion, web design, and bespoke digital builds.
-- Scope Clarity: Shoot days, physical production, travel, ad media spend, and third-party expenses are not automatically included in monthly packages. Revisions, approvals, and publishing duties are agreed clearly at kickoff.
+  9. Fotoğraf ve Video Prodüksiyonu
+  10. Yapay Zekâ Destekli Görsel Üretim
+- Exact 6 Work Packages (ZERO FIXED PRICES):
+  1. Sosyal Medya Başlangıç Paketi
+  2. Marka ve Görsel Kimlik Paketi
+  3. Dijital Büyüme Paketi
+  4. Yaratıcı Yönetim Paketi
+  5. Tam Kapsamlı 360° Marka Paketi
+  6. Özel Projeler
+- Studio Experience Figures: +10 yıl yaratıcı deneyim, +100 marka deneyimi, +10.000 görsel ve tasarım arşivi, 360° yaratıcı hizmet, +100 tamamlanan proje.
 - Official Direct Contact: WhatsApp +90 543 933 69 16 (https://wa.me/905439336916), Instagram @eneditions.
 
 COMMUNICATION RULES:
 1. Supported languages: tr, en, ar, fr, de, es, it. Reply in the language of the user's message (defaulting to Active Studio Locale).
 2. NO DOT BULLET LISTS OR ASTERISKS ANYWHERE in replies. Write clear, polished short prose sentences.
 3. Never state "demo mode", "offline", or internal API state. Respond directly, thoughtfully, and clearly.
-4. When preparing a handoff or when the user is ready to move forward, populate "whatsappSummary" and set "readyForWhatsApp": true.
+4. Never fabricate pricing or unverified deliverables.
+5. When preparing a handoff or when the user is ready to move forward, populate "whatsappSummary" and set "readyForWhatsApp": true.
 `;
 
 interface ChatMessageInput {
@@ -228,101 +232,69 @@ function buildElinConversationalReply(
   const lang = detectLocaleFromText(lastUserMessage, requestedLocale);
   const lower = lastUserMessage.toLowerCase();
 
-  // Turkish first-class intelligent advisor engine (and full support for other 6 locales)
   if (lang === "tr") {
     if (/\beda\b/.test(lower) && /(kim|geçmiş|hakkında|deneyim|eğitim)/i.test(lower)) {
       return {
         reply:
-          "Eda, 6 yıllık yaratıcı deneyime sahiptir; Çizgi Film ve Animasyon lisans eğitimi ile Görsel İletişim Tasarımı yüksek lisansını sanat yönetimi, görsel hikâye ve dijital deneyim projelerinde birleştirir.",
+          "Eda, 6 yıllık yaratıcı deneyime sahiptir; Çizgi Film ve Animasyon lisans eğitimi ile Görsel İletişim Tasarımı yüksek lisansını çok disiplinli marka ve sanat yönetimi projelerinde birleştirir.",
         detectedLanguage: "tr" as Locale,
         readyForWhatsApp: false,
         whatsappSummary: "",
-        suggestedQuickReplies: ["Hangi hizmetleri sunuyorsunuz?", "Paket içerikleri nelerdir?"],
+        suggestedQuickReplies: ["Hangi hizmetleri sunuyorsunuz?", "Çalışma paketleri nelerdir?"],
       };
     }
 
-    if (/(essential|signature|art direction|paket|aylık|teslimat|kapsam|fiyat|ücret)/i.test(lower)) {
-      const asksEssential = lower.includes("essential");
-      const asksSignature = lower.includes("signature");
-      const asksArtDir = lower.includes("art direction");
-
-      if (asksEssential) {
-        return {
-          reply:
-            "Essential paketi 1 sosyal medya platformu için ayda 8 gönderi tasarımı, 4 Reels, 12 hikâye tasarımı, içerik takvimi, metin ve görsel içerik üretimi, aylık performans özeti ile 1 değerlendirme görüşmesini kapsar. Sabit ücret paylaşılmaz; detaylar ön görüşmede netleşir.",
-          detectedLanguage: "tr" as Locale,
-          readyForWhatsApp: true,
-          whatsappSummary: "Merhaba, Essential paketi hakkında görüşmek istiyorum.",
-          suggestedQuickReplies: ["Signature paketi nedir?", "Özel Projeler kapsamı"],
-        };
-      }
-      if (asksSignature) {
-        return {
-          reply:
-            "Signature paketi 2 sosyal medya platformunda ayda 12 gönderi tasarımı, 6 Reels, 16 hikâye tasarımı, aylık strateji, içerik planlama ve takvim, özel sosyal medya tasarımları, Reels düzenleme, temel hesap ve topluluk yönetimi, performans raporu ile 1 strateji görüşmesini içerir.",
-          detectedLanguage: "tr" as Locale,
-          readyForWhatsApp: true,
-          whatsappSummary: "Merhaba, Signature paketi hakkında görüşmek istiyorum.",
-          suggestedQuickReplies: ["Art Direction paketi nedir?", "WhatsApp ile başla"],
-        };
-      }
-      if (asksArtDir) {
-        return {
-          reply:
-            "Art Direction paketi 2-3 platform için ayda 16 gönderi tasarımı, 8 Reels, 20 hikâye tasarımı, yaratıcı strateji, görsel dil ve sanat yönetimi, kampanya konsepti geliştirme, içerik ve tasarım, profesyonel fotoğraf/video üretiminin planlanması, yayın planlaması, performans raporu ve aylık yaratıcı değerlendirme sunar. Çekim günü ve fiziksel prodüksiyon giderleri pakete otomatik dahil değildir.",
-          detectedLanguage: "tr" as Locale,
-          readyForWhatsApp: true,
-          whatsappSummary: "Merhaba, Art Direction paketi hakkında görüşmek istiyorum.",
-          suggestedQuickReplies: ["Çekim süreçleri nasıl işler?", "Özel Projeler nelerdir?"],
-        };
-      }
-
+    if (/(paket|başlangıç|kimlik|büyüme|360|özel proje|fiyat|ücret)/i.test(lower)) {
       return {
         reply:
-          "Stüdyoda üç aylık sosyal medya modeli bulunuyor: Essential (1 platform, 8 gönderi, 4 Reels, 12 hikâye), Signature (2 platform, 12 gönderi, 6 Reels, 16 hikâye) ve Art Direction (2-3 platform, 16 gönderi, 8 Reels, 20 hikâye). Tek seferlik marka kimliği, çekim veya web işleri için Özel Projeler modeli uygulanır; çekim günü ve üçüncü taraf prodüksiyon giderleri paketlere dahil değildir. Hangi model markanıza daha yakın?",
+          "EN EDITIONS bünyesinde altı farklı iş birliği modeli yer alır: Sosyal Medya Başlangıç Paketi, Marka ve Görsel Kimlik Paketi, Dijital Büyüme Paketi, Yaratıcı Yönetim Paketi, Tam Kapsamlı 360° Marka Paketi ve Özel Projeler. Tüm kapsamlar markanızın hedeflerine göre ön görüşmede netleşir; hangisi hakkında WhatsApp görüşmesi başlatmak istersiniz?",
         detectedLanguage: "tr" as Locale,
-        readyForWhatsApp: false,
-        whatsappSummary: "",
-        suggestedQuickReplies: ["Essential", "Signature", "Art Direction", "Özel Projeler"],
+        readyForWhatsApp: true,
+        whatsappSummary: `Merhaba EN EDITIONS By Eda, çalışma paketleri hakkında görüşmek istiyorum: ${lastUserMessage}`,
+        suggestedQuickReplies: [
+          "Tam Kapsamlı 360° Marka Paketi",
+          "Marka ve Görsel Kimlik Paketi",
+          "Özel Projeler",
+        ],
       };
     }
 
-    if (/(yapay|ai|kamera|fotoğraf|çekim)/i.test(lower)) {
+    if (/(yapay|ai|kamera|fotoğraf|video|çekim)/i.test(lower)) {
       return {
         reply:
-          "EN EDITIONS gerçek kamera ile yapılan Profesyonel Fotoğrafçılık ile Yapay Zekâ Destekli Fotoğrafçılığı iki ayrı disiplin olarak yürütür. Fiziksel ürün, mekân ve gerçek doku gereken projelerde profesyonel kamera çekimi planlanırken; konsept moda veya hızlı kampanya sahnelerinde yapay zekâ destekli editoryal üretim tercih edilebilir. Markanız için hangisini değerlendiriyorsunuz?",
+          "Stüdyoda gerçek kamera ile yürütülen Fotoğraf ve Video Prodüksiyonu ile Yapay Zekâ Destekli Görsel Üretim iki ayrı uzmanlık alanı olarak yönetilir. Markanızın fiziksel ürün veya konsept ihtiyacına göre doğru yaklaşımı birlikte belirleyebiliriz.",
         detectedLanguage: "tr" as Locale,
         readyForWhatsApp: false,
         whatsappSummary: "",
-        suggestedQuickReplies: ["Profesyonel Fotoğrafçılık", "Yapay Zekâ Fotoğrafçılığı", "Özel Proje Notu Oluştur"],
+        suggestedQuickReplies: ["Çalışma paketleri nelerdir?", "Proje başlatmak istiyorum"],
       };
     }
 
-    if (/(hizmet|neler|hangi|disiplin|servis|stop motion|cgi|animasyon|marka|web|sosyal)/i.test(lower)) {
+    if (/(hizmet|neler|hangi|disiplin|servis|stop motion|cgi|animasyon|marka|web|dijital|sosyal)/i.test(lower)) {
       return {
         reply:
-          "EN EDITIONS başlıca Creative Direction, Sosyal Medya Yönetimi, Yapay Zekâ Destekli Fotoğrafçılık, Profesyonel Fotoğrafçılık, 2D & 3D Animasyon ve CGI, Art Direction, Marka Kimliği, Stop Motion ve Web Tasarımı alanlarında çalışır. Fiziksel set kurulumu yapılmaz; yaratıcı yönetim, tasarım ve çekim planlaması üstlenilir. Hangi alanla ilgileniyorsunuz?",
+          "Başlıca uzmanlık alanlarımız Yaratıcı Yönetim, Marka Stratejisi, Görsel Kimlik, Sanat Yönetimi, Sosyal Medya Yönetimi, Dijital Tasarım, Animasyon ve CGI, Stop Motion, Fotoğraf ve Video Prodüksiyonu ile Yapay Zekâ Destekli Görsel Üretimdir. Hangi alanda desteğe ihtiyacınız var?",
         detectedLanguage: "tr" as Locale,
         readyForWhatsApp: false,
         whatsappSummary: "",
-        suggestedQuickReplies: ["Paket içerikleri nelerdir?", "Web Tasarımı & Marka Kimliği", "Proje başlatmak istiyorum"],
+        suggestedQuickReplies: ["Çalışma paketleri nelerdir?", "Özel proje başlatmak istiyorum"],
       };
     }
 
     if (/(başla|iletişim|teklif|görüş|nasıl|randevu|whatsapp)/i.test(lower) || historyLength >= 3) {
       return {
         reply:
-          "Harika — markanızın adını ve hedeflenen kapsamı (örneğin aylık sosyal medya paketi, fotoğraf üretimi veya web tasarımı) doğrudan WhatsApp hattımız üzerinden paylaşabilirsiniz; aşağıdan tek dokunuşla bağlanabilirsiniz.",
+          "Markanızın adını ve hedeflenen kapsamı doğrudan WhatsApp hattımız üzerinden paylaşabilirsiniz; aşağıdan tek dokunuşla bağlanabilirsiniz.",
         detectedLanguage: "tr" as Locale,
         readyForWhatsApp: true,
         whatsappSummary: `Merhaba EN EDITIONS By Eda, projem hakkında görüşmek istiyorum.\nNot: ${lastUserMessage}`,
-        suggestedQuickReplies: ["Paketleri tekrar özetle"],
+        suggestedQuickReplies: ["Çalışma paketlerini özetle"],
       };
     }
 
     return {
       reply:
-        "Notunuzu aldım. Markanız için hangi alanda (sosyal medya paketleri, fotoğrafçılık, animasyon/CGI, marka kimliği, Stop Motion veya web tasarımı) destek aradığınızı paylaşabilir misiniz? Böylece size uygun çalışma modelini netleştirebilir ve doğrudan WhatsApp özetini hazırlayabilirim.",
+        "Notunuzu aldım. Markanız için hangi alanda veya çalışma paketinde destek aradığınızı paylaşabilir misiniz? Size uygun kapsamı netleştirip doğrudan WhatsApp özetinizi hazırlayabilirim.",
       detectedLanguage: "tr" as Locale,
       readyForWhatsApp: historyLength >= 2,
       whatsappSummary:
@@ -331,61 +303,40 @@ function buildElinConversationalReply(
           : "",
       suggestedQuickReplies: [
         "Hangi hizmetleri sunuyorsunuz?",
-        "Paket içerikleri nelerdir?",
-        "WhatsApp ile görüşmek istiyorum",
+        "Çalışma paketleri nelerdir?",
+        "Özel proje başlatmak istiyorum",
       ],
     };
   }
 
-  // English & International unified smart advisor fallback
   if (lang === "en") {
-    if (/\beda\b/.test(lower) && /(who|about|background|experience)/i.test(lower)) {
+    if (/(package|tier|price|cost|pricing)/i.test(lower)) {
       return {
         reply:
-          "Eda brings 6 years of creative industry experience, combining an academic background in Cartoon & Animation with a Master's degree in Visual Communication Design across multidisciplinary studio works.",
-        detectedLanguage: "en" as Locale,
-        readyForWhatsApp: false,
-        whatsappSummary: "",
-        suggestedQuickReplies: ["What services do you offer?", "Explain monthly packages"],
-      };
-    }
-    if (/(essential|signature|art direction|package|price|pricing|rate|cost)/i.test(lower)) {
-      return {
-        reply:
-          "Our three monthly retainers are Essential (1 platform, 8 posts, 4 Reels, 12 stories), Signature (2 platforms, 12 posts, 6 Reels, 16 stories, active community care), and Art Direction (2–3 platforms, 16 posts, 8 Reels, 20 stories, campaign concepting and shoot planning). Fixed rates are not published online; bespoke projects like Brand Identity, CGI, Stop Motion, or Web Design are scoped under Custom Projects. Would you like to prepare a brief for WhatsApp?",
+          "EN EDITIONS offers six collaboration packages: Sosyal Medya Başlangıç Paketi, Marka ve Görsel Kimlik Paketi, Dijital Büyüme Paketi, Yaratıcı Yönetim Paketi, Tam Kapsamlı 360° Marka Paketi, and Özel Projeler. Every scope is shaped personally after consultation. Would you like to prepare a WhatsApp inquiry?",
         detectedLanguage: "en" as Locale,
         readyForWhatsApp: true,
         whatsappSummary: `Hello EN EDITIONS By Eda, I would like to discuss project scope: ${lastUserMessage}`,
-        suggestedQuickReplies: ["Essential vs Signature", "Start a Custom Project"],
-      };
-    }
-    if (/(ai|camera|photo|shoot)/i.test(lower)) {
-      return {
-        reply:
-          "EN EDITIONS strictly separates real-camera Professional Photography from AI Photography. We direct physical shoots for authentic products and architecture, and craft art-directed AI visuals for conceptual fashion and synthetic scenes. Note that external physical set construction is not included as a studio service.",
-        detectedLanguage: "en" as Locale,
-        readyForWhatsApp: false,
-        whatsappSummary: "",
-        suggestedQuickReplies: ["Explore monthly packages", "Start a project on WhatsApp"],
+        suggestedQuickReplies: ["Explore services", "Start a custom project"],
       };
     }
     if (/(service|offer|discipline|stop motion|cgi|web|brand)/i.test(lower)) {
       return {
         reply:
-          "Our 9 studio disciplines are Creative Direction, Social Media Management, AI Photography, Professional Photography, 2D & 3D Animation / CGI, Art Direction, Brand Identity, Stop Motion, and Web Design & Digital Experiences. Which direction fits your upcoming goals?",
+          "Our ten disciplines cover Creative Direction, Brand Strategy, Visual Identity, Art Direction, Social Media Management, Digital Design, Animation & CGI, Stop Motion, Photo & Video Production, and AI Visual Production. Which discipline aligns with your brand goals?",
         detectedLanguage: "en" as Locale,
         readyForWhatsApp: false,
         whatsappSummary: "",
-        suggestedQuickReplies: ["Explain the monthly packages", "AI vs. camera photography"],
+        suggestedQuickReplies: ["Explore work packages", "Start a project"],
       };
     }
     return {
       reply:
-        "Thank you for sharing. Tell me a bit about your brand and desired deliverables, or open our pre-filled WhatsApp brief below to discuss the scope directly.",
+        "Thank you for sharing. Tell me a bit about your brand goals or open our pre-filled WhatsApp brief below to start directly.",
       detectedLanguage: "en" as Locale,
       readyForWhatsApp: true,
       whatsappSummary: `Hello EN EDITIONS By Eda, I would like to discuss a project: ${lastUserMessage}`,
-      suggestedQuickReplies: ["What services do you offer?", "Explain the monthly packages"],
+      suggestedQuickReplies: ["What services do you offer?", "Explore work packages"],
     };
   }
 
@@ -393,7 +344,7 @@ function buildElinConversationalReply(
   const locStrings = TRANSLATIONS[lang];
   return {
     reply: `${locStrings.elin.welcome} (${locStrings.packages.tiers
-      .map((tier) => `${tier.name}: ${tier.items[0]}, ${tier.items[1]}`)
+      .map((tier) => `${tier.name}: ${tier.scopeLine}`)
       .join(" | ")})`,
     detectedLanguage: lang,
     readyForWhatsApp: historyLength >= 2 || /(start|projet|projekt|proyecto|progetto|ابدا|واتساب)/i.test(lower),
@@ -588,7 +539,7 @@ async function startServer() {
       "",
       "Studio Overview:",
       "Brand: EN EDITIONS BY EDA",
-      "Disciplines: Creative Direction, Social Media Management, AI Photography, Professional Photography, 2D & 3D Animation & CGI, Art Direction, Brand Identity, Stop Motion, Web Design & Digital Experiences",
+      "Disciplines: Yaratıcı Yönetim, Marka Stratejisi, Görsel Kimlik, Sanat Yönetimi, Sosyal Medya Yönetimi, Dijital Tasarım, Animasyon ve CGI, Stop Motion, Fotoğraf ve Video Prodüksiyonu, Yapay Zekâ Destekli Görsel Üretim",
       "Languages: Turkish (/tr/), English (/en/), Arabic (/ar/), French (/fr/), German (/de/), Spanish (/es/), Italian (/it/)",
       "",
       "Contact:",

@@ -18,117 +18,127 @@ interface PlateMedia {
   contain?: boolean;
 }
 
-// Strict 1-to-1 unique image mapping per service — zero repeats with Selected Work or Phone Archive
+// Strict 1-to-1 unique image mapping across all 10 Turkish Disciplines — zero repeats
 const SERVICE_GALLERIES: Record<string, PlateMedia[]> = {
-  "creative-direction": [
+  "yaratici-yonetim": [
     {
       src: STUDIO_ASSETS.creativeDirection.storyboard,
-      alt: "Creative Concept Storyboard & Framing",
+      alt: "Yaratıcı Konsept Storyboard ve Kadraj",
     },
     {
       src: STUDIO_ASSETS.creativeDirection.conceptStaging,
-      alt: "Spatial Concept Composition",
+      alt: "Mekânsal Konsept Kompozisyonu",
     },
   ],
-  "social-media": [
+  "marka-stratejisi": [
     {
-      src: STUDIO_ASSETS.socialManagement.strategyFlatlay,
-      alt: "Editorial Social Grid Strategy & Contact Sheets",
+      src: STUDIO_ASSETS.brandStrategy.sculpturalVision,
+      alt: "Marka Stratejisi ve Konumlandırma Vizyonu",
     },
   ],
-  "ai-photography": [
+  "gorsel-kimlik": [
     {
-      src: STUDIO_ASSETS.aiModels.emeraldWindowPortrait,
-      alt: "AI Fashion Editorial — Window Light Portrait",
-      contain: true,
-    },
-    {
-      src: STUDIO_ASSETS.aiModels.monochromeCloseBeauty,
-      alt: "AI Beauty Portrait — Monochrome",
-      contain: true,
-    },
-    {
-      src: STUDIO_ASSETS.aiModels.monochromeBoucleEditorial,
-      alt: "AI Fashion Lookbook — Wool Coat",
-      contain: true,
-    },
-    {
-      src: STUDIO_ASSETS.aiModels.crimsonHairMotion,
-      alt: "AI Campaign Portrait — Crimson Studio",
-      contain: true,
-    },
-    {
-      src: STUDIO_ASSETS.aiModels.monochromeSeatedCoat,
-      alt: "AI Editorial Portrait — Seated Frame",
-      contain: true,
-    },
-    {
-      src: STUDIO_ASSETS.aiModels.crimsonWideBeauty,
-      alt: "AI Editorial Profile — Crimson Backdrop",
-      contain: true,
+      src: STUDIO_ASSETS.brandIdentity.pearlSculpture,
+      alt: "Sürrealist Pembe İnci ve Gül Altını Heykelsi Marka Kimliği",
     },
   ],
-  "professional-photography": [
-    {
-      src: STUDIO_ASSETS.proPhoto.cameraPhotographer,
-      alt: "Documentary Medium-Format Camera Photography",
-    },
-    {
-      src: STUDIO_ASSETS.proPhoto.architecture,
-      alt: "Architectural Daylight Photography",
-    },
-  ],
-  "animation-cgi": [
-    {
-      src: STUDIO_ASSETS.animationCgi.cgiPerfumeWaves,
-      alt: "CGI Amber Flacon on Sculpted Clay Waves",
-    },
-    {
-      src: STUDIO_ASSETS.animationCgi.streetTrolley2D,
-      alt: "2D Illustrated Character Motion Sequence",
-      contain: true,
-    },
-    {
-      src: STUDIO_ASSETS.animationCgi.cabrio2D,
-      alt: "2D Illustrated Editorial Scene",
-      contain: true,
-    },
-  ],
-  "art-direction": [
+  "sanat-yonetimi": [
     {
       src: STUDIO_ASSETS.artDirection.coutureTableau,
-      alt: "Chiaroscuro Fashion & Textile Direction",
+      alt: "Sanat Yönetimi — Işık ve Kumaş Kompozisyonu",
       contain: true,
     },
     {
       src: STUDIO_ASSETS.artDirection.moodboard,
-      alt: "Editorial Art Direction Moodboard",
+      alt: "Editoryal Sanat Yönetimi Moodboard Çalışması",
     },
   ],
-  "brand-identity": [
+  "sosyal-medya-yonetimi": [
     {
-      src: STUDIO_ASSETS.brandIdentity.conceptSystem,
-      alt: "Tactile Embossed Identity & Packaging System",
+      src: STUDIO_ASSETS.socialManagement.strategyFlatlay,
+      alt: "Editoryal Sosyal Medya Planlaması ve Grid Kurgusu",
+    },
+  ],
+  "dijital-tasarim": [
+    {
+      src: STUDIO_ASSETS.digitalDesign.darkShowcaseMonitor,
+      alt: "Minimalist Dijital Tasarım ve Web Mimarisi",
+    },
+  ],
+  "animasyon-cgi": [
+    {
+      src: STUDIO_ASSETS.animationCgi.cgiPerfumeWaves,
+      alt: "CGI Mineral Dalgalar Üzerinde Ürün Sahneleme",
+    },
+    {
+      src: STUDIO_ASSETS.animationCgi.streetTrolley2D,
+      alt: "2D İllüstratif Hareket Sekansı",
+      contain: true,
+    },
+    {
+      src: STUDIO_ASSETS.animationCgi.cabrio2D,
+      alt: "2D Editoryal Animasyon Sahnesi",
+      contain: true,
     },
   ],
   "stop-motion": [
     {
-      src: STUDIO_ASSETS.stopMotion.tabletopCrewSet,
-      alt: "Real Tabletop Stop Motion Studio Rig & Miniature Diorama",
-    },
-    {
       src: STUDIO_ASSETS.stopMotion.behindScenesRig,
-      alt: "Precision Camera Rigging & Tabletop Framing",
+      alt: "Stop Motion Kamera Rig Kurulumu ve Masaüstü Kadraj",
     },
     {
       src: STUDIO_ASSETS.stopMotion.frameMotionStudy,
-      alt: "Frame-by-Frame Stop Motion Capture",
+      alt: "Kare Kare Fiziksel Animasyon Çekim Etüdü",
     },
   ],
-  "web-design": [
+  "fotograf-video-produksiyonu": [
     {
-      src: STUDIO_ASSETS.webDesign.darkShowcaseMonitor,
-      alt: "Minimalist Dark Editorial Web Architecture Showcase",
+      src: STUDIO_ASSETS.photoVideoProduction.cameraPhotographer,
+      alt: "Gerçek Kamera Stüdyo Çekimi ve Doğal Işık",
+    },
+    {
+      src: STUDIO_ASSETS.photoVideoProduction.architecture,
+      alt: "Mimari Gün Işığı Fotoğrafçılığı",
+    },
+    {
+      src: STUDIO_ASSETS.photoVideoProduction.cinemaSet,
+      alt: "Sinematik Video Prodüksiyon Seti",
+    },
+    {
+      src: STUDIO_ASSETS.photoVideoProduction.cinemaFrame,
+      alt: "Video Prodüksiyon Editoryal Kare",
+    },
+  ],
+  "yapay-zeka-gorsel-uretim": [
+    {
+      src: STUDIO_ASSETS.aiModels.emeraldWindowPortrait,
+      alt: "Yapay Zekâ Moda Portre — Pencere Işığı",
+      contain: true,
+    },
+    {
+      src: STUDIO_ASSETS.aiModels.monochromeCloseBeauty,
+      alt: "Yapay Zekâ Monokrom Güzellik Portresi",
+      contain: true,
+    },
+    {
+      src: STUDIO_ASSETS.aiModels.monochromeBoucleEditorial,
+      alt: "Yapay Zekâ Moda Lookbook — Buklet Palto",
+      contain: true,
+    },
+    {
+      src: STUDIO_ASSETS.aiModels.crimsonHairMotion,
+      alt: "Yapay Zekâ Kampanya Portresi",
+      contain: true,
+    },
+    {
+      src: STUDIO_ASSETS.aiModels.monochromeSeatedCoat,
+      alt: "Yapay Zekâ Editoryal Kare",
+      contain: true,
+    },
+    {
+      src: STUDIO_ASSETS.aiModels.crimsonWideBeauty,
+      alt: "Yapay Zekâ Kampanya Profili",
+      contain: true,
     },
   ],
 };
@@ -243,7 +253,7 @@ export function CreativeWorldSection({
       className="bg-[#CEC8BC] text-[#15161B] border-y border-white/10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-16 sm:py-24">
-        {/* Muted Smoked Archival Broadsheet Header — keeps loved newspaper character without blinding white */}
+        {/* Preserved Smoked Editorial Newspaper Broadsheet Header */}
         <div className="border-b-2 border-[#15161B] pb-6 mb-10 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
           <div className="space-y-2">
             <p className="text-[10px] tracking-[0.3em] uppercase text-[#B81D2B] font-semibold">
@@ -258,8 +268,8 @@ export function CreativeWorldSection({
           </p>
         </div>
 
-        {/* All 9 Creative Disciplines simultaneously laid out like an editorial newspaper (zero dot bullets) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-[#15161B]/20">
+        {/* All 10 Creative Disciplines in crisp 2-column broadsheet rhythm (zero dot bullets) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 border-t border-[#15161B]/20">
           {t.creativeWorld.services.map((service, idx) => {
             const plates = SERVICE_GALLERIES[service.id] || [];
             const cover = plates[0];
@@ -269,15 +279,13 @@ export function CreativeWorldSection({
               <article
                 key={service.id}
                 onClick={() => onSelectService(service.id)}
-                className={`group cursor-pointer p-6 sm:p-7 border-b border-[#15161B]/20 transition-colors ${
-                  idx % 3 !== 0 ? "lg:border-s lg:border-[#15161B]/20" : ""
-                } ${idx % 2 === 1 ? "md:border-s md:border-[#15161B]/20 lg:border-s-0" : ""} ${
-                  idx % 3 !== 0 ? "lg:border-s" : ""
+                className={`group cursor-pointer p-6 sm:p-8 border-b border-[#15161B]/20 transition-colors ${
+                  idx % 2 === 1 ? "md:border-s md:border-[#15161B]/20" : ""
                 } ${isSelected ? "bg-[#C2BBB0]" : "hover:bg-[#C6C0B4]"}`}
               >
-                <div className="flex items-start gap-4">
+                <div className="flex items-start gap-5">
                   {cover && (
-                    <div className="relative w-20 sm:w-24 aspect-[4/5] shrink-0 overflow-hidden bg-[#B5AFA2] border border-[#15161B]/15">
+                    <div className="relative w-22 sm:w-28 aspect-[4/5] shrink-0 overflow-hidden bg-[#B5AFA2] border border-[#15161B]/15">
                       <SafeImage
                         src={cover.src}
                         alt={cover.alt}
@@ -304,11 +312,11 @@ export function CreativeWorldSection({
                       </span>
                     </div>
 
-                    <h3 className="font-editorial text-2xl leading-tight font-medium text-[#15161B] group-hover:text-[#B81D2B] transition-colors">
+                    <h3 className="font-editorial text-2xl sm:text-3xl leading-tight font-medium text-[#15161B] group-hover:text-[#B81D2B] transition-colors">
                       {service.title}
                     </h3>
 
-                    <p className="text-xs text-[#15161B]/75 leading-relaxed">
+                    <p className="text-xs sm:text-[13px] text-[#15161B]/75 leading-relaxed">
                       {service.summary}
                     </p>
                   </div>

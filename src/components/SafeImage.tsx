@@ -5,6 +5,7 @@ interface SafeImageProps {
   alt: string;
   className?: string;
   fallbackTitle?: string;
+  loading?: "eager" | "lazy";
 }
 
 export function SafeImage({
@@ -12,6 +13,7 @@ export function SafeImage({
   alt,
   className = "",
   fallbackTitle,
+  loading = "lazy",
 }: SafeImageProps) {
   const [failed, setFailed] = useState(false);
 
@@ -20,7 +22,7 @@ export function SafeImage({
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center bg-[#18171C] text-[#EAE6DC] border border-white/10 p-6 text-center ${className}`}
+        className={`flex flex-col items-center justify-center bg-[#210D2E] text-[#FAF6EE] border border-white/10 p-6 text-center ${className}`}
       >
         <span className="font-editorial text-2xl italic tracking-wide">
           {fallbackTitle || "EN EDITIONS"}
@@ -34,6 +36,8 @@ export function SafeImage({
     <img
       src={src}
       alt={alt}
+      loading={loading}
+      decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className={className}

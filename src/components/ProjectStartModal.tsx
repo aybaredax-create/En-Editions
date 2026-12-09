@@ -18,9 +18,8 @@ export function ProjectStartModal({
   onSelectForContact,
 }: ProjectStartModalProps) {
   const [selectedTierId, setSelectedTierId] = useState<string>(
-    t.packages.tiers[1]?.id || "signature"
+    t.packages.tiers[4]?.id || t.packages.tiers[0]?.id || "ozel-projeler"
   );
-  const [isCustomMode, setIsCustomMode] = useState<boolean>(true);
   const [selectedCategories, setSelectedCategories] = useState<string[]>([
     t.projectModal.categories[0],
   ]);
@@ -48,26 +47,20 @@ export function ProjectStartModal({
     t.packages.tiers.find((tier) => tier.id === selectedTierId) ||
     t.packages.tiers[0];
 
-  const selectionSummary = isCustomMode
-    ? `${t.packages.customTitle}${
-        selectedCategories.length > 0
-          ? ` — ${selectedCategories.join(", ")}`
-          : ""
-      }`
-    : `${activeTier.name} — ${activeTier.items.join(", ")}`;
+  const categoriesSummary =
+    selectedCategories.length > 0 ? selectedCategories.join(", ") : "";
 
-  const whatsappUrl = isCustomMode
-    ? buildWhatsAppUrl(
-        `Merhaba EN EDITIONS By Eda, şu alanlar için proje başlatmak istiyorum: ${
-          selectedCategories.length > 0
-            ? selectedCategories.join(", ")
-            : t.packages.customTitle
-        }.`
-      )
-    : buildWhatsAppUrl(activeTier.whatsappMessage);
+  const selectionSummary = categoriesSummary
+    ? `${activeTier.name} — ${categoriesSummary}\n${activeTier.scopeLine}`
+    : `${activeTier.name} — ${activeTier.scopeLine}`;
+
+  const whatsappUrl = buildWhatsAppUrl(
+    categoriesSummary
+      ? `${activeTier.whatsappMessage} (${categoriesSummary})`
+      : activeTier.whatsappMessage
+  );
 
   const toggleCategory = (cat: string) => {
-    setIsCustomMode(true);
     setSelectedCategories((prev) =>
       prev.includes(cat) ? prev.filter((item) => item !== cat) : [...prev, cat]
     );
@@ -79,21 +72,21 @@ export function ProjectStartModal({
       aria-modal="true"
       aria-label={t.projectModal.title}
       onClick={onClose}
-      className="fixed inset-0 z-50 bg-black/88 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-[#0E0415]/88 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-4xl bg-[#16171C] text-[#F2EFE9] border border-white/15 my-auto overflow-hidden shadow-2xl"
+        className="relative w-full max-w-4xl bg-[#1C0A28] text-[#FAF6EE] border border-white/15 my-auto overflow-hidden shadow-2xl"
       >
-        <div className="px-6 sm:px-10 py-6 border-b border-white/12 flex items-start justify-between gap-4">
+        <div className="px-6 sm:px-10 py-6 border-b border-white/12 flex items-start justify-between gap-4 bg-[#14071E]">
           <div>
             <p className="text-[10px] tracking-[0.28em] text-[#B81D2B] uppercase font-semibold">
               {t.projectModal.kicker}
             </p>
-            <h2 className="font-editorial text-3xl sm:text-4xl mt-1.5 font-normal">
+            <h2 className="font-editorial text-3xl sm:text-4xl mt-1.5 font-normal text-[#FAF6EE]">
               {t.projectModal.title}
             </h2>
-            <p className="text-xs sm:text-sm text-[#D4CFC6]/75 mt-1.5 max-w-xl leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#EADFF2]/75 mt-1.5 max-w-xl leading-relaxed">
               {t.projectModal.subtitle}
             </p>
           </div>
@@ -101,7 +94,7 @@ export function ProjectStartModal({
             type="button"
             onClick={onClose}
             aria-label={t.projectModal.close}
-            className="p-2.5 text-[#F2EFE9]/70 hover:text-white transition-colors cursor-pointer"
+            className="p-2.5 text-[#FAF6EE]/70 hover:text-white transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -114,7 +107,7 @@ export function ProjectStartModal({
             </p>
             <div className="flex flex-wrap gap-x-5 gap-y-2.5 border-b border-white/10 pb-5">
               {t.projectModal.categories.map((cat) => {
-                const active = isCustomMode && selectedCategories.includes(cat);
+                const active = selectedCategories.includes(cat);
                 return (
                   <button
                     key={cat}
@@ -123,8 +116,8 @@ export function ProjectStartModal({
                     aria-pressed={active}
                     className={`text-xs tracking-[0.06em] pb-1 border-b transition-colors cursor-pointer ${
                       active
-                        ? "text-[#F2EFE9] border-[#B81D2B] font-medium"
-                        : "text-[#D4CFC6]/60 border-transparent hover:text-[#F2EFE9]"
+                        ? "text-[#FAF6EE] border-[#B81D2B] font-medium"
+                        : "text-[#EADFF2]/60 border-transparent hover:text-[#FAF6EE]"
                     }`}
                   >
                     {cat}
@@ -135,73 +128,42 @@ export function ProjectStartModal({
           </div>
 
           <div className="space-y-3">
-            <p className="text-[10px] tracking-[0.26em] uppercase text-[#D4CFC6]/55 font-semibold">
+            <p className="text-[10px] tracking-[0.26em] uppercase text-[#EADFF2]/55 font-semibold">
               {t.projectModal.packagesTitle}
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-white/12">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-white/12">
               {t.packages.tiers.map((tier, idx) => {
-                const selected = !isCustomMode && selectedTierId === tier.id;
+                const selected = selectedTierId === tier.id;
                 return (
                   <button
                     key={tier.id}
                     type="button"
-                    onClick={() => {
-                      setIsCustomMode(false);
-                      setSelectedTierId(tier.id);
-                    }}
+                    onClick={() => setSelectedTierId(tier.id)}
+                    aria-pressed={selected}
                     className={`text-start p-5 transition-colors cursor-pointer flex flex-col justify-between gap-3 border-b border-white/12 ${
-                      idx > 0 ? "sm:border-s border-white/12" : ""
-                    } ${
+                      idx % 3 !== 0 ? "lg:border-s" : ""
+                    } ${idx % 2 !== 0 ? "sm:border-s lg:border-s-0" : ""} ${
                       selected
-                        ? "bg-[#1F2128] text-[#F2EFE9] border-t-2 border-t-[#B81D2B]"
-                        : "hover:bg-white/[0.03] text-[#D4CFC6]/85"
+                        ? "bg-[#2A1138] text-[#FAF6EE] border-t-2 border-t-[#B81D2B]"
+                        : "hover:bg-white/[0.04] text-[#EADFF2]/85"
                     }`}
                   >
                     <div>
-                      <span className="block font-editorial text-xl font-normal">
+                      <span className="block font-editorial text-xl font-normal text-[#FAF6EE]">
                         {tier.name}
                       </span>
-                      <span className="block mt-2 text-xs leading-relaxed text-[#D4CFC6]/70">
+                      <span className="block mt-2 text-xs leading-relaxed text-[#EADFF2]/75">
                         {tier.subtitle}
                       </span>
                     </div>
-                    <span className="text-[10px] font-mono-code text-[#B81D2B]">
-                      {tier.items.slice(0, 2).join(" / ")}
+                    <span className="text-[11px] text-[#EADFF2]/60 leading-snug pt-2 border-t border-white/10">
+                      {tier.scopeLine}
                     </span>
                   </button>
                 );
               })}
-
-              <button
-                type="button"
-                onClick={() => setIsCustomMode(true)}
-                className={`text-start p-5 transition-colors cursor-pointer flex flex-col justify-between gap-3 border-b sm:border-s border-white/12 ${
-                  isCustomMode
-                    ? "bg-[#1F2128] text-[#F2EFE9] border-t-2 border-t-[#B81D2B]"
-                    : "hover:bg-white/[0.03] text-[#D4CFC6]/85"
-                }`}
-              >
-                <div>
-                  <span className="block font-editorial text-xl font-normal">
-                    {t.packages.customTitle}
-                  </span>
-                  <span className="block mt-2 text-xs leading-relaxed text-[#D4CFC6]/70">
-                    {t.packages.customDescription}
-                  </span>
-                </div>
-              </button>
             </div>
           </div>
-
-          {!isCustomMode && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-2 text-xs text-[#D4CFC6]/85 pt-2">
-              {activeTier.items.map((line) => (
-                <p key={line} className="border-b border-white/10 pb-2">
-                  {line}
-                </p>
-              ))}
-            </div>
-          )}
 
           <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/12">
             <button
@@ -209,12 +171,12 @@ export function ProjectStartModal({
               onClick={() => {
                 trackEvent("project_cta_click", {
                   source: "project_start_modal",
-                  selection: isCustomMode ? "custom" : activeTier.id,
+                  selection: activeTier.id,
                 });
                 onSelectForContact(selectionSummary);
                 onClose();
               }}
-              className="inline-flex items-center gap-2 text-xs tracking-[0.18em] uppercase font-medium text-[#F2EFE9] border-b border-white/35 pb-1 hover:border-white transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 text-xs tracking-[0.18em] uppercase font-medium text-[#FAF6EE] border-b border-white/35 pb-1 hover:border-white transition-colors cursor-pointer"
             >
               <span>{t.projectModal.continueContact}</span>
               <ArrowRight className="w-4 h-4 rtl:rotate-180" />
@@ -227,7 +189,7 @@ export function ProjectStartModal({
               onClick={() =>
                 trackEvent("whatsapp_click", {
                   source: "project_start_modal",
-                  selection: isCustomMode ? "custom" : activeTier.id,
+                  selection: activeTier.id,
                 })
               }
               className="inline-flex items-center gap-2 px-6 py-3 bg-[#B81D2B] text-white text-xs tracking-[0.16em] uppercase font-medium hover:bg-[#991521] transition-colors"

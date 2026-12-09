@@ -62,8 +62,8 @@ export function TopBar({
 
   return (
     <header className="sticky top-0 z-40 w-full">
-      {/* 1. Interactive continuously scrolling service marquee strip */}
-      <div className="w-full overflow-hidden bg-[#181B38] text-[#F2EFE9] h-8 flex items-center select-none border-b border-white/10">
+      {/* 1. Signature Royal Plum / Purple Marquee Announcement Strip */}
+      <div className="w-full overflow-hidden bg-[#3C1E58] text-[#FAF7F2] h-8 flex items-center select-none border-b border-white/10">
         <div className="animate-marquee flex items-center whitespace-nowrap">
           {[0, 1].map((dup) => (
             <div
@@ -77,11 +77,11 @@ export function TopBar({
                     type="button"
                     tabIndex={dup === 1 ? -1 : 0}
                     onClick={() => handleMarqueeClick(item.serviceId)}
-                    className="inline-flex items-center text-[10px] tracking-[0.22em] uppercase font-medium px-5 text-[#F2EFE9]/85 hover:text-white transition-colors cursor-pointer"
+                    className="inline-flex items-center text-[10px] tracking-[0.22em] uppercase font-medium px-5 text-[#FAF7F2]/90 hover:text-white transition-colors cursor-pointer"
                   >
                     {item.label}
                   </button>
-                  <span className="text-[#F2EFE9]/30 text-[10px] font-light">/</span>
+                  <span className="text-[#FAF7F2]/35 text-[10px] font-light">/</span>
                 </div>
               ))}
             </div>
@@ -89,16 +89,16 @@ export function TopBar({
         </div>
       </div>
 
-      {/* 2. Dark smoked three-zone header bar */}
-      <div className="bg-[#16171C] text-[#F2EFE9]">
+      {/* 2. Warm Ivory / Near-White Logo Header Bar so official EN emblem & EN EDITIONS wordmark pop cleanly */}
+      <div className="bg-[#FAF7F2] text-[#1D0B29]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 grid grid-cols-3 items-center gap-2">
-          {/* LEFT: Menu trigger + Reference 1 Exact EN EDITIONS wordmark */}
+          {/* LEFT: Menu trigger + Reference 1 EN EDITIONS wordmark */}
           <div className="flex items-center gap-2.5 sm:gap-3.5 justify-start">
             <button
               type="button"
               onClick={() => setDrawerOpen((v) => !v)}
               aria-label={t.nav.menuLabel}
-              className="p-2 -ms-2 text-[#F2EFE9]/75 hover:text-white transition-colors cursor-pointer"
+              className="p-2 -ms-2 text-[#1D0B29]/75 hover:text-[#3C1E58] transition-colors cursor-pointer"
             >
               {drawerOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
@@ -110,7 +110,7 @@ export function TopBar({
               className="text-start cursor-pointer focus:outline-none flex items-center"
             >
               <BrandWordmark
-                tone="light"
+                tone="dark"
                 className="h-5 sm:h-6 md:h-7 w-auto"
                 alt="EN EDITIONS"
               />
@@ -129,19 +129,19 @@ export function TopBar({
             </button>
           </div>
 
-          {/* RIGHT: Icon-only Sound toggle, minimal Language selector, unboxed Proje Başlat link */}
+          {/* RIGHT: Jazz audio toggle, minimal Language selector, and Proje Başlat action */}
           <div className="flex items-center justify-end gap-3 sm:gap-5">
             <button
               type="button"
               onClick={onToggleSound}
               aria-label={soundOn ? t.nav.soundOn : t.nav.soundOff}
               title={soundOn ? t.nav.soundOn : t.nav.soundOff}
-              className="p-1.5 text-[#F2EFE9]/75 hover:text-white transition-colors cursor-pointer"
+              className="p-1.5 text-[#1D0B29]/75 hover:text-[#3C1E58] transition-colors cursor-pointer"
             >
               {soundOn ? (
-                <Volume2 className="w-4 h-4 text-[#F2EFE9]" />
+                <Volume2 className="w-4 h-4 text-[#3C1E58]" />
               ) : (
-                <VolumeX className="w-4 h-4 text-[#F2EFE9]/55" />
+                <VolumeX className="w-4 h-4 text-[#1D0B29]/55" />
               )}
             </button>
 
@@ -150,13 +150,13 @@ export function TopBar({
                 type="button"
                 onClick={() => setLangOpen((v) => !v)}
                 aria-label={LOCALE_META[locale].nativeName}
-                className="inline-flex items-center gap-1 py-1 text-[10px] font-medium tracking-[0.18em] uppercase text-[#F2EFE9]/80 hover:text-white cursor-pointer transition-colors"
+                className="inline-flex items-center gap-1 py-1 text-[10px] font-semibold tracking-[0.18em] uppercase text-[#1D0B29]/80 hover:text-[#3C1E58] cursor-pointer transition-colors"
               >
                 <Globe className="w-3.5 h-3.5 opacity-75" />
                 <span>{LOCALE_META[locale].label}</span>
               </button>
               {langOpen && (
-                <div className="absolute end-0 mt-2 w-36 bg-[#1B1D24] border border-white/15 shadow-2xl py-1 z-50">
+                <div className="absolute end-0 mt-2 w-36 bg-[#FAF7F2] border border-[#1D0B29]/15 shadow-2xl py-1 z-50">
                   {SUPPORTED_LOCALES.map((loc) => (
                     <button
                       key={loc}
@@ -167,8 +167,8 @@ export function TopBar({
                       }}
                       className={`w-full text-start px-3 py-1.5 text-[11px] flex items-center justify-between cursor-pointer transition-colors ${
                         loc === locale
-                          ? "bg-[#B81D2B] text-white font-medium"
-                          : "text-[#F2EFE9]/80 hover:bg-white/10 hover:text-white"
+                          ? "bg-[#3C1E58] text-[#FAF7F2] font-medium"
+                          : "text-[#1D0B29]/85 hover:bg-[#1D0B29]/8 hover:text-[#1D0B29]"
                       }`}
                     >
                       <span>{LOCALE_META[loc].nativeName}</span>
@@ -184,23 +184,23 @@ export function TopBar({
             <button
               type="button"
               onClick={onOpenProjectStart}
-              className="text-[11px] font-medium tracking-[0.16em] uppercase text-[#F2EFE9] hover:text-white border-b border-[#B81D2B] pb-0.5 transition-colors cursor-pointer whitespace-nowrap"
+              className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#1D0B29] hover:text-[#B81D2B] border-b border-[#B81D2B] pb-0.5 transition-colors cursor-pointer whitespace-nowrap"
             >
               {t.nav.startProject}
             </button>
           </div>
         </div>
 
-        {/* Crisp slightly thicker signature red & white horizontal lines */}
+        {/* Crisp signature red & pure white horizontal lines directly below header */}
         <div className="w-full h-[3px] bg-[#B81D2B]" />
-        <div className="w-full h-[3px] bg-[#F2EFE9]" />
+        <div className="w-full h-[3px] bg-white" />
       </div>
 
       {/* Expandable minimal navigation bar */}
       {drawerOpen && (
         <nav
           aria-label="Primary studio sections"
-          className="bg-[#16171C]/98 backdrop-blur-md border-b border-white/10"
+          className="bg-[#230E34]/98 backdrop-blur-md border-b border-white/10"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-4 flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
@@ -209,13 +209,13 @@ export function TopBar({
                   key={link.href}
                   href={link.href}
                   onClick={() => setDrawerOpen(false)}
-                  className="text-[11px] tracking-[0.2em] uppercase text-[#F2EFE9]/75 hover:text-white transition-colors py-1"
+                  className="text-[11px] tracking-[0.2em] uppercase text-[#FAF7F2]/80 hover:text-white transition-colors py-1"
                 >
                   {link.label}
                 </a>
               ))}
             </div>
-            <span className="text-[10px] tracking-[0.22em] uppercase text-[#F2EFE9]/40">
+            <span className="text-[10px] tracking-[0.22em] uppercase text-[#FAF7F2]/45">
               {t.hero.studioTagline}
             </span>
           </div>

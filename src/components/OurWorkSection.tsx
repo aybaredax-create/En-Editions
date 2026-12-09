@@ -4,10 +4,10 @@ import type { StudioTranslations } from "../i18n";
 
 /**
  * Scaled opening-fold visual preview ONLY:
- * - Zero project/brand titles printed ("Yoga Mat Türkiye" & "POİMİO" omitted from visible UI)
- * - Strictly non-clickable (`pointer-events-none`), zero external navigation, zero new tabs
- * - Live iframe scaled responsively to container width via ResizeObserver so both sites
- *   render cleanly side-by-side across mobile, tablet, and desktop.
+ * - Displays both preserved websites (poimio-website.vercel.app & yoga-mat-turkiye-byeda.vercel.app)
+ *   plus the newly added 3rd site (yapay-zek-n-n-i-ini-elinden-almak.ai.studio) side-by-side
+ * - Zero project labels/clutter overlapping frames
+ * - Live iframe scaled responsively to container width via ResizeObserver
  */
 function VisualOpeningFrame({
   site,
@@ -17,7 +17,7 @@ function VisualOpeningFrame({
   frameIndex: number;
 }) {
   const frameRef = useRef<HTMLDivElement | null>(null);
-  const [scale, setScale] = useState(0.45);
+  const [scale, setScale] = useState(0.32);
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
@@ -35,11 +35,18 @@ function VisualOpeningFrame({
     return () => ro.disconnect();
   }, []);
 
+  const fallbackGradient =
+    site.backdropPalette === "calm-teal"
+      ? "linear-gradient(135deg, #1E282B 0%, #162024 55%, #0F171A 100%)"
+      : site.backdropPalette === "warm-sage"
+      ? "linear-gradient(135deg, #242620 0%, #1B1E18 60%, #141612 100%)"
+      : "linear-gradient(135deg, #2E153F 0%, #210E30 58%, #160821 100%)";
+
   return (
     <div
       ref={frameRef}
-      aria-label={`Web preview 0${frameIndex + 1}`}
-      className="relative aspect-[16/10] w-full overflow-hidden border pointer-events-none select-none bg-[#1B1D23]"
+      aria-label={`Web Sitesi 0${frameIndex + 1}`}
+      className="relative aspect-[16/10] w-full overflow-hidden border pointer-events-none select-none shadow-[0_24px_50px_rgba(0,0,0,0.45)]"
       style={{
         borderColor: site.themeBorder,
         backgroundColor: site.themeBg,
@@ -48,34 +55,29 @@ function VisualOpeningFrame({
       {/* Subtle architectural opening composition while live opening-fold iframe renders */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 flex flex-col justify-between p-6 sm:p-8"
-        style={{
-          background:
-            site.backdropPalette === "calm-teal"
-              ? "linear-gradient(135deg, #1E282B 0%, #162024 55%, #0F171A 100%)"
-              : "linear-gradient(135deg, #242620 0%, #1B1E18 60%, #141612 100%)",
-        }}
+        className="absolute inset-0 flex flex-col justify-between p-5 sm:p-6"
+        style={{ background: fallbackGradient }}
       >
         <div className="flex items-center justify-between">
           <span
-            className="w-10 h-px"
+            className="w-9 h-px"
             style={{ backgroundColor: site.themeAccent }}
           />
-          <span className="font-mono-code text-[10px] tracking-[0.22em] text-white/30">
+          <span className="font-mono-code text-[10px] tracking-[0.22em] text-white/35">
             0{frameIndex + 1}
           </span>
         </div>
 
         <div className="my-auto grid grid-cols-12 gap-4 items-center">
           <div className="col-span-6 space-y-2.5">
-            <div className="h-3 w-3/4 bg-white/15" />
-            <div className="h-3 w-1/2 bg-white/10" />
+            <div className="h-2.5 w-3/4 bg-white/15" />
+            <div className="h-2.5 w-1/2 bg-white/10" />
             <div
-              className="h-px w-12 mt-3"
+              className="h-px w-10 mt-3"
               style={{ backgroundColor: site.themeAccent }}
             />
           </div>
-          <div className="col-span-6 aspect-[4/3] border border-white/10 bg-white/[0.03]" />
+          <div className="col-span-6 aspect-[4/3] border border-white/10 bg-white/[0.04]" />
         </div>
 
         <div className="h-px w-full bg-white/10" />
@@ -84,7 +86,7 @@ function VisualOpeningFrame({
       {/* True Live Opening-Fold Visual Capture — frozen, non-interactive */}
       <iframe
         src={site.embedSource}
-        title={`Web design showcase 0${frameIndex + 1}`}
+        title={`Web Sitesi 0${frameIndex + 1}`}
         loading="eager"
         tabIndex={-1}
         aria-hidden="true"
@@ -108,30 +110,30 @@ export function OurWorkSection({ t }: { t: StudioTranslations }) {
   return (
     <section
       id="websites"
-      className="bg-[#141519] text-[#F2EFE9] py-16 lg:py-24 border-t border-white/10"
+      className="bg-[#180923] text-[#FAF6EE] py-16 lg:py-24 border-t border-white/10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-white/12">
           <div>
-            <p className="text-[10px] tracking-[0.3em] text-[#B81D2B] uppercase font-semibold mb-2">
+            <p className="text-[10px] tracking-[0.3em] text-[#D89BB8] uppercase font-semibold mb-2">
               {t.liveWebsites.kicker}
             </p>
             <h2 className="font-editorial text-4xl sm:text-5xl font-normal tracking-tight">
               {t.liveWebsites.title}
             </h2>
           </div>
-          <p className="text-xs text-[#D4CFC6]/60">{t.liveWebsites.dragHint}</p>
+          <p className="text-xs text-[#E3D8E6]/65">{t.liveWebsites.dragHint}</p>
         </div>
 
-        {/* Side-by-side non-navigable opening screens ONLY — ZERO visible site names */}
+        {/* All 3 live website opening screens rendered cleanly side by side */}
         <div
           style={{ touchAction: "pan-y" }}
-          className="pt-10 flex lg:grid lg:grid-cols-2 gap-8 lg:gap-10 overflow-x-auto pb-4 snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="pt-10 flex lg:grid lg:grid-cols-3 gap-7 lg:gap-8 overflow-x-auto pb-4 snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {LIVE_WEBSITES.map((site, idx) => (
             <div
               key={site.id}
-              className="min-w-[85vw] sm:min-w-[480px] lg:min-w-0 snap-start"
+              className="min-w-[85vw] sm:min-w-[440px] lg:min-w-0 snap-start"
             >
               <VisualOpeningFrame site={site} frameIndex={idx} />
             </div>

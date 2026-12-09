@@ -8,27 +8,68 @@ export function buildWhatsAppUrl(message: string): string {
 
 /**
  * STRICT IMAGE UNIQUENESS INVENTORY
- * Every visible editorial visual slot across Services (9), Selected Work (4),
- * Social Media Phone Archive (5), and Web Previews (2) maps to distinct assets
- * with ZERO image repetition across different sections.
+ * Every visible editorial slot across the 10 Creative Disciplines, 4 Selected Work plates,
+ * 5 Social Media Phones, and 3 Live Websites maps to distinct authentic assets with ZERO repeats.
  */
 export const STUDIO_ASSETS = {
   // Exact Reference 1 & Reference 2 brand uploads
   wordmarkReference: "/assets/aistudio/IMG_7276_10b2a6be.jpeg",
   logoMonogramSource: "/assets/aistudio/IMG_7187_fa70e3ca.jpeg",
 
-  // 01 Creative Direction (Storyboard & Spatial Staging)
+  // 01 Yaratıcı Yönetim
   creativeDirection: {
     storyboard: "/src/assets/images/stopmotion_01_storyboard_1796747993498.jpg",
     conceptStaging: "/src/assets/images/stopmotion_02_setdesign_1796747994285.jpg",
   },
 
-  // 02 Sosyal Medya Yönetimi (Unique flatlay visual cadence — never overlaps 5 phones below)
+  // 02 Marka Stratejisi
+  brandStrategy: {
+    sculpturalVision: "/src/assets/images/hero_sculpture_noscale_1796815031993.jpg",
+  },
+
+  // 03 Görsel Kimlik (Brand-new surrealist sculptural 3D artwork matching the pink pearl & deep plum aesthetic)
+  brandIdentity: {
+    pearlSculpture: "/src/assets/images/brand_identity_pearl_sculpture_1796819106517.jpg",
+  },
+
+  // 04 Sanat Yönetimi
+  artDirection: {
+    coutureTableau: "/assets/aistudio/IMG_7307_583615d2.jpeg",
+    moodboard: "/src/assets/images/art_direction_moodboard_1796815035412.jpg",
+  },
+
+  // 05 Sosyal Medya Yönetimi
   socialManagement: {
     strategyFlatlay: "/src/assets/images/social_media_strategy_flatlay_1796817004790.jpg",
   },
 
-  // 03 Yapay Zekâ Destekli Fotoğrafçılık (All 6 authentic uploaded portraits)
+  // 06 Dijital Tasarım
+  digitalDesign: {
+    darkShowcaseMonitor: "/src/assets/images/web_design_showcase_dark_1796817004336.jpg",
+  },
+
+  // 07 Animasyon ve CGI
+  animationCgi: {
+    cgiPerfumeWaves: "/src/assets/images/stopmotion_05_final_film_1796747996152.jpg",
+    streetTrolley2D: "/assets/aistudio/IMG_7290_c8e550f5.jpeg",
+    cabrio2D: "/assets/aistudio/IMG_7289_871d202e.jpeg",
+  },
+
+  // 08 Stop Motion (Editorial discipline plates)
+  stopMotion: {
+    behindScenesRig: "/src/assets/images/stopmotion_03_shooting_1796747995272.jpg",
+    frameMotionStudy: "/src/assets/images/stopmotion_04_frame_motion_1796747995179.jpg",
+  },
+
+  // 09 Fotoğraf ve Video Prodüksiyonu
+  photoVideoProduction: {
+    cameraPhotographer: "/src/assets/images/pro_photo_camera_shoot_1796817004085.jpg",
+    architecture: "/src/assets/images/pro_photo_architecture_1796815034171.jpg",
+    cinemaSet: "/src/assets/images/hollywood_set_reel_1796815032980.jpg",
+    cinemaFrame: "/src/assets/images/hollywood_actress_frame_1796815033403.jpg",
+  },
+
+  // 10 Yapay Zekâ Destekli Görsel Üretim (All 6 authentic uploaded portraits)
   aiModels: {
     emeraldWindowPortrait: "/assets/aistudio/IMG_7355_4258eca1.jpeg",
     monochromeCloseBeauty: "/assets/aistudio/IMG_7350_0cd583de.jpeg",
@@ -38,49 +79,14 @@ export const STUDIO_ASSETS = {
     crimsonWideBeauty: "/assets/aistudio/IMG_7351_0d2dc038.jpeg",
   },
 
-  // 04 Profesyonel Fotoğrafçılık (Real documentary camera photographer shoot + architecture)
-  proPhoto: {
-    cameraPhotographer: "/src/assets/images/pro_photo_camera_shoot_1796817004085.jpg",
-    architecture: "/src/assets/images/pro_photo_architecture_1796815034171.jpg",
-  },
-
-  // 05 2D & 3D Animasyon ve CGI (Keeps signature CGI amber perfume bottle on sculpted clay waves)
-  animationCgi: {
-    cgiPerfumeWaves: "/src/assets/images/stopmotion_05_final_film_1796747996152.jpg",
-    streetTrolley2D: "/assets/aistudio/IMG_7290_c8e550f5.jpeg",
-    cabrio2D: "/assets/aistudio/IMG_7289_871d202e.jpeg",
-  },
-
-  // 06 Art Direction (Features Couture Chiaroscuro portrait + Moodboard)
-  artDirection: {
-    coutureTableau: "/assets/aistudio/IMG_7307_583615d2.jpeg",
-    moodboard: "/src/assets/images/art_direction_moodboard_1796815035412.jpg",
-  },
-
-  // 07 Marka Kimliği
-  brandIdentity: {
-    conceptSystem: "/src/assets/images/brand_identity_concept_1796815034796.jpg",
-  },
-
-  // 08 Stop Motion (Real tabletop animation rig, crew & miniature diorama — NO knitwear)
-  stopMotion: {
-    tabletopCrewSet: "/src/assets/images/stopmotion_tabletop_set_1796817003992.jpg",
-    behindScenesRig: "/src/assets/images/stopmotion_03_shooting_1796747995272.jpg",
-    frameMotionStudy: "/src/assets/images/stopmotion_04_frame_motion_1796747995179.jpg",
-  },
-
-  // 09 Web Tasarımı ve Dijital Deneyimler (Unique dark studio web design monitor)
-  webDesign: {
-    darkShowcaseMonitor: "/src/assets/images/web_design_showcase_dark_1796817004336.jpg",
-  },
-
-  // Seçili İşler (4 Exclusive visual plates never repeated elsewhere)
+  // Seçili İşler (4 Exclusive visual plates — Stop Motion replaces Stone/Vessel)
   selectedWork: {
     trikoAlpine: "/assets/aistudio/d6f97a19-1350-4632-99dc-ee47997aaa48_43e350bc.png",
     trikoSpruce: "/assets/aistudio/443de349-2304-4c50-b27a-587e19a242cd_12bb1978.png",
     parisianConcierge: "/assets/aistudio/IMG_7291_9fac9d1d.jpeg",
     seasideBotanicals: "/assets/aistudio/IMG_7309_4f03f4ca.jpeg",
-    ceramicsTravertine: "/assets/aistudio/IMG_7308_0bd2a3c6.jpeg",
+    stopMotionTabletopSet: "/src/assets/images/stopmotion_tabletop_set_1796817003992.jpg",
+    stopMotionSurrealCraft: "/src/assets/images/hero_surreal_stopmotion_1796747992997.jpg",
   },
 
   // Sosyal Medya Arşivi — Strictly the 5 Privacy-Masked Phone Screens
@@ -94,22 +100,22 @@ export const STUDIO_ASSETS = {
 } as const;
 
 export interface LiveWebsitePreview {
-  id: "poimio" | "yoga-mat-turkiye";
+  id: "poimio" | "yoga-mat-turkiye" | "yapay-zeka-editorial";
   embedSource: string;
   themeBg: string;
   themeAccent: string;
   themeBorder: string;
-  backdropPalette: "calm-teal" | "warm-sage";
+  backdropPalette: "calm-teal" | "warm-sage" | "plum-editorial";
 }
 
-// Non-navigable opening-screen visual previews only (no titles, no URL labels, no platform branding)
+// Non-navigable opening-screen visual previews ONLY (preserves both existing sites + newly added 3rd project)
 export const LIVE_WEBSITES: LiveWebsitePreview[] = [
   {
     id: "poimio",
     embedSource: "https://poimio-website.vercel.app/",
     themeBg: "#1A2226",
     themeAccent: "#04B3BF",
-    themeBorder: "rgba(255,255,255,0.12)",
+    themeBorder: "rgba(255,255,255,0.14)",
     backdropPalette: "calm-teal",
   },
   {
@@ -117,7 +123,15 @@ export const LIVE_WEBSITES: LiveWebsitePreview[] = [
     embedSource: "https://yoga-mat-turkiye-byeda.vercel.app/",
     themeBg: "#1F221C",
     themeAccent: "#7A9E86",
-    themeBorder: "rgba(255,255,255,0.12)",
+    themeBorder: "rgba(255,255,255,0.14)",
     backdropPalette: "warm-sage",
+  },
+  {
+    id: "yapay-zeka-editorial",
+    embedSource: "https://yapay-zek-n-n-i-ini-elinden-almak.ai.studio/",
+    themeBg: "#22112F",
+    themeAccent: "#D89BB8",
+    themeBorder: "rgba(255,255,255,0.14)",
+    backdropPalette: "plum-editorial",
   },
 ];

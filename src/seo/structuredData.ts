@@ -1,10 +1,39 @@
 import { LOCALE_META, SUPPORTED_LOCALES, TRANSLATIONS, type Locale } from "../i18n";
+import { LIVE_WEBSITES } from "../data/studioData";
 
 export function buildSchemaOrgGraph(origin: string, locale: Locale) {
   const t = TRANSLATIONS[locale];
   const meta = LOCALE_META[locale];
   const cleanOrigin = origin.replace(/\/+$/, "");
   const pageUrl = `${cleanOrigin}/${locale}/`;
+
+  const serviceEntities = t.creativeWorld.services.map((service) => ({
+    "@type": "Service",
+    "@id": `${pageUrl}#service-${service.id}`,
+    name: service.title,
+    description: service.summary,
+    serviceType: service.title,
+    provider: { "@id": `${cleanOrigin}/#organization` },
+    areaServed: "Worldwide",
+  }));
+
+  const selectedCreativeWorks = t.selectedWork.cases.map((item) => ({
+    "@type": "CreativeWork",
+    "@id": `${pageUrl}#work-${item.id}`,
+    name: item.title,
+    description: item.description,
+    genre: item.category,
+    creator: { "@id": `${cleanOrigin}/#organization` },
+    inLanguage: meta.hreflang,
+  }));
+
+  const websiteCreativeWorks = LIVE_WEBSITES.map((site, idx) => ({
+    "@type": "CreativeWork",
+    "@id": `${pageUrl}#web-${site.id}`,
+    name: `${t.liveWebsites.title} 0${idx + 1}`,
+    url: site.embedSource,
+    creator: { "@id": `${cleanOrigin}/#organization` },
+  }));
 
   return {
     "@context": "https://schema.org",
@@ -15,6 +44,7 @@ export function buildSchemaOrgGraph(origin: string, locale: Locale) {
         name: "EN EDITIONS",
         alternateName: "EN EDITIONS By Eda",
         url: `${cleanOrigin}/tr/`,
+        description: t.hero.servicesLine,
         founder: {
           "@type": "Person",
           name: "Eda",
@@ -45,7 +75,20 @@ export function buildSchemaOrgGraph(origin: string, locale: Locale) {
         provider: { "@id": `${cleanOrigin}/#organization` },
         areaServed: "Worldwide",
         serviceType: t.creativeWorld.services.map((s) => s.title),
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: t.packages.title,
+          itemListElement: t.packages.tiers.map((pkg, idx) => ({
+            "@type": "Offer",
+            position: idx + 1,
+            name: pkg.name,
+            description: pkg.subtitle,
+          })),
+        },
       },
+      ...serviceEntities,
+      ...selectedCreativeWorks,
+      ...websiteCreativeWorks,
       {
         "@type": "WebSite",
         "@id": `${cleanOrigin}/#website`,

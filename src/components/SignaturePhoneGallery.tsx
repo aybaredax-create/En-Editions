@@ -101,7 +101,7 @@ const ARCHIVE_PHONES: PhoneItem[] = [
 
 function MaskedPhonePlate({ item }: { item: PhoneItem }) {
   return (
-    <div className="relative w-full aspect-[9/16] rounded-[2.1rem] overflow-hidden bg-[#101116] shadow-[0_24px_48px_rgba(0,0,0,0.55)] border border-white/15">
+    <div className="relative w-full aspect-[9/16] rounded-[2.1rem] overflow-hidden bg-[#1D0B29] shadow-[0_24px_48px_rgba(32,12,48,0.22)] border border-[#1D0B29]/15">
       <SafeImage
         src={item.image}
         alt={item.alt}
@@ -111,7 +111,7 @@ function MaskedPhonePlate({ item }: { item: PhoneItem }) {
         <div
           key={idx}
           aria-hidden="true"
-          className="absolute bg-[#141519]/98 border border-white/10 pointer-events-none"
+          className="absolute bg-[#1D0B29]/98 border border-white/10 pointer-events-none"
           style={{
             top: zone.top,
             left: zone.left,
@@ -284,43 +284,43 @@ export function SignaturePhoneGallery({ t }: { t: StudioTranslations }) {
   return (
     <section
       id="social-archive"
-      className="bg-[#1A1C22] text-[#F2EFE9] py-16 lg:py-24 border-t border-white/10 overflow-hidden"
+      className="bg-[#FAF6EE] text-[#1D0B29] py-20 lg:py-28 border-t border-[#1D0B29]/10 overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pb-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pb-12">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <p className="text-[10px] tracking-[0.3em] text-[#B81D2B] uppercase font-semibold mb-2">
               {t.phoneGallery.kicker}
             </p>
-            <h2 className="font-editorial text-4xl sm:text-5xl font-normal tracking-tight">
+            <h2 className="font-editorial text-4xl sm:text-5xl font-normal tracking-tight text-[#1D0B29]">
               {t.phoneGallery.title}
             </h2>
           </div>
 
-          <span className="text-xs text-[#D4CFC6]/65">
+          <span className="text-xs text-[#1D0B29]/65">
             {t.phoneGallery.dragHint}
           </span>
         </div>
       </div>
 
-      {/* Smoked Obsidian Tabletop Surface — Strictly ONLY the 5 Censored Phones */}
+      {/* Light Warm Cream & Ivory Showcase Surface with Generous Breathing Space */}
       <div
         ref={viewportRef}
         onPointerDown={handlePointerDown}
         onWheel={handleWheel}
         dir="ltr"
-        className={`relative border-y border-white/10 overflow-hidden select-none ${
+        className={`relative border-y border-[#1D0B29]/10 overflow-hidden select-none ${
           isDragging ? "cursor-grabbing" : "cursor-grab"
         }`}
         style={{
           touchAction: "pan-y",
           background:
-            "radial-gradient(circle at 50% 45%, #23252D 0%, #191B21 68%, #131418 100%)",
+            "radial-gradient(circle at 50% 45%, #FFFFFF 0%, #FAF6EE 65%, #EFE7D8 100%)",
         }}
       >
         <div
           ref={trackRef}
-          className="inline-flex items-center gap-10 sm:gap-16 px-10 sm:px-20 py-14 sm:py-20 will-change-transform"
+          className="inline-flex items-center gap-12 sm:gap-18 px-10 sm:px-20 py-16 sm:py-24 will-change-transform"
         >
           {ARCHIVE_PHONES.map((item) => (
             <button
@@ -337,7 +337,7 @@ export function SignaturePhoneGallery({ t }: { t: StudioTranslations }) {
                 });
               }}
               aria-label={item.alt}
-              className="group relative shrink-0 w-[240px] sm:w-[270px] focus-visible:outline-2 focus-visible:outline-[#B81D2B] rounded-[2.1rem] transition-transform duration-300 cursor-pointer"
+              className="group relative shrink-0 w-[236px] sm:w-[266px] focus-visible:outline-2 focus-visible:outline-[#B81D2B] rounded-[2.1rem] transition-transform duration-300 cursor-pointer"
               style={{
                 transform: `translateY(${item.offsetY}px) rotate(${item.angleDeg}deg)`,
               }}
@@ -354,7 +354,7 @@ export function SignaturePhoneGallery({ t }: { t: StudioTranslations }) {
           aria-modal="true"
           aria-label={enlarged.alt}
           onClick={() => setEnlarged(null)}
-          className="fixed inset-0 z-50 bg-black/92 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
+          className="fixed inset-0 z-50 bg-[#14071E]/90 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
         >
           <div
             onClick={(e) => e.stopPropagation()}
@@ -364,7 +364,7 @@ export function SignaturePhoneGallery({ t }: { t: StudioTranslations }) {
               type="button"
               onClick={() => setEnlarged(null)}
               aria-label={t.phoneGallery.closeLabel}
-              className="absolute -top-11 right-0 w-9 h-9 bg-[#1A1C22] text-[#F2EFE9] border border-white/20 flex items-center justify-center hover:bg-[#B81D2B] transition-colors cursor-pointer"
+              className="absolute -top-11 right-0 w-9 h-9 bg-[#FAF6EE] text-[#1D0B29] border border-[#1D0B29]/20 flex items-center justify-center hover:bg-[#B81D2B] hover:text-white transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>

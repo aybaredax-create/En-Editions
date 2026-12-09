@@ -10,7 +10,7 @@ interface CaseMedia {
   gallery: string[];
 }
 
-// Exclusively uses STUDIO_ASSETS.selectedWork — ZERO repeats with Services or Phone Archive
+// Exclusively uses STUDIO_ASSETS.selectedWork — Stop Motion replaces Stone/Vessel
 const CASE_MEDIA_MAP: Record<string, CaseMedia> = {
   "triko-winter": {
     cover: STUDIO_ASSETS.selectedWork.trikoAlpine,
@@ -27,9 +27,12 @@ const CASE_MEDIA_MAP: Record<string, CaseMedia> = {
     cover: STUDIO_ASSETS.selectedWork.seasideBotanicals,
     gallery: [STUDIO_ASSETS.selectedWork.seasideBotanicals],
   },
-  "travertine-vessel": {
-    cover: STUDIO_ASSETS.selectedWork.ceramicsTravertine,
-    gallery: [STUDIO_ASSETS.selectedWork.ceramicsTravertine],
+  "stop-motion-production": {
+    cover: STUDIO_ASSETS.selectedWork.stopMotionTabletopSet,
+    gallery: [
+      STUDIO_ASSETS.selectedWork.stopMotionTabletopSet,
+      STUDIO_ASSETS.selectedWork.stopMotionSurrealCraft,
+    ],
   },
 };
 
@@ -51,19 +54,19 @@ export function SelectedWorkSection({ t }: { t: StudioTranslations }) {
   return (
     <section
       id="selected-work"
-      className="bg-[#16171C] text-[#F2EFE9] py-16 lg:py-24 border-t border-white/10"
+      className="bg-[#1D0B29] text-[#FAF6EE] py-16 lg:py-24 border-t border-white/10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-white/15">
           <div>
-            <p className="text-[10px] tracking-[0.3em] text-[#B81D2B] uppercase font-semibold mb-2">
+            <p className="text-[10px] tracking-[0.3em] text-[#D89BB8] uppercase font-semibold mb-2">
               {t.selectedWork.kicker}
             </p>
             <h2 className="font-editorial text-4xl sm:text-5xl font-normal tracking-tight">
               {t.selectedWork.title}
             </h2>
           </div>
-          <p className="text-xs sm:text-sm text-[#D4CFC6]/70 max-w-md leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#E3D8E6]/75 max-w-md leading-relaxed">
             {t.selectedWork.subtitle}
           </p>
         </div>
@@ -89,27 +92,31 @@ export function SelectedWorkSection({ t }: { t: StudioTranslations }) {
                   }}
                   className="group text-start w-full flex flex-col h-full cursor-pointer focus-visible:outline-2 focus-visible:outline-[#B81D2B]"
                 >
-                  <div className="w-full aspect-[4/5] bg-[#1E2027] border border-white/10 overflow-hidden flex items-center justify-center">
+                  <div className="w-full aspect-[4/5] bg-[#281137] border border-white/12 overflow-hidden flex items-center justify-center">
                     <SafeImage
                       src={media.cover}
                       alt={item.title}
-                      className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+                      className={`w-full h-full transition-transform duration-500 group-hover:scale-[1.03] ${
+                        item.id === "stop-motion-production"
+                          ? "object-cover"
+                          : "object-contain"
+                      }`}
                     />
                   </div>
 
                   <div className="pt-5 space-y-2 flex-1 flex flex-col justify-between">
                     <div className="space-y-1.5">
-                      <div className="flex items-center justify-between gap-2 text-[10px] tracking-[0.2em] uppercase text-[#D4CFC6]/55">
+                      <div className="flex items-center justify-between gap-2 text-[10px] tracking-[0.2em] uppercase text-[#E3D8E6]/55">
                         <span>{item.category}</span>
-                        <span className="inline-flex items-center gap-1 font-medium text-[#F2EFE9]/85 group-hover:text-[#B81D2B] transition-colors">
+                        <span className="inline-flex items-center gap-1 font-medium text-[#FAF6EE]/85 group-hover:text-[#D89BB8] transition-colors">
                           <span>{t.selectedWork.openCaseStudy}</span>
                           <ArrowUpRight className="w-3 h-3 rtl:-scale-x-100" />
                         </span>
                       </div>
-                      <h3 className="font-editorial text-2xl font-normal text-[#F2EFE9] group-hover:text-[#B81D2B] transition-colors">
+                      <h3 className="font-editorial text-2xl font-normal text-[#FAF6EE] group-hover:text-[#D89BB8] transition-colors">
                         {item.title}
                       </h3>
-                      <p className="text-xs text-[#D4CFC6]/70 leading-relaxed">
+                      <p className="text-xs text-[#E3D8E6]/70 leading-relaxed">
                         {item.description}
                       </p>
                     </div>
@@ -131,11 +138,11 @@ export function SelectedWorkSection({ t }: { t: StudioTranslations }) {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-5xl bg-[#16171C] text-[#F2EFE9] overflow-hidden my-auto border border-white/15"
+            className="w-full max-w-5xl bg-[#1D0B29] text-[#FAF6EE] overflow-hidden my-auto border border-white/15"
           >
             <div className="px-6 py-4 border-b border-white/12 flex items-center justify-between gap-4">
               <div>
-                <p className="text-[10px] tracking-[0.22em] uppercase text-[#B81D2B] font-semibold">
+                <p className="text-[10px] tracking-[0.22em] uppercase text-[#D89BB8] font-semibold">
                   {selectedCase.category}
                 </p>
                 <h3 className="font-editorial text-2xl sm:text-3xl mt-0.5">
@@ -147,7 +154,7 @@ export function SelectedWorkSection({ t }: { t: StudioTranslations }) {
                 type="button"
                 onClick={() => setSelectedId(null)}
                 aria-label={t.selectedWork.closeModal}
-                className="p-2 text-[#F2EFE9]/70 hover:text-white transition-colors cursor-pointer"
+                className="p-2 text-[#FAF6EE]/70 hover:text-white transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -155,24 +162,24 @@ export function SelectedWorkSection({ t }: { t: StudioTranslations }) {
 
             <div className="grid grid-cols-1 lg:grid-cols-12">
               <div className="lg:col-span-5 p-6 sm:p-8 border-b lg:border-b-0 lg:border-e border-white/12 space-y-6">
-                <p className="text-sm leading-relaxed text-[#D4CFC6]">
+                <p className="text-sm leading-relaxed text-[#E3D8E6]">
                   {selectedCase.description}
                 </p>
 
                 <div className="border-t border-white/10 pt-4">
-                  <h4 className="text-[10px] tracking-[0.2em] uppercase text-[#D4CFC6]/55 mb-1.5">
+                  <h4 className="text-[10px] tracking-[0.2em] uppercase text-[#E3D8E6]/55 mb-1.5">
                     {t.selectedWork.directionLabel}
                   </h4>
-                  <p className="text-sm leading-relaxed text-[#D4CFC6]/85">
+                  <p className="text-sm leading-relaxed text-[#E3D8E6]/85">
                     {selectedCase.direction}
                   </p>
                 </div>
 
                 <div className="border-t border-white/10 pt-4">
-                  <h4 className="text-[10px] tracking-[0.2em] uppercase text-[#D4CFC6]/55 mb-2">
+                  <h4 className="text-[10px] tracking-[0.2em] uppercase text-[#E3D8E6]/55 mb-2">
                     {t.selectedWork.servicesLabel}
                   </h4>
-                  <p className="text-xs font-medium text-[#F2EFE9]">
+                  <p className="text-xs font-medium text-[#FAF6EE]">
                     {selectedCase.services.join(" / ")}
                   </p>
                 </div>
@@ -183,18 +190,18 @@ export function SelectedWorkSection({ t }: { t: StudioTranslations }) {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-[#F2EFE9] text-[#141519] text-xs tracking-[0.16em] uppercase font-semibold hover:bg-[#B81D2B] hover:text-white transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-[#FAF6EE] text-[#1D0B29] text-xs tracking-[0.16em] uppercase font-semibold hover:bg-[#B81D2B] hover:text-white transition-colors"
                 >
                   <span>{t.nav.startProject}</span>
                   <ArrowUpRight className="w-4 h-4 rtl:-scale-x-100" />
                 </a>
               </div>
 
-              <div className="lg:col-span-7 p-6 sm:p-8 bg-[#101115] space-y-4 max-h-[72vh] overflow-y-auto">
+              <div className="lg:col-span-7 p-6 sm:p-8 bg-[#150720] space-y-4 max-h-[72vh] overflow-y-auto">
                 {selectedMedia.gallery.map((imgSrc, i) => (
                   <div
                     key={imgSrc}
-                    className="overflow-hidden bg-[#1A1C22] border border-white/10"
+                    className="overflow-hidden bg-[#241033] border border-white/10"
                   >
                     <SafeImage
                       src={imgSrc}

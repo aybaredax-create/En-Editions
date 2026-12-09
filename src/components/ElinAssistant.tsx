@@ -131,14 +131,14 @@ export function ElinAssistant({
       {open && (
         <section
           aria-label={`${t.elin.name} — ${t.elin.subtitle}`}
-          className="mb-3 w-[calc(100vw-2rem)] sm:w-[390px] max-h-[75vh] bg-[#16171C] text-[#F2EFE9] border border-white/15 shadow-2xl flex flex-col overflow-hidden"
+          className="mb-3 w-[calc(100vw-2rem)] sm:w-[390px] max-h-[75vh] bg-[#1C0A28] text-[#FAF6EE] border border-white/15 shadow-2xl flex flex-col overflow-hidden"
         >
-          <div className="px-4 py-3.5 border-b border-white/12 flex items-center justify-between bg-[#101115]">
+          <div className="px-4 py-3.5 border-b border-white/12 flex items-center justify-between bg-[#14071E]">
             <div>
-              <span className="font-editorial text-xl tracking-wide text-[#F2EFE9]">
+              <span className="font-editorial text-xl tracking-wide text-[#FAF6EE]">
                 {t.elin.name}
               </span>
-              <p className="text-[11px] text-[#D4CFC6]/60">{t.elin.subtitle}</p>
+              <p className="text-[11px] text-[#EADFF2]/65">{t.elin.subtitle}</p>
             </div>
             <button
               type="button"
@@ -165,18 +165,18 @@ export function ElinAssistant({
                   className={`max-w-[88%] px-3.5 py-2.5 leading-relaxed ${
                     msg.role === "user"
                       ? "bg-[#B81D2B] text-white"
-                      : "bg-[#1F2128] text-[#F2EFE9] border border-white/10"
+                      : "bg-[#2A1138] text-[#FAF6EE] border border-white/10"
                   }`}
                 >
                   <p className="whitespace-pre-line">{msg.content}</p>
                 </div>
 
                 {msg.readyForWhatsApp && msg.whatsappSummary && (
-                  <div className="mt-2 max-w-[88%] p-3 bg-[#101115] border border-white/12 space-y-2.5">
+                  <div className="mt-2 max-w-[88%] p-3 bg-[#14071E] border border-white/12 space-y-2.5">
                     <p className="text-[10px] tracking-[0.14em] uppercase text-[#B81D2B]">
                       {t.elin.briefTitle}
                     </p>
-                    <p className="text-xs text-[#D4CFC6] whitespace-pre-line">
+                    <p className="text-xs text-[#EADFF2] whitespace-pre-line">
                       {msg.whatsappSummary}
                     </p>
                     <a
@@ -186,7 +186,7 @@ export function ElinAssistant({
                       onClick={() =>
                         trackEvent("whatsapp_click", { source: "elin_brief" })
                       }
-                      className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-[#F2EFE9] text-[#141519] text-[11px] tracking-[0.12em] font-semibold hover:bg-[#B81D2B] hover:text-white transition-colors"
+                      className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-[#FAF6EE] text-[#180923] text-[11px] tracking-[0.12em] font-semibold hover:bg-[#B81D2B] hover:text-white transition-colors"
                     >
                       <span>{t.elin.openWhatsApp}</span>
                       <ArrowUpRight className="w-3.5 h-3.5 rtl:-scale-x-100" />
@@ -252,7 +252,7 @@ export function ElinAssistant({
               e.preventDefault();
               sendMessage(input);
             }}
-            className="p-3 border-t border-white/12 bg-[#101115] flex items-center gap-2"
+            className="p-3 border-t border-white/12 bg-[#14071E] flex items-center gap-2"
           >
             <input
               type="text"
@@ -260,7 +260,7 @@ export function ElinAssistant({
               onChange={(e) => setInput(e.target.value)}
               placeholder={t.elin.placeholder}
               aria-label={t.elin.placeholder}
-              className="flex-1 bg-[#1B1D24] border border-white/12 px-3 py-2 text-xs text-white placeholder:text-white/40 focus:outline-none focus:border-[#B81D2B]"
+              className="flex-1 bg-[#220E30] border border-white/12 px-3 py-2 text-xs text-white placeholder:text-white/40 focus:outline-none focus:border-[#B81D2B]"
             />
             <button
               type="submit"
@@ -279,14 +279,14 @@ export function ElinAssistant({
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-label={`${t.elin.name} — ${t.elin.subtitle}`}
-        className="inline-flex items-center gap-3 px-4 py-3 bg-[#16171C] text-[#F2EFE9] border border-white/20 shadow-2xl hover:border-[#B81D2B] transition-colors cursor-pointer"
+        className="inline-flex items-center gap-3 px-4 py-3 bg-[#1C0A28] text-[#FAF6EE] border border-white/20 shadow-2xl hover:border-[#B81D2B] transition-colors cursor-pointer"
       >
         <MessageSquare className="w-4 h-4 shrink-0 text-[#B81D2B]" />
         <span className="text-start leading-tight">
           <span className="block text-xs tracking-[0.18em] font-semibold">
             {t.elin.name}
           </span>
-          <span className="hidden sm:block text-[10px] text-[#D4CFC6]/65">
+          <span className="hidden sm:block text-[10px] text-[#EADFF2]/65">
             {t.elin.subtitle}
           </span>
         </span>

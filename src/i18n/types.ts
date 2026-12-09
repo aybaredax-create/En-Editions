@@ -25,6 +25,15 @@ export const LOCALE_META: Record<
   it: { code: "it", label: "IT", nativeName: "Italiano", dir: "ltr", hreflang: "it" },
 };
 
+export interface StatMetricItem {
+  id: string;
+  prefix: string;
+  value: number;
+  suffix: string;
+  label: string;
+  useThousandsSeparator?: boolean;
+}
+
 export interface StudioTranslations {
   locale: Locale;
   seo: {
@@ -113,22 +122,19 @@ export interface StudioTranslations {
     title: string;
     note: string;
     requestQuote: string;
-    customTitle: string;
-    customDescription: string;
-    customSelectedPrefix: string;
-    customEmpty: string;
     customCta: string;
-    rulesTitle: string;
-    rules: string[];
     tiers: {
       id: string;
       name: string;
       subtitle: string;
-      items: string[];
+      scopeLine: string;
       whatsappMessage: string;
       featured?: boolean;
     }[];
-    customOptions: string[];
+  };
+  statsStrip: {
+    kicker: string;
+    items: StatMetricItem[];
   };
   projectModal: {
     kicker: string;

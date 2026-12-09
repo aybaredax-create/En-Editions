@@ -16,6 +16,7 @@ import { SelectedWorkSection } from "./components/SelectedWorkSection";
 import { SignaturePhoneGallery } from "./components/SignaturePhoneGallery";
 import { OurWorkSection } from "./components/OurWorkSection";
 import { AboutPackagesSection } from "./components/AboutPackagesSection";
+import { StatsStripSection } from "./components/StatsStripSection";
 import { ProjectStartModal } from "./components/ProjectStartModal";
 import { ElinAssistant } from "./components/ElinAssistant";
 import { VisualWorldAndContact } from "./components/VisualWorldAndContact";
@@ -37,9 +38,9 @@ class StudioErrorBoundary extends Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#141519] text-[#F2EFE9] flex flex-col items-center justify-center p-6 text-center space-y-4">
+        <div className="min-h-screen bg-[#180923] text-[#FAF6EE] flex flex-col items-center justify-center p-6 text-center space-y-4">
           <h1 className="font-editorial text-4xl">EN EDITIONS By Eda</h1>
-          <p className="text-sm text-[#D4CFC6]/75">
+          <p className="text-sm text-[#EADFF2]/75">
             Sayfayı yenileyin veya WhatsApp üzerinden (+90 543 933 69 16) bize ulaşın.
           </p>
         </div>
@@ -63,7 +64,7 @@ export default function App() {
   const [selectedPackageNote, setSelectedPackageNote] = useState<string | null>(
     null
   );
-  const [activeServiceId, setActiveServiceId] = useState<string>("creative-direction");
+  const [activeServiceId, setActiveServiceId] = useState<string>("yaratici-yonetim");
 
   const t = TRANSLATIONS[locale];
   const meta = LOCALE_META[locale];
@@ -162,7 +163,7 @@ export default function App() {
       <MotionConfig reducedMotion="user">
         <div
           dir={meta.dir}
-          className="min-h-screen flex flex-col bg-[#141519] text-[#F2EFE9]"
+          className="min-h-screen flex flex-col bg-[#180923] text-[#FAF6EE]"
         >
           <TopBar
             t={t}
@@ -198,6 +199,7 @@ export default function App() {
                 t={t}
                 onSelectForContact={handleSelectPackageForContact}
               />
+              <StatsStripSection t={t} />
               <VisualWorldAndContact
                 t={t}
                 locale={locale}
