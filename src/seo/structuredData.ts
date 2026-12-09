@@ -13,7 +13,7 @@ export function buildSchemaOrgGraph(origin: string, locale: Locale) {
         "@type": "Organization",
         "@id": `${cleanOrigin}/#organization`,
         name: "EN EDITIONS",
-        alternateName: "EN EDITIONS BY EDA",
+        alternateName: "EN EDITIONS By Eda",
         url: `${cleanOrigin}/tr/`,
         founder: {
           "@type": "Person",
@@ -40,7 +40,7 @@ export function buildSchemaOrgGraph(origin: string, locale: Locale) {
       {
         "@type": "ProfessionalService",
         "@id": `${cleanOrigin}/#service`,
-        name: "EN EDITIONS BY EDA",
+        name: "EN EDITIONS By Eda",
         description: t.seo.description,
         url: pageUrl,
         provider: { "@id": `${cleanOrigin}/#organization` },
@@ -51,7 +51,7 @@ export function buildSchemaOrgGraph(origin: string, locale: Locale) {
         "@type": "WebSite",
         "@id": `${cleanOrigin}/#website`,
         url: `${cleanOrigin}/tr/`,
-        name: "EN EDITIONS BY EDA",
+        name: "EN EDITIONS By Eda",
         inLanguage: SUPPORTED_LOCALES.map((l) => LOCALE_META[l].hreflang),
         publisher: { "@id": `${cleanOrigin}/#organization` },
       },
@@ -82,18 +82,6 @@ export function buildSchemaOrgGraph(origin: string, locale: Locale) {
             item: pageUrl,
           },
         ],
-      },
-      {
-        "@type": "CreativeWork",
-        name: "YOGA MAT TÜRKİYE",
-        url: "https://yoga-mat-turkiye-byeda.vercel.app/",
-        creator: { "@id": `${cleanOrigin}/#organization` },
-      },
-      {
-        "@type": "CreativeWork",
-        name: "POİMİO",
-        url: "https://poimio-website.vercel.app/",
-        creator: { "@id": `${cleanOrigin}/#organization` },
       },
     ],
   };

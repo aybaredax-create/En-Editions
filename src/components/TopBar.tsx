@@ -1,20 +1,14 @@
-import { useState } from "react";
-import { Menu, X, Volume2, VolumeX, Globe, Play, ArrowUpRight } from "lucide-react";
-import { STUDIO_ASSETS, WHATSAPP_BASE_URL, buildWhatsAppUrl } from "../data/studioData";
-import {
-  LOCALE_META,
-  SUPPORTED_LOCALES,
-  type Locale,
-  type StudioTranslations,
-} from "../i18n";
+import { useEffect, useRef, useState } from "react";
+import { Menu, Volume2, VolumeX, X, Globe } from "lucide-react";
+import { LOCALE_META, SUPPORTED_LOCALES, type Locale, type StudioTranslations } from "../i18n";
+import { STUDIO_ASSETS } from "../data/studioData";
 
 interface TopBarProps {
   t: StudioTranslations;
   locale: Locale;
-  onSelectLocale: (next: Locale) => void;
+  onSelectLocale: (locale: Locale) => void;
   soundOn: boolean;
   onToggleSound: () => void;
-  onReplayIntro: () => void;
   onOpenProjectStart: () => void;
 }
 
@@ -24,207 +18,198 @@ export function TopBar({
   onSelectLocale,
   soundOn,
   onToggleSound,
-  onReplayIntro,
   onOpenProjectStart,
 }: TopBarProps) {
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [langMenuOpen, setLangMenuOpen] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [langOpen, setLangOpen] = useState(false);
+  const langRef = useRef<HTMLDivElement>(null);
 
-  const navItems = [
-    { label: t.nav.creativeWorld, href: "#creative-world" },
-    { label: t.nav.photography, href: "#photography" },
-    { label: t.nav.selectedWork, href: "#selected-work" },
-    { label: t.nav.stopMotion, href: "#stop-motion" },
-    { label: t.nav.liveProjects, href: "#live-projects" },
-    { label: t.nav.packages, href: "#packages" },
-    { label: t.nav.about, href: "#about" },
-    { label: t.nav.contact, href: "#contact" },
+  useEffect(() => {
+    const onDown = (e: MouseEvent) => {
+      if (langRef.current && !langRef.current.contains(e.target as Node)) {
+        setLangOpen(false);
+      }
+    };
+    window.addEventListener("mousedown", onDown);
+    return () => window.removeEventListener("mousedown", onDown);
+  }, []);
+
+  const navLinks = [
+    { href: "#creative-world", label: t.nav.creativeWorld },
+    { href: "#selected-work", label: t.nav.selectedWork },
+    { href: "#social-archive", label: t.nav.socialArchive },
+    { href: "#websites", label: t.nav.liveProjects },
+    { href: "#packages", label: t.nav.packages },
+    { href: "#about", label: t.nav.about },
+    { href: "#contact", label: t.nav.contact },
   ];
 
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    setDrawerOpen(false);
+  };
+
   return (
-    <header className="sticky top-0 z-40 bg-[#F6F5F1]/95 backdrop-blur-md border-b border-[#111115]/10">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-4">
-        {/* Official EN EDITIONS Logo — blended cleanly into warm parchment background */}
-        <a
-          href={`/${locale}/#home`}
-          onClick={(e) => {
-            e.preventDefault();
-            window.scrollTo({ top: 0, behavior: "smooth" });
-          }}
-          aria-label="EN EDITIONS BY EDA Home"
-          className="flex items-center gap-3 shrink-0 focus-visible:outline-2 focus-visible:outline-[#5B4AE3]"
-        >
-          <div className="h-9 w-[138px] sm:w-[152px] overflow-hidden flex items-center justify-center">
-            <img
-              src={STUDIO_ASSETS.logoWordmark}
-              alt="EN EDITIONS Official Logo"
-              referrerPolicy="no-referrer"
-              className="w-full h-full object-cover object-[50%_46.2%] scale-[1.28] mix-blend-multiply"
-            />
-          </div>
-        </a>
-
-        {/* Single-Line Navigation */}
-        <nav
-          aria-label={t.footer.navigationLabel}
-          className="hidden xl:flex items-center gap-4 2xl:gap-5 text-[11px] tracking-[0.13em] uppercase font-medium text-[#111115]/80"
-        >
-          {navItems.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="whitespace-nowrap shrink-0 py-1 border-b border-transparent hover:border-[#111115] hover:text-[#111115] transition-colors"
+    <header className="sticky top-0 z-40 w-full">
+      {/* 1. Seamless brand-cobalt scrolling announcement strip */}
+      <div className="w-full overflow-hidden bg-[#1E245E] text-[#F6F5F1] h-8 flex items-center select-none">
+        <div className="animate-marquee flex items-center whitespace-nowrap">
+          {[0, 1].map((dup) => (
+            <div
+              key={dup}
+              aria-hidden={dup === 1 ? "true" : undefined}
+              className="flex items-center"
             >
-              {item.label}
-            </a>
+              {t.announcementBar.map((msg, idx) => (
+                <span
+                  key={`${dup}-${idx}`}
+                  className="inline-flex items-center text-[10px] tracking-[0.26em] uppercase font-medium px-6 text-[#F6F5F1]/90"
+                >
+                  {msg}
+                  <span className="ms-10 text-[#F6F5F1]/35 font-light">/</span>
+                </span>
+              ))}
+            </div>
           ))}
-        </nav>
-
-        {/* Controls: Sound Toggle, 7-Language Selector, Start a Project */}
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-          <button
-            type="button"
-            onClick={onToggleSound}
-            aria-pressed={soundOn}
-            aria-label={soundOn ? t.nav.soundOff : t.nav.soundOn}
-            className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-2 border border-[#111115]/15 text-[10px] tracking-[0.14em] font-medium text-[#111115] hover:bg-[#111115] hover:text-white transition-colors cursor-pointer whitespace-nowrap"
-          >
-            {soundOn ? (
-              <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
-            ) : (
-              <VolumeX className="w-3.5 h-3.5" aria-hidden="true" />
-            )}
-            <span>{soundOn ? t.nav.soundOn : t.nav.soundOff}</span>
-          </button>
-
-          {/* 7-Language Selector */}
-          <div className="relative">
-            <button
-              type="button"
-              onClick={() => setLangMenuOpen((o) => !o)}
-              aria-expanded={langMenuOpen}
-              aria-haspopup="listbox"
-              aria-label={t.footer.languagesLabel}
-              className="inline-flex items-center gap-1.5 px-2.5 py-2 border border-[#111115]/15 text-[11px] tracking-[0.12em] font-semibold text-[#111115] hover:border-[#111115] transition-colors cursor-pointer whitespace-nowrap"
-            >
-              <Globe className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>{LOCALE_META[locale].label}</span>
-            </button>
-
-            {langMenuOpen && (
-              <div
-                role="listbox"
-                aria-label={t.footer.languagesLabel}
-                className="absolute end-0 mt-2 w-40 bg-[#F6F5F1] border border-[#111115]/20 shadow-xl py-1 z-50"
-              >
-                {SUPPORTED_LOCALES.map((loc) => {
-                  const meta = LOCALE_META[loc];
-                  const active = loc === locale;
-                  return (
-                    <a
-                      key={loc}
-                      href={`/${loc}/`}
-                      role="option"
-                      aria-selected={active}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        onSelectLocale(loc);
-                        setLangMenuOpen(false);
-                      }}
-                      className={`flex items-center justify-between px-3.5 py-2 text-xs transition-colors ${
-                        active
-                          ? "bg-[#111115] text-[#F6F5F1] font-semibold"
-                          : "text-[#111115] hover:bg-[#E7E3D9]"
-                      }`}
-                    >
-                      <span>{meta.nativeName}</span>
-                      <span className="font-mono-code text-[10px] opacity-70">
-                        {meta.label}
-                      </span>
-                    </a>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-
-          <button
-            type="button"
-            onClick={onOpenProjectStart}
-            className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 bg-[#111115] text-[#F6F5F1] text-[11px] tracking-[0.14em] uppercase font-medium hover:bg-[#5B4AE3] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            <span>{t.nav.startProject}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setMobileOpen((p) => !p)}
-            aria-expanded={mobileOpen}
-            aria-label="Toggle menu"
-            className="xl:hidden inline-flex items-center justify-center w-10 h-10 border border-[#111115]/20 text-[#111115] hover:bg-[#111115] hover:text-white transition-colors"
-          >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
         </div>
       </div>
 
-      {/* Responsive Mobile Drawer */}
-      {mobileOpen && (
-        <div className="xl:hidden bg-[#F6F5F1] border-t border-[#111115]/10 px-6 py-5 space-y-4">
-          <nav aria-label="Mobile navigation" className="grid grid-cols-2 gap-3">
-            {navItems.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className="py-2 text-xs tracking-[0.14em] uppercase font-medium border-b border-[#111115]/10"
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
-
-          <div className="flex flex-wrap items-center gap-2 pt-1">
+      {/* 2. Pure white three-zone header bar */}
+      <div className="bg-white text-[#111115]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 grid grid-cols-3 items-center gap-2">
+          {/* LEFT: EN EDITIONS + compact menu drawer trigger */}
+          <div className="flex items-center gap-3 justify-start">
             <button
               type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                onOpenProjectStart();
-              }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#5B4AE3] text-white text-xs tracking-[0.12em] uppercase cursor-pointer"
+              onClick={() => setDrawerOpen((v) => !v)}
+              aria-label={t.nav.menuLabel}
+              className="p-2 -ms-2 text-[#111115]/75 hover:text-[#1E245E] transition-colors cursor-pointer"
             >
-              <span>{t.nav.startProject}</span>
+              {drawerOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
+            <button
+              type="button"
+              onClick={scrollToTop}
+              className="text-start cursor-pointer group leading-none"
+            >
+              <span className="block text-[12px] sm:text-[13px] font-semibold tracking-[0.26em] uppercase text-[#111115] group-hover:text-[#1E245E] transition-colors">
+                EN EDITIONS
+              </span>
+              <span className="block text-[10px] font-editorial italic font-normal tracking-[0.12em] text-[#111115]/60 mt-0.5">
+                By Eda
+              </span>
+            </button>
+          </div>
+
+          {/* CENTER: Unmodified small official logo */}
+          <div className="flex items-center justify-center">
+            <button
+              type="button"
+              onClick={scrollToTop}
+              aria-label="EN EDITIONS By Eda"
+              className="cursor-pointer focus:outline-none"
+            >
+              <img
+                src={STUDIO_ASSETS.logoWordmark}
+                alt="EN EDITIONS By Eda Official Logo"
+                className="h-9 sm:h-10 w-auto max-w-[140px] object-contain"
+              />
+            </button>
+          </div>
+
+          {/* RIGHT: Sound, Language switcher, PROJE BAŞLAT */}
+          <div className="flex items-center justify-end gap-2 sm:gap-3">
             <button
               type="button"
               onClick={onToggleSound}
-              className="inline-flex items-center gap-1.5 px-3 py-2 border border-[#111115]/20 text-xs cursor-pointer"
+              aria-label={soundOn ? t.nav.soundOn : t.nav.soundOff}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[10px] tracking-[0.16em] uppercase text-[#111115]/75 hover:text-[#1E245E] border border-black/10 transition-colors cursor-pointer"
             >
-              {soundOn ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
-              <span>{soundOn ? t.nav.soundOn : t.nav.soundOff}</span>
+              {soundOn ? (
+                <Volume2 className="w-3.5 h-3.5 text-[#1E245E]" />
+              ) : (
+                <VolumeX className="w-3.5 h-3.5 text-[#111115]/55" />
+              )}
+              <span className="hidden md:inline">
+                {soundOn ? t.nav.soundOn : t.nav.soundOff}
+              </span>
             </button>
+
+            <div className="relative" ref={langRef}>
+              <button
+                type="button"
+                onClick={() => setLangOpen((v) => !v)}
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 text-[10px] font-medium tracking-[0.16em] uppercase text-[#111115]/80 hover:text-[#1E245E] border border-black/10 cursor-pointer transition-colors"
+              >
+                <Globe className="w-3 h-3" />
+                <span>{LOCALE_META[locale].label}</span>
+              </button>
+              {langOpen && (
+                <div className="absolute end-0 mt-1.5 w-36 bg-white border border-black/12 shadow-lg py-1 z-50">
+                  {SUPPORTED_LOCALES.map((loc) => (
+                    <button
+                      key={loc}
+                      type="button"
+                      onClick={() => {
+                        onSelectLocale(loc);
+                        setLangOpen(false);
+                      }}
+                      className={`w-full text-start px-3 py-1.5 text-[11px] flex items-center justify-between cursor-pointer transition-colors ${
+                        loc === locale
+                          ? "bg-[#1E245E] text-white font-medium"
+                          : "text-[#111115]/85 hover:bg-black/5"
+                      }`}
+                    >
+                      <span>{LOCALE_META[loc].nativeName}</span>
+                      <span className="text-[9px] tracking-[0.14em] opacity-70">
+                        {LOCALE_META[loc].label}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
             <button
               type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                onReplayIntro();
-              }}
-              className="inline-flex items-center gap-1.5 px-3 py-2 border border-[#111115]/20 text-xs cursor-pointer"
+              onClick={onOpenProjectStart}
+              className="px-3.5 sm:px-4 py-2 bg-[#111115] text-[#F6F5F1] text-[10px] font-medium tracking-[0.18em] uppercase hover:bg-[#1E245E] transition-colors cursor-pointer whitespace-nowrap"
             >
-              <Play className="w-3.5 h-3.5" />
-              <span>{t.nav.replayIntro}</span>
+              {t.nav.startProject}
             </button>
-            <a
-              href={buildWhatsAppUrl("Hello EN EDITIONS, I would like to start a creative project.") || WHATSAPP_BASE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#111115] text-white text-xs tracking-[0.12em] uppercase"
-            >
-              <span>WhatsApp</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
           </div>
         </div>
+
+        {/* Very thin red and white bottom signature hairlines */}
+        <div className="w-full h-[2px] bg-[#A61F2D]" />
+        <div className="w-full h-[2px] bg-white" />
+        <div className="w-full h-px bg-black/10" />
+      </div>
+
+      {/* Expandable clean navigation bar when Menu is clicked */}
+      {drawerOpen && (
+        <nav
+          aria-label="Primary studio sections"
+          className="bg-white/95 backdrop-blur-md border-b border-black/10"
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-4 flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+              {navLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setDrawerOpen(false)}
+                  className="text-[11px] tracking-[0.2em] uppercase text-[#111115]/75 hover:text-[#1E245E] transition-colors py-1"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+            <span className="text-[10px] tracking-[0.24em] uppercase text-[#111115]/45">
+              {t.hero.studioTagline}
+            </span>
+          </div>
+        </nav>
       )}
     </header>
   );

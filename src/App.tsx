@@ -14,14 +14,11 @@ import {
 import { buildSchemaOrgGraph } from "./seo/structuredData";
 import { trackEvent } from "./utils/analytics";
 import { jazzAudio } from "./utils/jazzAudio";
-import { CinematicOpening } from "./components/CinematicOpening";
 import { TopBar } from "./components/TopBar";
 import { HeroAndManifesto } from "./components/HeroAndManifesto";
 import { CreativeWorldSection } from "./components/CreativeWorldSection";
-import { PhotographyShowcaseSection } from "./components/PhotographyShowcaseSection";
 import { SelectedWorkSection } from "./components/SelectedWorkSection";
 import { SignaturePhoneGallery } from "./components/SignaturePhoneGallery";
-import { StopMotionLab } from "./components/StopMotionLab";
 import { OurWorkSection } from "./components/OurWorkSection";
 import { AboutPackagesSection } from "./components/AboutPackagesSection";
 import { ProjectStartModal } from "./components/ProjectStartModal";
@@ -46,7 +43,7 @@ class StudioErrorBoundary extends Component<
     if (this.state.hasError) {
       return (
         <div className="min-h-screen bg-[#0B0B0D] text-[#F6F5F1] flex flex-col items-center justify-center p-6 text-center space-y-4">
-          <h1 className="font-editorial text-4xl">EN EDITIONS BY EDA</h1>
+          <h1 className="font-editorial text-4xl">EN EDITIONS By Eda</h1>
           <p className="text-sm text-white/70">
             Please refresh the page or reach us directly on WhatsApp (+90 543 933 69 16).
           </p>
@@ -57,7 +54,6 @@ class StudioErrorBoundary extends Component<
   }
 }
 
-const INTRO_SESSION_KEY = "en_editions_intro_seen";
 const SOUND_SESSION_KEY = "en_editions_sound_on";
 
 export default function App() {
@@ -67,17 +63,6 @@ export default function App() {
 
   const [locale, setLocale] = useState<Locale>(initialRoute.locale);
   const [isNotFound, setIsNotFound] = useState<boolean>(!initialRoute.isKnownRoute);
-
-  const [showOpening, setShowOpening] = useState<boolean>(() => {
-    if (typeof window === "undefined") return false;
-    if (!initialRoute.isKnownRoute) return false;
-    try {
-      return sessionStorage.getItem(INTRO_SESSION_KEY) !== "1";
-    } catch {
-      return true;
-    }
-  });
-
   const [soundOn, setSoundOn] = useState<boolean>(false);
   const [projectModalOpen, setProjectModalOpen] = useState<boolean>(false);
   const [selectedPackageNote, setSelectedPackageNote] = useState<string | null>(
@@ -140,24 +125,6 @@ export default function App() {
     }
   };
 
-  const handleCompleteOpening = () => {
-    setShowOpening(false);
-    try {
-      sessionStorage.setItem(INTRO_SESSION_KEY, "1");
-    } catch {
-      // ignore
-    }
-  };
-
-  const handleReplayOpening = () => {
-    try {
-      sessionStorage.removeItem(INTRO_SESSION_KEY);
-    } catch {
-      // ignore
-    }
-    setShowOpening(true);
-  };
-
   const handleToggleSound = () => {
     if (soundOn) {
       jazzAudio.stop();
@@ -195,22 +162,12 @@ export default function App() {
           dir={meta.dir}
           className="min-h-screen flex flex-col bg-[#F6F5F1] text-[#111115]"
         >
-          {showOpening && (
-            <CinematicOpening
-              t={t}
-              soundOn={soundOn}
-              onToggleSound={handleToggleSound}
-              onComplete={handleCompleteOpening}
-            />
-          )}
-
           <TopBar
             t={t}
             locale={locale}
             onSelectLocale={handleSelectLocale}
             soundOn={soundOn}
             onToggleSound={handleToggleSound}
-            onReplayIntro={handleReplayOpening}
             onOpenProjectStart={() => setProjectModalOpen(true)}
           />
 
@@ -224,13 +181,18 @@ export default function App() {
             <main className="flex-1">
               <HeroAndManifesto
                 t={t}
+                soundOn={soundOn}
+                onToggleSound={handleToggleSound}
                 onOpenProjectStart={() => setProjectModalOpen(true)}
               />
-              <CreativeWorldSection t={t} />
-              <PhotographyShowcaseSection t={t} />
+              <CreativeWorldSection
+                t={t}
+                onInquireDiscipline={(discipline) =>
+                  handleSelectPackageForContact(discipline)
+                }
+              />
               <SelectedWorkSection t={t} />
               <SignaturePhoneGallery t={t} />
-              <StopMotionLab t={t} />
               <OurWorkSection t={t} />
               <AboutPackagesSection
                 t={t}
@@ -242,7 +204,6 @@ export default function App() {
                 onSelectLocale={handleSelectLocale}
                 soundOn={soundOn}
                 onToggleSound={handleToggleSound}
-                onReplayIntro={handleReplayOpening}
                 selectedPackageNote={selectedPackageNote}
               />
             </main>

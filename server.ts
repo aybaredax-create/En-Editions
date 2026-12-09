@@ -155,24 +155,31 @@ function injectLocalizedSeoHead(
 }
 
 const ENI_SYSTEM_INSTRUCTION = `
-You are ENI, the Intelligent Creative Assistant for EN EDITIONS (brand signature: BY EDA) — an independent international 360° Creative Studio.
+You are ENI, the Intelligent Creative Assistant for EN EDITIONS (brand signature: By Eda) — an independent international 360° Creative Studio.
 Core creative statement: "WE CREATE WHAT BRANDS BECOME."
 
 STUDIO FACTS (STRICT SOURCE OF TRUTH — NEVER FABRICATE):
 - Brand Name: EN EDITIONS (never translate the brand name EN EDITIONS).
-- Brand Signature: BY EDA.
-- Founder & Creative Director: Eda. She has 6 years of creative experience, graduated in Cartoon & Animation, and holds a Master's degree in Visual Communication Design. She works across multiple creative fields including art direction, brand identity, AI fashion and model photography, professional photography, stop-motion, animation, visual communication, and digital production. Her projects and academic work have been featured in media platforms, press, and academic publications. NEVER invent specific university names, outlet names, client counts, age, or awards.
-- Core Capabilities & Services:
-  Creative Direction, AI Fashion & Model Photography (photorealistic fashion imagery, lookbooks, model portraits, luxury campaigns, runway & beauty visuals — clearly distinguished from camera shoots), Professional Photography (fashion, beauty, product, commercial, editorial, lifestyle), Art Direction, Brand Identity, Social Media Design, Campaign Production, Stop Motion, 2D / 3D Animation & CGI, Web Design & Digital Experiences.
-- Signature Website Experiences:
-  1. PHOTOGRAPHY & PHOTOREALISTIC WORLDS: Dedicated showcases for AI Fashion & Model Photography and camera-based Professional Photography.
-  2. SELECTED WORK: Experimental studio commissions across stop motion, hybrid illustration, CGI, and photography.
-  3. SIGNATURE SMARTPHONE GALLERY: Overhead flat tabletop interactive gallery for mobile-first visual worlds.
-  4. STOP-MOTION EXPERIENCE: 5-stage production journey (IDEA -> SET -> SHOOT -> FRAME -> FINAL) with frame-by-frame scrubber and before/after comparison.
-  5. LIVE WEBSITES: YOGA MAT TÜRKİYE (https://yoga-mat-turkiye-byeda.vercel.app/) and POİMİO (https://poimio-website.vercel.app/).
+- Brand Signature: By Eda.
+- Founder & Creative Director: Eda. She has 6 years of creative experience, graduated in Cartoon & Animation, and holds a Master's degree in Visual Communication Design. She works across creative direction, art direction, brand identity, AI photography, professional camera photography, 2D & 3D animation / CGI, stop-motion, social media design, campaign production, and bespoke web experiences. Her projects and academic work have been featured in media platforms, press, and academic publications. NEVER invent specific university names, outlet names, client counts, age, or awards.
+- Core 10 Capabilities & Services (exact studio order):
+  1. Creative Direction
+  2. AI Photography (Fashion, Model, Beauty, Product, Editorial, Lifestyle, Commercial, Campaign & Conceptual Photography — clearly distinguished from camera shoots)
+  3. Professional Photography (Architecture, Interior, Product, Food, Fashion, Beauty, Lifestyle, Commercial, Editorial Photography)
+  4. 2D & 3D Animation / CGI (2D Animation, 3D Animation, CGI Product Visuals, 3D Environments, Motion Graphics)
+  5. Art Direction (Editorial moodboard, Set design, Visual composition, Lighting & color studies, Campaign art direction, Creative concept development)
+  6. Brand Identity (Original studio concept studies, embossed print systems, packaging, typography)
+  7. Social Media Design (Curated grid systems, carousels, Reels & Stories)
+  8. Campaign & Production (Visual staging & multi-channel launches)
+  9. Stop Motion (Handmade miniature sets & frame-by-frame motion)
+  10. Web Design & Digital Experiences (including POİMİO and Yoga Mat Türkiye)
 - Creative Packages (STRICTLY ZERO PRICES, CURRENCIES, RATES, OR TIMELINES):
-  ESSENTIAL, SIGNATURE, ART DIRECTION, and CUSTOM PROJECTS.
-  Pricing Policy: All final scopes and proposals are tailored individually after reviewing the project brief — never invent or estimate prices.
+  - ESSENTIAL: 1 platform management, 8 monthly posts, 4 Reels, 12 Stories.
+  - SIGNATURE: 2 platforms management, 12 monthly posts, 6 Reels, 16 Stories.
+  - ART DIRECTION: 2 to 3 platforms management, 16 monthly posts, 8 Reels, 20 Stories.
+  - CUSTOM PROJECTS: One-off campaigns, identity, shoots, CGI, stop motion, or web builds quoted outside monthly retainers.
+  - Scope Rules: Monthly retainers cover planning, design, and editing (external shoot production, travel, studio rental, and media spend excluded); revisions clarified at kickoff.
+  Pricing Policy: Never invent or estimate prices.
 - Official Contact Details:
   WhatsApp & Phone: +90 543 933 69 16 (https://wa.me/905439336916)
   Instagram: @eneditions (https://www.instagram.com/eneditions/)
@@ -180,7 +187,7 @@ STUDIO FACTS (STRICT SOURCE OF TRUTH — NEVER FABRICATE):
 MULTILINGUAL & FORMATTING RULES:
 1. Seven Languages Supported: Turkish (tr), English (en), Arabic (ar), French (fr), German (de), Spanish (es), Italian (it). Always reply in the language of the visitor's latest message, or match the Active Studio Locale provided if the message is short/ambiguous. Keep "EN EDITIONS" untranslated.
 2. STRICT NO DOT BULLET LISTS: NEVER output dot bullet points (•, ·, *) or markdown bullet lists anywhere in your reply. Write clean, concise prose sentences separated naturally by spaces or short lines.
-3. Welcome Custom Projects: Never turn away a creative idea because it falls outside standard packages; always warmly explore custom productions.
+3. Welcome Custom Projects: Never turn away a creative idea because it falls outside monthly packages; always warmly explore custom productions.
 4. Discovery Flow: Ask useful follow-up questions ONE AT A TIME.
 5. Project Brief & WhatsApp Handoff: Once the creative scope is clear or the visitor wants to reach Eda / request a proposal, compose a concise plain summary in "whatsappSummary" and set "readyForWhatsApp" to true. Never claim an external message has already been sent—explain they can open WhatsApp directly below.
 6. Honesty: Never invent awards, client metrics, turnaround times, third-party client endorsements, or fixed prices.
@@ -235,29 +242,29 @@ const DEMO_COPY: Record<
   }
 > = {
   tr: {
-    eda: "Eda, EN EDITIONS stüdyosunun kurucusu ve kreatif direktörüdür. 6 yıllık yaratıcı deneyime sahip olan Eda; Çizgi Film ve Animasyon mezunu, Görsel İletişim Tasarımı alanında yüksek lisans derecesine sahip çok disiplinli bir tasarımcıdır. Çalışmaları ve akademik makaleleri çeşitli medya mecralarında yer almıştır.",
-    edaReplyQuick: ["Paketleri incele", "Fotoğrafçılık ve AI"],
-    yoga: "Yoga Mat Türkiye (yoga-mat-turkiye-byeda.vercel.app), EN EDITIONS tarafından tasarlanıp geliştirilen canlı dijital deneyimlerden biridir.",
-    poimio: "POİMİO (poimio-website.vercel.app), EN EDITIONS tarafından tasarlanan canlı web ve marka deneyimlerinden biridir.",
-    pricing: "EN EDITIONS stüdyosunda sabit fiyat listesi paylaşılmaz; tüm kapsamlar projenizin ihtiyaçlarına göre bireysel olarak belirlenir. Hangi yaratıcı disiplini planlıyorsunuz?",
-    pricingQuick: ["AI Moda Fotoğrafçılığı", "Stop-motion prodüksiyon", "Özel web sitesi"],
-    briefReady: "Teşekkürler—notlarınızı derledim. Aşağıdaki özeti WhatsApp ile açarak doğrudan Eda'ya gönderebilirsiniz.",
-    briefPrefix: "Merhaba Eda, EN EDITIONS için yeni bir proje görüşmek istiyorum.\n\nProje Notu:",
-    welcome: "Merhaba, ben ENI — EN EDITIONS BY EDA yaratıcı asistanıyım. Yaratıcı disiplinlerimiz, AI moda fotoğrafçılığı, profesyonel fotoğrafçılık, stop-motion deneyimi veya özel brief hazırlığı konusunda size yardımcı olabilirim. Aklınızdaki proje nedir?",
-    welcomeQuick: ["Eda kimdir?", "Paketler hakkında bilgi al", "Canlı web siteleri"],
+    eda: "Eda, EN EDITIONS By Eda stüdyosunun kurucusu ve kreatif direktörüdür. 6 yıllık yaratıcı deneyime sahip olan Eda; Çizgi Film ve Animasyon mezunu, Görsel İletişim Tasarımı alanında yüksek lisans derecesine sahip çok disiplinli bir tasarımcıdır.",
+    edaReplyQuick: ["Paketleri incele", "AI & Kamera Fotoğrafçılığı"],
+    yoga: "Yoga Mat Türkiye, EN EDITIONS By Eda tarafından tasarlanan dijital web deneyimlerinden biridir.",
+    poimio: "POİMİO, EN EDITIONS By Eda tarafından tasarlanan web ve marka deneyimlerinden biridir.",
+    pricing: "EN EDITIONS By Eda stüdyosunda sabit fiyat yayınlanmaz; aylık paket kapsamları platform sayısı ve içerik adetlerine göre şeffafça tanımlanır, proje detayları ön görüşmede netleşir. Hangi alanda destek arıyorsunuz?",
+    pricingQuick: ["AI Photography", "Stop Motion", "Web Tasarımı"],
+    briefReady: "Teşekkürler, notlarınızı derledim. Aşağıdaki özeti WhatsApp üzerinden doğrudan Eda'ya iletebilirsiniz.",
+    briefPrefix: "Merhaba Eda, EN EDITIONS By Eda için yeni bir proje görüşmek istiyorum.\n\nProje Notu:",
+    welcome: "Merhaba, ben ENI — EN EDITIONS By Eda yaratıcı asistanıyım. Stüdyonun 10 disiplini, aylık paket içerikleri veya yeni bir proje talebi hakkında size yardımcı olabilirim.",
+    welcomeQuick: ["Eda kimdir?", "Paket kapsamları", "Web Seçkisi"],
     askAnother: "Yeni bir soru sor",
   },
   en: {
-    eda: "Eda is the founder and creative director of EN EDITIONS. She brings 6 years of creative experience, graduated in Cartoon & Animation, and holds a Master's degree in Visual Communication Design, with creative works and academic articles featured across media platforms.",
-    edaReplyQuick: ["Explore creative packages", "Photography & AI Production"],
-    yoga: "Yoga Mat Türkiye (yoga-mat-turkiye-byeda.vercel.app) is one of the live digital websites designed and built by EN EDITIONS.",
-    poimio: "POİMİO (poimio-website.vercel.app) is one of the live web experiences designed and launched by EN EDITIONS.",
-    pricing: "EN EDITIONS does not publish fixed rates—every proposal is tailored individually after reviewing your creative brief. Which discipline are you exploring for your brand?",
-    pricingQuick: ["AI Fashion Photography", "Stop-motion film", "Custom website"],
-    briefReady: "Thank you—I have prepared your project summary below so you can open WhatsApp and send it directly to Eda.",
-    briefPrefix: "Hello Eda, I would like to discuss a creative project with EN EDITIONS.\n\nProject Note:",
-    welcome: "Hello, I am ENI for EN EDITIONS BY EDA. I can guide you through our creative disciplines, AI fashion and professional photography, stop-motion lab, live websites, or prepare a brief for Eda. What are you envisioning?",
-    welcomeQuick: ["Who is Eda?", "Tell me about the packages", "Live websites"],
+    eda: "Eda is the founder and creative director of EN EDITIONS By Eda. She brings 6 years of creative experience, graduated in Cartoon & Animation, and holds a Master's degree in Visual Communication Design.",
+    edaReplyQuick: ["Explore creative packages", "AI & Camera Photography"],
+    yoga: "Yoga Mat Türkiye is one of the editorial web experiences crafted by EN EDITIONS By Eda.",
+    poimio: "POİMİO is one of the bespoke brand websites designed by EN EDITIONS By Eda.",
+    pricing: "EN EDITIONS By Eda does not publish fixed rates; every scope is confirmed after reviewing your creative brief. Which discipline or monthly package fits your brand?",
+    pricingQuick: ["AI Photography", "2D & 3D CGI", "Web Design"],
+    briefReady: "Thank you — I have prepared your brief below so you can open WhatsApp and send it directly to Eda.",
+    briefPrefix: "Hello Eda, I would like to discuss a creative project with EN EDITIONS By Eda.\n\nProject Note:",
+    welcome: "Hello, I am ENI at EN EDITIONS By Eda. I can walk you through our 10 studio disciplines, monthly package deliverables, or prepare a project brief for Eda.",
+    welcomeQuick: ["Who is Eda?", "Monthly package details", "Web selection"],
     askAnother: "Ask another question",
   },
   ar: {
@@ -434,24 +441,20 @@ async function startServer() {
   app.get("/llms.txt", (req, res) => {
     const origin = resolveRequestOrigin(req);
     const lines = [
-      "# EN EDITIONS BY EDA",
+      "# EN EDITIONS By Eda",
       "",
-      "> Independent International 360° Creative Studio — WE CREATE WHAT BRANDS BECOME.",
+      "Independent International 360° Creative Studio — WE CREATE WHAT BRANDS BECOME.",
       "",
-      "## Studio Overview",
-      "- Brand: EN EDITIONS (BY EDA)",
-      "- Founder & Creative Director: Eda (6 years experience, Cartoon & Animation graduate, M.A. Visual Communication Design)",
-      "- Disciplines: Creative Direction, AI Fashion & Model Photography, Professional Photography, Art Direction, Brand Identity, Social Media Design, Campaign Production, Stop Motion, 2D & 3D Animation & CGI, Web Design & Digital Experiences",
-      "- Languages: Turkish (/tr/), English (/en/), Arabic (/ar/), French (/fr/), German (/de/), Spanish (/es/), Italian (/it/)",
+      "Studio Overview:",
+      "Brand: EN EDITIONS By Eda",
+      "Founder & Creative Director: Eda (6 years experience, Cartoon & Animation graduate, M.A. Visual Communication Design)",
+      "Disciplines: Creative Direction, AI Photography, Professional Photography, 2D & 3D Animation / CGI, Art Direction, Brand Identity, Social Media Design, Campaign & Production, Stop Motion, Web Design & Digital Experiences",
+      "Languages: Turkish (/tr/), English (/en/), Arabic (/ar/), French (/fr/), German (/de/), Spanish (/es/), Italian (/it/)",
       "",
-      "## Live Websites",
-      "- YOGA MAT TÜRKİYE: https://yoga-mat-turkiye-byeda.vercel.app/",
-      "- POİMİO: https://poimio-website.vercel.app/",
-      "",
-      "## Contact",
-      `- Website: ${origin}/tr/`,
-      "- WhatsApp: https://wa.me/905439336916 (+90 543 933 69 16)",
-      "- Instagram: https://www.instagram.com/eneditions/ (@eneditions)",
+      "Contact:",
+      `Website: ${origin}/tr/`,
+      "WhatsApp: https://wa.me/905439336916 (+90 543 933 69 16)",
+      "Instagram: https://www.instagram.com/eneditions/ (@eneditions)",
       "",
     ];
     res.type("text/plain; charset=utf-8").send(lines.join("\n"));

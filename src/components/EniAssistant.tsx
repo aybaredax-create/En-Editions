@@ -22,7 +22,7 @@ interface EniMessage {
 
 function stripBulletArtifacts(text: string): string {
   return text
-    .replace(/^[•·●▪◦]\s*/gm, "")
+    .replace(/^[•·●▪◦\-*]\s*/gm, "")
     .replace(/\s[•·]\s/g, " — ");
 }
 
@@ -201,7 +201,7 @@ export function EniAssistant({
                 <div
                   className={`max-w-[88%] px-3.5 py-2.5 leading-relaxed ${
                     msg.role === "user"
-                      ? "bg-[#5B4AE3] text-white"
+                      ? "bg-[#1E245E] text-white"
                       : "bg-[#1B1B22] text-[#EAE6DC] border border-white/10"
                   }`}
                 >
@@ -210,7 +210,7 @@ export function EniAssistant({
 
                 {msg.readyForWhatsApp && msg.whatsappSummary && (
                   <div className="mt-2 max-w-[88%] p-3 bg-[#0B0B0D] border border-white/15 space-y-2.5">
-                    <p className="text-[10px] tracking-[0.14em] uppercase text-[#8E86F5]">
+                    <p className="text-[10px] tracking-[0.14em] uppercase text-[#B5BCE8]">
                       {t.eni.briefTitle}
                     </p>
                     <p className="text-xs text-white/80 whitespace-pre-line">
@@ -223,7 +223,7 @@ export function EniAssistant({
                       onClick={() =>
                         trackEvent("whatsapp_click", { source: "eni_brief" })
                       }
-                      className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-[#F6F5F1] text-[#111115] text-[11px] tracking-[0.12em] font-semibold hover:bg-[#5B4AE3] hover:text-white transition-colors"
+                      className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-[#F6F5F1] text-[#111115] text-[11px] tracking-[0.12em] font-semibold hover:bg-[#1E245E] hover:text-white transition-colors"
                     >
                       <span>{t.eni.openWhatsApp}</span>
                       <ArrowUpRight className="w-3.5 h-3.5 rtl:-scale-x-100" aria-hidden="true" />
@@ -297,13 +297,13 @@ export function EniAssistant({
               onChange={(e) => setInput(e.target.value)}
               placeholder={t.eni.placeholder}
               aria-label={t.eni.placeholder}
-              className="flex-1 bg-[#18181F] border border-white/15 px-3 py-2 text-xs text-white placeholder:text-white/45 focus:outline-none focus:border-[#8E86F5]"
+              className="flex-1 bg-[#18181F] border border-white/15 px-3 py-2 text-xs text-white placeholder:text-white/45 focus:outline-none focus:border-[#B5BCE8]"
             />
             <button
               type="submit"
               disabled={loading || !input.trim()}
               aria-label="Send"
-              className="p-2.5 bg-[#F6F5F1] text-[#111115] hover:bg-[#5B4AE3] hover:text-white disabled:opacity-40 transition-colors cursor-pointer"
+              className="p-2.5 bg-[#F6F5F1] text-[#111115] hover:bg-[#1E245E] hover:text-white disabled:opacity-40 transition-colors cursor-pointer"
             >
               <Send className="w-4 h-4 rtl:rotate-180" />
             </button>
@@ -316,7 +316,7 @@ export function EniAssistant({
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-label={`${t.eni.name} — ${t.eni.subtitle}`}
-        className="inline-flex items-center gap-3 px-4 py-3 bg-[#111115] text-[#F6F5F1] border border-white/25 shadow-2xl hover:bg-[#5B4AE3] transition-colors cursor-pointer"
+        className="inline-flex items-center gap-3 px-4 py-3 bg-[#111115] text-[#F6F5F1] border border-white/25 shadow-2xl hover:bg-[#1E245E] transition-colors cursor-pointer"
       >
         <MessageSquare className="w-4 h-4 shrink-0" aria-hidden="true" />
         <span className="text-start leading-tight">

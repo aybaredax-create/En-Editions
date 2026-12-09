@@ -5,79 +5,127 @@ import type { StudioTranslations } from "../i18n";
 import { trackEvent } from "../utils/analytics";
 import { SafeImage } from "./SafeImage";
 
-interface FlatPhoneItem {
+interface CensorZone {
+  top: string;
+  left: string;
+  width: string;
+  height: string;
+  rounded?: string;
+}
+
+interface PhoneItem {
   id: string;
   image: string;
   alt: string;
   angleDeg: number;
-  widthPx: number;
   offsetY: number;
-  isFullDeviceImage?: boolean;
+  censorZones: CensorZone[];
 }
 
-// Flat devices arranged from an overhead, top-down studio desk perspective.
-// Drag horizontally to explore; zero horizontal arrow buttons.
-const TABLETOP_PHONES: FlatPhoneItem[] = [
+// Strictly ONLY the 5 authentic phone screenshots with complete privacy censorship bars
+// masking every account name, profile display name, URL, avatar logo, and post title identity.
+const ARCHIVE_PHONES: PhoneItem[] = [
   {
-    id: "desk-a",
-    image: STUDIO_ASSETS.phones.mnaRealEstate,
-    alt: "Real estate social visual architecture lying flat on studio table",
-    angleDeg: -5.5,
-    widthPx: 250,
-    offsetY: 14,
-    isFullDeviceImage: true,
-  },
-  {
-    id: "desk-b",
-    image: STUDIO_ASSETS.editorial.faubourgDoor,
-    alt: "Illustrated hospitality campaign screen lying flat on studio table",
-    angleDeg: 4.2,
-    widthPx: 230,
-    offsetY: -12,
-  },
-  {
-    id: "desk-c",
-    image: STUDIO_ASSETS.phones.marlonKurucesme,
-    alt: "Nightlife and vinyl culture social identity lying flat on studio table",
-    angleDeg: -2.2,
-    widthPx: 262,
-    offsetY: 6,
-    isFullDeviceImage: true,
-  },
-  {
-    id: "desk-d",
-    image: STUDIO_ASSETS.editorial.coutureTableau,
-    alt: "Fashion editorial campaign screen lying flat on studio table",
-    angleDeg: 6,
-    widthPx: 236,
-    offsetY: -14,
-  },
-  {
-    id: "desk-e",
-    image: STUDIO_ASSETS.phones.istanbulDevren,
-    alt: "Business platform social visual grid lying flat on studio table",
-    angleDeg: -4,
-    widthPx: 252,
-    offsetY: 12,
-    isFullDeviceImage: true,
-  },
-  {
-    id: "desk-f",
-    image: STUDIO_ASSETS.aiModels.crimsonWideBeauty,
-    alt: "Beauty campaign fashion visual lying flat on studio table",
-    angleDeg: 3.5,
-    widthPx: 228,
-    offsetY: -8,
-  },
-  {
-    id: "desk-g",
-    image: STUDIO_ASSETS.editorial.knitSkiers,
-    alt: "Miniature knitwear stop-motion composition lying flat on studio table",
-    angleDeg: -5,
-    widthPx: 242,
+    id: "phone-01",
+    image: STUDIO_ASSETS.phones.realEstateGrid,
+    alt: "Social Media Architecture Archive 01",
+    angleDeg: -4.2,
     offsetY: 10,
+    censorZones: [
+      { top: "14.1%", left: "34%", width: "33%", height: "2.9%" }, // top handle
+      { top: "18.8%", left: "18%", width: "16.5%", height: "8.8%", rounded: "9999px" }, // circular avatar mark
+      { top: "26.6%", left: "18.5%", width: "62%", height: "10.6%" }, // display name + bio affiliations + url
+      { top: "53.2%", left: "15.2%", width: "69.5%", height: "3.3%" }, // grid row 1 headlines
+      { top: "64.0%", left: "15.2%", width: "69.5%", height: "3.1%" }, // grid row 2 headlines
+      { top: "61.8%", left: "55%", width: "22%", height: "2.0%" }, // watermark footer
+    ],
+  },
+  {
+    id: "phone-02",
+    image: STUDIO_ASSETS.phones.vinylClubGrid,
+    alt: "Social Media Architecture Archive 02",
+    angleDeg: 3.4,
+    offsetY: -8,
+    censorZones: [
+      { top: "11.0%", left: "21%", width: "44%", height: "3.2%" }, // top handle
+      { top: "15.0%", left: "16.8%", width: "18.8%", height: "9.8%", rounded: "9999px" }, // neon M logo
+      { top: "25.4%", left: "18%", width: "63%", height: "11.5%" }, // display name, location, link, followed-by handle
+      { top: "63.8%", left: "38.2%", width: "24%", height: "7.5%" }, // center grid card logo/venue title
+    ],
+  },
+  {
+    id: "phone-03",
+    image: STUDIO_ASSETS.phones.businessPlatformGrid,
+    alt: "Social Media Architecture Archive 03",
+    angleDeg: -2.4,
+    offsetY: 6,
+    censorZones: [
+      { top: "14.1%", left: "36%", width: "30%", height: "2.9%" }, // top handle
+      { top: "18.8%", left: "18%", width: "16.5%", height: "8.8%", rounded: "9999px" }, // brand avatar mark
+      { top: "27.8%", left: "18.5%", width: "64%", height: "7.8%" }, // display name + platform url
+      { top: "52.2%", left: "15.2%", width: "69.5%", height: "3.0%" }, // grid row 1 brand mark
+      { top: "54.2%", left: "16%", width: "23%", height: "3.6%" }, // tile 1 top brand headline
+      { top: "63.1%", left: "15.2%", width: "69.5%", height: "1.4%" }, // row 1 URL & phone numbers
+      { top: "64.6%", left: "38%", width: "46.5%", height: "2.4%" }, // row 2 top badges
+      { top: "74.9%", left: "15.2%", width: "69.5%", height: "1.5%" }, // row 2 URL & phone numbers
+      { top: "77.0%", left: "15.2%", width: "69.5%", height: "7.2%" }, // bottom logo & labels
+    ],
+  },
+  {
+    id: "phone-04",
+    image: STUDIO_ASSETS.phones.aviationFlightGrid,
+    alt: "Social Media Architecture Archive 04",
+    angleDeg: 4.0,
+    offsetY: -10,
+    censorZones: [
+      { top: "13.0%", left: "38%", width: "24%", height: "2.9%" }, // top handle
+      { top: "24.8%", left: "17%", width: "42%", height: "9.2%" }, // display name + role + url
+      { top: "58.8%", left: "15.2%", width: "23.5%", height: "2.0%" }, // pilot name on tile 1
+    ],
+  },
+  {
+    id: "phone-05",
+    image: STUDIO_ASSETS.phones.wellnessMatGrid,
+    alt: "Social Media Architecture Archive 05",
+    angleDeg: -3.6,
+    offsetY: 8,
+    censorZones: [
+      { top: "14.1%", left: "35%", width: "31%", height: "2.9%" }, // top handle
+      { top: "18.8%", left: "18%", width: "16.5%", height: "8.8%", rounded: "9999px" }, // logo circle
+      { top: "26.6%", left: "18.5%", width: "62%", height: "10.6%" }, // display title + url
+      { top: "53.4%", left: "39%", width: "22%", height: "11.5%" }, // tile 2 handwritten brand sheet
+      { top: "73.2%", left: "62%", width: "21%", height: "2.2%" }, // tile 6 watermark
+      { top: "77.2%", left: "15.5%", width: "68%", height: "7.2%" }, // bottom brand titles
+    ],
   },
 ];
+
+function MaskedPhonePlate({ item }: { item: PhoneItem }) {
+  return (
+    <div className="relative w-full aspect-[9/16] rounded-[2.1rem] overflow-hidden bg-[#121318] shadow-[0_18px_36px_rgba(0,0,0,0.34)] border border-black/30">
+      <SafeImage
+        src={item.image}
+        alt={item.alt}
+        className="w-full h-full object-cover object-center pointer-events-none select-none"
+      />
+      {/* Precision Charcoal Censor Overlays — locked to normalized screenshot coordinates */}
+      {item.censorZones.map((zone, idx) => (
+        <div
+          key={idx}
+          aria-hidden="true"
+          className="absolute bg-[#141519]/98 border border-white/10 pointer-events-none"
+          style={{
+            top: zone.top,
+            left: zone.left,
+            width: zone.width,
+            height: zone.height,
+            borderRadius: zone.rounded || "2px",
+          }}
+        />
+      ))}
+    </div>
+  );
+}
 
 export function SignaturePhoneGallery({ t }: { t: StudioTranslations }) {
   const viewportRef = useRef<HTMLDivElement | null>(null);
@@ -85,7 +133,7 @@ export function SignaturePhoneGallery({ t }: { t: StudioTranslations }) {
 
   const physics = useRef({
     offset: 0,
-    minOffset: -1200,
+    minOffset: -1000,
     dragging: false,
     startX: 0,
     startY: 0,
@@ -98,7 +146,7 @@ export function SignaturePhoneGallery({ t }: { t: StudioTranslations }) {
   });
 
   const [isDragging, setIsDragging] = useState(false);
-  const [enlarged, setEnlarged] = useState<FlatPhoneItem | null>(null);
+  const [enlarged, setEnlarged] = useState<PhoneItem | null>(null);
 
   const clampOffset = (val: number) => {
     const min = physics.current.minOffset;
@@ -149,7 +197,6 @@ export function SignaturePhoneGallery({ t }: { t: StudioTranslations }) {
     }
   };
 
-  // Window-bound pointer drag ensures smooth mouse & touch dragging without arrow buttons
   useEffect(() => {
     const handlePointerMove = (e: PointerEvent) => {
       const p = physics.current;
@@ -164,7 +211,6 @@ export function SignaturePhoneGallery({ t }: { t: StudioTranslations }) {
       }
 
       if (p.axisLocked === "y") {
-        // Yield gracefully to vertical page scroll on touch devices
         p.dragging = false;
         setIsDragging(false);
         return;
@@ -183,7 +229,7 @@ export function SignaturePhoneGallery({ t }: { t: StudioTranslations }) {
       p.dragging = false;
       setIsDragging(false);
 
-      let vel = p.velocity * 1.2;
+      let vel = p.velocity * 1.15;
       const glide = () => {
         if (Math.abs(vel) < 0.35) return;
         const next = p.offset + vel;
@@ -223,7 +269,6 @@ export function SignaturePhoneGallery({ t }: { t: StudioTranslations }) {
     setIsDragging(true);
   };
 
-  // Support natural trackpad / horizontal wheel scrolling across the tabletop
   const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
     const dominantX =
       Math.abs(e.deltaX) > Math.abs(e.deltaY)
@@ -241,15 +286,15 @@ export function SignaturePhoneGallery({ t }: { t: StudioTranslations }) {
   return (
     <section
       id="social-archive"
-      className="bg-[#DFDBD1] text-[#111115] py-20 lg:py-28 border-t border-[#111115]/10 overflow-hidden"
+      className="bg-[#DFDBD1] text-[#111115] py-16 lg:py-24 border-t border-black/15 overflow-hidden"
     >
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-12 pb-10">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pb-10">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <p className="text-xs tracking-[0.24em] text-[#5B564E] uppercase mb-2">
+            <p className="text-[10px] tracking-[0.28em] text-[#1E245E] uppercase font-semibold mb-2">
               {t.phoneGallery.kicker}
             </p>
-            <h2 className="font-editorial text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight">
+            <h2 className="font-editorial text-4xl sm:text-5xl font-medium tracking-tight">
               {t.phoneGallery.title}
             </h2>
           </div>
@@ -260,13 +305,13 @@ export function SignaturePhoneGallery({ t }: { t: StudioTranslations }) {
         </div>
       </div>
 
-      {/* Physical Studio Tabletop Surface — Overhead Top-Down Drag Stage */}
+      {/* Overhead Tabletop Horizontal Drag Stage — Strictly ONLY the 5 Phones, ZERO side text */}
       <div
         ref={viewportRef}
         onPointerDown={handlePointerDown}
         onWheel={handleWheel}
         dir="ltr"
-        className={`relative border-y border-[#111115]/15 overflow-hidden select-none ${
+        className={`relative border-y border-black/15 overflow-hidden select-none ${
           isDragging ? "cursor-grabbing" : "cursor-grab"
         }`}
         style={{
@@ -277,9 +322,9 @@ export function SignaturePhoneGallery({ t }: { t: StudioTranslations }) {
       >
         <div
           ref={trackRef}
-          className="inline-flex items-center gap-10 sm:gap-16 px-10 sm:px-20 py-16 sm:py-24 will-change-transform"
+          className="inline-flex items-center gap-10 sm:gap-16 px-10 sm:px-20 py-14 sm:py-20 will-change-transform"
         >
-          {TABLETOP_PHONES.map((item) => (
+          {ARCHIVE_PHONES.map((item) => (
             <button
               key={item.id}
               type="button"
@@ -288,47 +333,21 @@ export function SignaturePhoneGallery({ t }: { t: StudioTranslations }) {
               onClick={() => {
                 if (physics.current.movedDistance > 8) return;
                 setEnlarged(item);
-                trackEvent("portfolio_open", { item: item.id, source: "tabletop" });
+                trackEvent("portfolio_open", { item: item.id, source: "phone_archive" });
               }}
               aria-label={item.alt}
-              className="group relative shrink-0 focus-visible:outline-2 focus-visible:outline-[#5B4AE3] rounded-[2.6rem] transition-transform duration-300 cursor-pointer"
+              className="group relative shrink-0 w-[240px] sm:w-[270px] focus-visible:outline-2 focus-visible:outline-[#1E245E] rounded-[2.1rem] transition-transform duration-300 cursor-pointer"
               style={{
-                width: `${item.widthPx}px`,
                 transform: `translateY(${item.offsetY}px) rotate(${item.angleDeg}deg)`,
               }}
             >
-              {/* Soft Contact Shadow Resting Directly on Tabletop */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-x-3 -bottom-3 top-4 rounded-[2.6rem] bg-black/30 blur-xl transition-opacity group-hover:opacity-80"
-              />
-
-              {/* Flat Device Chassis Lying Face-Up */}
-              <div className="relative w-full aspect-[9/19] rounded-[2.5rem] p-[7px] bg-gradient-to-br from-[#3B3A3F] via-[#1C1C20] to-[#0E0E10] border border-black/40 shadow-[0_12px_24px_rgba(0,0,0,0.32)]">
-                <div className="relative w-full h-full rounded-[2.05rem] overflow-hidden bg-[#0E0E11]">
-                  <SafeImage
-                    src={item.image}
-                    alt={item.alt}
-                    className={`w-full h-full pointer-events-none select-none ${
-                      item.isFullDeviceImage
-                        ? "object-cover scale-[1.22] object-center"
-                        : item.image === STUDIO_ASSETS.editorial.knitSkiers
-                        ? "object-contain bg-[#F1EDE4]"
-                        : "object-cover"
-                    }`}
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.04] to-white/[0.16] pointer-events-none"
-                  />
-                </div>
-              </div>
+              <MaskedPhonePlate item={item} />
             </button>
           ))}
         </div>
       </div>
 
-      {/* Clean Enlarged Screen Inspection Lightbox */}
+      {/* Enlarged Inspection Lightbox with Identical Privacy Censor Masking */}
       {enlarged && (
         <div
           role="dialog"
@@ -339,31 +358,17 @@ export function SignaturePhoneGallery({ t }: { t: StudioTranslations }) {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-md w-full"
+            className="relative max-w-sm w-full"
           >
             <button
               type="button"
               onClick={() => setEnlarged(null)}
               aria-label={t.phoneGallery.closeLabel}
-              className="absolute -top-12 right-0 w-10 h-10 bg-white text-black flex items-center justify-center hover:bg-[#5B4AE3] hover:text-white transition-colors cursor-pointer"
+              className="absolute -top-11 right-0 w-9 h-9 bg-white text-black flex items-center justify-center hover:bg-[#1E245E] hover:text-white transition-colors cursor-pointer"
             >
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4" />
             </button>
-            <div className="w-full aspect-[9/19] rounded-[2.6rem] p-2.5 bg-[#1B1B1F] border border-white/20 shadow-2xl">
-              <div className="w-full h-full rounded-[2.1rem] overflow-hidden bg-black">
-                <SafeImage
-                  src={enlarged.image}
-                  alt={enlarged.alt}
-                  className={`w-full h-full ${
-                    enlarged.isFullDeviceImage
-                      ? "object-cover scale-[1.2] object-center"
-                      : enlarged.image === STUDIO_ASSETS.editorial.knitSkiers
-                      ? "object-contain bg-[#F1EDE4]"
-                      : "object-cover"
-                  }`}
-                />
-              </div>
-            </div>
+            <MaskedPhonePlate item={enlarged} />
           </div>
         </div>
       )}

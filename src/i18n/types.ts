@@ -35,11 +35,11 @@ export interface StudioTranslations {
     notFoundTitle: string;
     notFoundDescription: string;
   };
+  announcementBar: string[];
   nav: {
     creativeWorld: string;
-    photography: string;
     selectedWork: string;
-    stopMotion: string;
+    socialArchive: string;
     liveProjects: string;
     packages: string;
     about: string;
@@ -47,17 +47,16 @@ export interface StudioTranslations {
     startProject: string;
     soundOn: string;
     soundOff: string;
-    replayIntro: string;
+    menuLabel: string;
   };
-  opening: {
-    skip: string;
-    enterStudio: string;
-    soundPrompt: string;
-    signature: string;
-    scenes: string[];
+  cinemaStage: {
+    setReelLabel: string;
+    sculptureReelLabel: string;
+    soundHint: string;
   };
   hero: {
-    eyebrow: string;
+    brandSignature: string;
+    studioTagline: string;
     headline: string;
     supporting: string;
     primaryCta: string;
@@ -66,7 +65,8 @@ export interface StudioTranslations {
   manifesto: {
     kicker: string;
     statement: string;
-    pillars: string[];
+    photographyNote: string;
+    disciplines: string[];
   };
   creativeWorld: {
     kicker: string;
@@ -74,30 +74,17 @@ export interface StudioTranslations {
     subtitle: string;
     inspectCta: string;
     inquireService: string;
+    dragHint: string;
+    closeDetail: string;
     services: {
+      id: string;
       index: string;
       title: string;
+      editionColumn: string;
       summary: string;
-      deliverables: string;
+      detailText: string;
+      tags: string[];
     }[];
-  };
-  photography: {
-    kicker: string;
-    title: string;
-    subtitle: string;
-    aiSectionLabel: string;
-    aiTitle: string;
-    aiDescription: string;
-    aiCapabilities: string[];
-    proSectionLabel: string;
-    proTitle: string;
-    proDescription: string;
-    proCapabilities: string[];
-    proItems: {
-      title: string;
-      genre: string;
-    }[];
-    inquireCta: string;
   };
   selectedWork: {
     kicker: string;
@@ -122,33 +109,11 @@ export interface StudioTranslations {
     dragHint: string;
     closeLabel: string;
   };
-  stopMotion: {
-    kicker: string;
-    title: string;
-    subtitle: string;
-    stages: {
-      index: string;
-      shortLabel: string;
-      title: string;
-      subtitle: string;
-      description: string;
-      notes: string[];
-    }[];
-    scrubberLabel: string;
-    playFrames: string;
-    pauseFrames: string;
-    beforeAfter: string;
-    rawRig: string;
-    cleanPlate: string;
-    fullscreen: string;
-    prevStage: string;
-    nextStage: string;
-  };
   liveWebsites: {
     kicker: string;
     title: string;
     dragHint: string;
-    openExternal: string;
+    previewLabel: string;
   };
   studioIntro: {
     kicker: string;
@@ -167,6 +132,8 @@ export interface StudioTranslations {
     customSelectedPrefix: string;
     customEmpty: string;
     customCta: string;
+    rulesTitle: string;
+    rules: string[];
     tiers: {
       id: string;
       name: string;
@@ -181,9 +148,12 @@ export interface StudioTranslations {
     kicker: string;
     title: string;
     subtitle: string;
+    categoriesTitle: string;
+    packagesTitle: string;
     continueContact: string;
     continueWhatsApp: string;
     close: string;
+    categories: string[];
   };
   eni: {
     name: string;

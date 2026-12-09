@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { X, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, X } from "lucide-react";
 import { STUDIO_ASSETS, buildWhatsAppUrl } from "../data/studioData";
 import type { StudioTranslations } from "../i18n";
 import { trackEvent } from "../utils/analytics";
@@ -8,39 +8,34 @@ import { SafeImage } from "./SafeImage";
 interface CaseMedia {
   cover: string;
   gallery: string[];
-  preserveFullFrame?: boolean;
 }
 
 const CASE_MEDIA_MAP: Record<string, CaseMedia> = {
-  "knitwear-alpine": {
-    cover: STUDIO_ASSETS.editorial.knitSkiers,
-    gallery: [STUDIO_ASSETS.editorial.knitSkiers],
-    // Preserve full 4:5 frame so BOTH the upper skier and lower embroidered leopard motif stay 100% visible
-    preserveFullFrame: true,
+  "triko-leo": {
+    cover: STUDIO_ASSETS.editorial.trikoLeo,
+    gallery: [STUDIO_ASSETS.editorial.trikoLeo],
   },
-  "atelier-faubourg": {
-    cover: STUDIO_ASSETS.editorial.faubourgDoor,
+  "parisian-concierge": {
+    cover: STUDIO_ASSETS.editorial.parisianConcierge,
     gallery: [
-      STUDIO_ASSETS.editorial.faubourgDoor,
-      STUDIO_ASSETS.editorial.faubourgTrolley,
-      STUDIO_ASSETS.editorial.faubourgCabrio,
+      STUDIO_ASSETS.editorial.parisianConcierge,
+      STUDIO_ASSETS.editorial.parisianStreetTrolley,
+      STUDIO_ASSETS.editorial.parisianCabrio,
     ],
   },
   "seaside-flacon": {
-    cover: STUDIO_ASSETS.editorial.seasidePerfume,
+    cover: STUDIO_ASSETS.editorial.seasideBotanicals,
     gallery: [
-      STUDIO_ASSETS.editorial.seasidePerfume,
-      STUDIO_ASSETS.stopMotion.finalFilm,
-      STUDIO_ASSETS.editorial.ceramicsTravertine,
+      STUDIO_ASSETS.editorial.seasideBotanicals,
+      STUDIO_ASSETS.motion.cgiPerfumeWaves,
     ],
   },
   "couture-chiaroscuro": {
-    cover: STUDIO_ASSETS.editorial.coutureTableau,
+    cover: STUDIO_ASSETS.proPhoto.coutureTableau,
     gallery: [
-      STUDIO_ASSETS.editorial.coutureTableau,
-      STUDIO_ASSETS.aiModels.emeraldWindowPortrait,
-      STUDIO_ASSETS.aiModels.crimsonWideBeauty,
-      STUDIO_ASSETS.aiModels.monochromeSeatedCoat,
+      STUDIO_ASSETS.proPhoto.coutureTableau,
+      STUDIO_ASSETS.proPhoto.architecture,
+      STUDIO_ASSETS.proPhoto.ceramicsTravertine,
     ],
   },
 };
@@ -62,71 +57,70 @@ export function SelectedWorkSection({ t }: { t: StudioTranslations }) {
   return (
     <section
       id="selected-work"
-      className="bg-[#F6F5F1] text-[#111115] py-20 lg:py-28 border-t border-[#111115]/10"
+      className="bg-[#F6F5F1] text-[#111115] py-16 lg:py-22 border-t border-black/15"
     >
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-14 border-b border-[#111115]/15">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        {/* Compact Newspaper Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b-2 border-[#111115]">
           <div>
-            <p className="text-xs tracking-[0.24em] text-[#6E6A63] uppercase mb-3">
+            <p className="text-[10px] tracking-[0.28em] text-[#1E245E] uppercase font-semibold mb-2">
               {t.selectedWork.kicker}
             </p>
-            <h2 className="font-editorial text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight">
+            <h2 className="font-editorial text-4xl sm:text-5xl font-medium tracking-tight">
               {t.selectedWork.title}
             </h2>
           </div>
-          <p className="text-sm text-[#6E6A63] max-w-md leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#111115]/70 max-w-md leading-relaxed">
             {t.selectedWork.subtitle}
           </p>
         </div>
 
-        {/* Open Editorial Case-Study Rhythm — Borderless Image-Led Presentation */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-x-10 gap-y-16 pt-14 items-start">
+        {/* Balanced Compact 4-Column / 2-Column Editorial Plate Grid — ZERO Oversized Cropping */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-b border-black/15">
           {t.selectedWork.cases.map((item, idx) => {
-            const media = CASE_MEDIA_MAP[item.id] || CASE_MEDIA_MAP["knitwear-alpine"];
-            const isFullPreserve = Boolean(media.preserveFullFrame);
-            const colSpan = idx === 0 ? "md:col-span-5" : idx === 1 ? "md:col-span-7" : idx === 2 ? "md:col-span-7" : "md:col-span-5";
-            const frameRatio = isFullPreserve
-              ? "aspect-[4/5]"
-              : idx === 1 || idx === 2
-              ? "aspect-[16/10]"
-              : "aspect-[4/5]";
-
+            const media = CASE_MEDIA_MAP[item.id] || CASE_MEDIA_MAP["triko-leo"];
             return (
-              <article key={item.id} className={`${colSpan} flex flex-col`}>
+              <article
+                key={item.id}
+                className={`py-8 flex flex-col ${
+                  idx > 0 ? "border-t sm:border-t-0 lg:border-s border-black/15" : ""
+                } ${idx % 2 === 1 ? "sm:ps-6 lg:ps-5" : "sm:pe-6 lg:pe-5"} ${
+                  idx > 0 && idx < 3 ? "lg:px-5" : ""
+                } ${idx >= 2 ? "sm:border-t lg:border-t-0 border-black/15" : ""}`}
+              >
                 <button
                   type="button"
                   onClick={() => {
                     setSelectedId(item.id);
                     trackEvent("portfolio_open", { case_id: item.id });
                   }}
-                  className="group text-start w-full flex flex-col cursor-pointer focus-visible:outline-2 focus-visible:outline-[#5B4AE3]"
+                  className="group text-start w-full flex flex-col h-full cursor-pointer focus-visible:outline-2 focus-visible:outline-[#1E245E]"
                 >
-                  <div className={`w-full overflow-hidden bg-[#ECE8DF] ${frameRatio}`}>
+                  {/* Uncropped 4:5 frame preserving every corner of Triko Leo & Parisian Concierge */}
+                  <div className="w-full aspect-[4/5] bg-[#EAE6DC] border border-black/10 overflow-hidden flex items-center justify-center">
                     <SafeImage
                       src={media.cover}
                       alt={item.title}
-                      className={`w-full h-full transition-transform duration-700 ${
-                        isFullPreserve
-                          ? "object-contain group-hover:scale-[1.02]"
-                          : "object-cover group-hover:scale-[1.03]"
-                      }`}
+                      className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
                     />
                   </div>
 
-                  <div className="pt-5 space-y-3 border-b border-[#111115]/15 pb-6">
-                    <div className="flex items-center justify-between gap-4 text-[11px] tracking-[0.16em] uppercase text-[#6E6A63]">
-                      <span>{item.category}</span>
-                      <span className="inline-flex items-center gap-1 font-semibold text-[#111115] group-hover:text-[#5B4AE3] transition-colors">
-                        <span>{t.selectedWork.openCaseStudy}</span>
-                        <ArrowUpRight className="w-3.5 h-3.5 rtl:-scale-x-100" />
-                      </span>
+                  <div className="pt-4 space-y-2 flex-1 flex flex-col justify-between">
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between gap-2 text-[10px] tracking-[0.18em] uppercase text-[#111115]/55">
+                        <span>{item.category}</span>
+                        <span className="inline-flex items-center gap-1 font-semibold text-[#1E245E] group-hover:translate-x-0.5 transition-transform">
+                          <span>{t.selectedWork.openCaseStudy}</span>
+                          <ArrowUpRight className="w-3 h-3 rtl:-scale-x-100" />
+                        </span>
+                      </div>
+                      <h3 className="font-editorial text-2xl font-medium text-[#111115] group-hover:text-[#1E245E] transition-colors">
+                        {item.title}
+                      </h3>
+                      <p className="text-xs text-[#111115]/70 leading-relaxed">
+                        {item.description}
+                      </p>
                     </div>
-                    <h3 className="font-editorial text-3xl sm:text-4xl font-normal text-[#111115]">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm text-[#4A463F] leading-relaxed max-w-xl">
-                      {item.description}
-                    </p>
                   </div>
                 </button>
               </article>
@@ -135,7 +129,7 @@ export function SelectedWorkSection({ t }: { t: StudioTranslations }) {
         </div>
       </div>
 
-      {/* Case Study Detail Modal — Clean Open Layout without third-party brand claims */}
+      {/* Case Inspection Lightbox */}
       {selectedCase && selectedMedia && (
         <div
           role="dialog"
@@ -146,14 +140,14 @@ export function SelectedWorkSection({ t }: { t: StudioTranslations }) {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-5xl bg-[#F6F5F1] text-[#111115] overflow-hidden my-auto"
+            className="w-full max-w-5xl bg-[#F6F5F1] text-[#111115] overflow-hidden my-auto border border-black/15"
           >
-            <div className="px-6 py-5 border-b border-[#111115]/15 flex items-center justify-between gap-4">
+            <div className="px-6 py-4 border-b border-black/15 flex items-center justify-between gap-4">
               <div>
-                <p className="text-[11px] tracking-[0.16em] uppercase text-[#6E6A63]">
+                <p className="text-[10px] tracking-[0.2em] uppercase text-[#1E245E] font-medium">
                   {selectedCase.category}
                 </p>
-                <h3 className="font-editorial text-3xl sm:text-4xl mt-1">
+                <h3 className="font-editorial text-2xl sm:text-3xl mt-0.5">
                   {selectedCase.title}
                 </h3>
               </div>
@@ -162,20 +156,20 @@ export function SelectedWorkSection({ t }: { t: StudioTranslations }) {
                 type="button"
                 onClick={() => setSelectedId(null)}
                 aria-label={t.selectedWork.closeModal}
-                className="p-2.5 text-[#111115]/70 hover:text-[#111115] transition-colors cursor-pointer"
+                className="p-2 text-[#111115]/70 hover:text-[#111115] transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12">
-              <div className="lg:col-span-5 p-6 sm:p-8 border-b lg:border-b-0 lg:border-e border-[#111115]/15 space-y-6">
+              <div className="lg:col-span-5 p-6 sm:p-8 border-b lg:border-b-0 lg:border-e border-black/15 space-y-6">
                 <p className="text-sm leading-relaxed text-[#2C2A27]">
                   {selectedCase.description}
                 </p>
 
-                <div className="border-t border-[#111115]/10 pt-5">
-                  <h4 className="text-[11px] tracking-[0.18em] uppercase text-[#6E6A63] mb-1.5">
+                <div className="border-t border-black/10 pt-4">
+                  <h4 className="text-[10px] tracking-[0.2em] uppercase text-[#111115]/55 mb-1.5">
                     {t.selectedWork.directionLabel}
                   </h4>
                   <p className="text-sm leading-relaxed text-[#3E3B35]">
@@ -183,8 +177,8 @@ export function SelectedWorkSection({ t }: { t: StudioTranslations }) {
                   </p>
                 </div>
 
-                <div className="border-t border-[#111115]/10 pt-5">
-                  <h4 className="text-[11px] tracking-[0.18em] uppercase text-[#6E6A63] mb-2">
+                <div className="border-t border-black/10 pt-4">
+                  <h4 className="text-[10px] tracking-[0.2em] uppercase text-[#111115]/55 mb-2">
                     {t.selectedWork.servicesLabel}
                   </h4>
                   <p className="text-xs font-medium text-[#111115]">
@@ -194,24 +188,24 @@ export function SelectedWorkSection({ t }: { t: StudioTranslations }) {
 
                 <a
                   href={buildWhatsAppUrl(
-                    `Hello EN EDITIONS, I explored "${selectedCase.title}" and would like to discuss a project.`
+                    `Hello EN EDITIONS, I viewed "${selectedCase.title}" and would like to discuss a project.`
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-[#111115] text-[#F6F5F1] text-xs tracking-[0.14em] uppercase font-semibold hover:bg-[#5B4AE3] transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-[#111115] text-[#F6F5F1] text-xs tracking-[0.16em] uppercase font-medium hover:bg-[#1E245E] transition-colors"
                 >
                   <span>{t.nav.startProject}</span>
                   <ArrowUpRight className="w-4 h-4 rtl:-scale-x-100" />
                 </a>
               </div>
 
-              <div className="lg:col-span-7 p-6 sm:p-8 bg-[#EAE7DF] space-y-4 max-h-[70vh] overflow-y-auto">
+              <div className="lg:col-span-7 p-6 sm:p-8 bg-[#EAE7DF] space-y-4 max-h-[72vh] overflow-y-auto">
                 {selectedMedia.gallery.map((imgSrc, i) => (
-                  <div key={imgSrc} className="overflow-hidden bg-[#F6F5F1]">
+                  <div key={imgSrc} className="overflow-hidden bg-[#F6F5F1] border border-black/10">
                     <SafeImage
                       src={imgSrc}
-                      alt={`${selectedCase.title} frame ${i + 1}`}
-                      className="w-full h-auto object-contain"
+                      alt={`${selectedCase.title} plate ${i + 1}`}
+                      className="w-full h-auto max-h-[60vh] object-contain mx-auto"
                     />
                   </div>
                 ))}
