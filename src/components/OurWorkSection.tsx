@@ -1,111 +1,106 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LIVE_WEBSITES, type LiveWebsitePreview } from "../data/studioData";
 import type { StudioTranslations } from "../i18n";
 
-function NonNavigableEntryScreen({
+/**
+ * Scaled opening-fold visual preview ONLY:
+ * - Zero project/brand titles printed ("Yoga Mat Türkiye" & "POİMİO" omitted from visible UI)
+ * - Strictly non-clickable (`pointer-events-none`), zero external navigation, zero new tabs
+ * - Live iframe scaled responsively to container width via ResizeObserver so both sites
+ *   render cleanly side-by-side across mobile, tablet, and desktop.
+ */
+function VisualOpeningFrame({
   site,
-  previewLabel,
+  frameIndex,
 }: {
   site: LiveWebsitePreview;
-  previewLabel: string;
+  frameIndex: number;
 }) {
-  const [iframeLoaded, setIframeLoaded] = useState(false);
+  const frameRef = useRef<HTMLDivElement | null>(null);
+  const [scale, setScale] = useState(0.45);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    const el = frameRef.current;
+    if (!el) return;
+    const measure = () => {
+      const w = el.clientWidth;
+      if (w > 0) {
+        setScale(w / 1440);
+      }
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   return (
-    <article className="flex flex-col select-none">
-      {/* Modest, Clean Minimal Heading — NO platform names or external links */}
-      <div className="flex items-baseline justify-between gap-4 pb-3 border-b border-black/10 mb-4">
-        <h3 className="font-editorial text-xl sm:text-2xl font-normal tracking-tight text-[#111115]">
-          {site.title}
-        </h3>
-        <span className="text-[10px] tracking-[0.18em] uppercase text-[#111115]/45">
-          {previewLabel}
-        </span>
-      </div>
-
-      {/* Frozen Opening-Fold Visual Showcase Only — pointer-events-none, non-navigable */}
+    <div
+      ref={frameRef}
+      aria-label={`Web preview 0${frameIndex + 1}`}
+      className="relative aspect-[16/10] w-full overflow-hidden border pointer-events-none select-none bg-[#1B1D23]"
+      style={{
+        borderColor: site.themeBorder,
+        backgroundColor: site.themeBg,
+      }}
+    >
+      {/* Subtle architectural opening composition while live opening-fold iframe renders */}
       <div
-        className="relative aspect-[16/10] w-full overflow-hidden border pointer-events-none"
+        aria-hidden="true"
+        className="absolute inset-0 flex flex-col justify-between p-6 sm:p-8"
         style={{
-          backgroundColor: site.themeBg,
-          borderColor: site.themeBorder,
+          background:
+            site.backdropPalette === "calm-teal"
+              ? "linear-gradient(135deg, #1E282B 0%, #162024 55%, #0F171A 100%)"
+              : "linear-gradient(135deg, #242620 0%, #1B1E18 60%, #141612 100%)",
         }}
       >
-        {site.id === "yoga-mat-turkiye" ? (
-          /* Single authentic entry-screen hero view for Yoga Mat Türkiye (no duplicate bottom card) */
-          <div className="absolute inset-0">
-            <img
-              src={site.entryPreviewImage}
-              alt={`${site.title} entry visual`}
-              referrerPolicy="no-referrer"
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute inset-x-0 top-0 p-5 bg-gradient-to-b from-black/55 to-transparent flex items-center justify-between">
-              <span className="font-editorial text-lg text-white tracking-wide">
-                Yoga Mat Türkiye
-              </span>
-              <span className="text-[9px] tracking-[0.22em] uppercase text-white/80">
-                By Eda
-              </span>
-            </div>
-          </div>
-        ) : (
-          /* Clean visual entry-screen view for POİMİO — zero platform branding or URLs */
-          <div className="absolute inset-0">
+        <div className="flex items-center justify-between">
+          <span
+            className="w-10 h-px"
+            style={{ backgroundColor: site.themeAccent }}
+          />
+          <span className="font-mono-code text-[10px] tracking-[0.22em] text-white/30">
+            0{frameIndex + 1}
+          </span>
+        </div>
+
+        <div className="my-auto grid grid-cols-12 gap-4 items-center">
+          <div className="col-span-6 space-y-2.5">
+            <div className="h-3 w-3/4 bg-white/15" />
+            <div className="h-3 w-1/2 bg-white/10" />
             <div
-              className="absolute inset-0 flex flex-col justify-between p-7 sm:p-9"
-              style={{
-                background:
-                  "linear-gradient(135deg, #F4FAFB 0%, #E3F3F5 65%, #04B3BF1F 100%)",
-                color: site.themeText,
-              }}
-            >
-              <div className="flex items-center justify-between">
-                <span
-                  className="text-xs tracking-[0.24em] font-semibold"
-                  style={{ color: site.themeAccent }}
-                >
-                  POİMİO
-                </span>
-                <span className="w-10 h-px" style={{ backgroundColor: site.themeAccent }} />
-              </div>
-
-              <div className="my-auto max-w-sm space-y-2">
-                <p className="font-editorial text-3xl sm:text-4xl leading-tight text-[#2E383B]">
-                  POİMİO
-                </p>
-                <div className="w-14 h-px bg-[#04B3BF]" />
-              </div>
-
-              <div className="flex items-center justify-between text-[10px] tracking-[0.2em] uppercase text-[#2E383B]/60">
-                <span>Digital Brand World</span>
-                <span style={{ color: site.themeAccent }}>Web Experience</span>
-              </div>
-            </div>
-
-            {/* Locked top-fold opening screen overlay if permitted */}
-            <iframe
-              src={site.embedSource}
-              title={site.title}
-              loading="lazy"
-              tabIndex={-1}
-              aria-hidden="true"
-              onLoad={() => setIframeLoaded(true)}
-              sandbox="allow-scripts allow-same-origin"
-              className={`absolute top-0 left-0 border-0 pointer-events-none transition-opacity duration-500 ${
-                iframeLoaded ? "opacity-100" : "opacity-0"
-              }`}
-              style={{
-                width: "1280px",
-                height: "800px",
-                transform: "scale(0.49)",
-                transformOrigin: "top left",
-              }}
+              className="h-px w-12 mt-3"
+              style={{ backgroundColor: site.themeAccent }}
             />
           </div>
-        )}
+          <div className="col-span-6 aspect-[4/3] border border-white/10 bg-white/[0.03]" />
+        </div>
+
+        <div className="h-px w-full bg-white/10" />
       </div>
-    </article>
+
+      {/* True Live Opening-Fold Visual Capture — frozen, non-interactive */}
+      <iframe
+        src={site.embedSource}
+        title={`Web design showcase 0${frameIndex + 1}`}
+        loading="eager"
+        tabIndex={-1}
+        aria-hidden="true"
+        onLoad={() => setLoaded(true)}
+        sandbox="allow-scripts allow-same-origin"
+        className={`absolute top-0 left-0 border-0 pointer-events-none transition-opacity duration-500 ${
+          loaded ? "opacity-100" : "opacity-0"
+        }`}
+        style={{
+          width: "1440px",
+          height: "900px",
+          transform: `scale(${scale})`,
+          transformOrigin: "top left",
+        }}
+      />
+    </div>
   );
 }
 
@@ -113,32 +108,32 @@ export function OurWorkSection({ t }: { t: StudioTranslations }) {
   return (
     <section
       id="websites"
-      className="bg-[#F6F5F1] text-[#111115] py-16 lg:py-22 border-t border-black/15"
+      className="bg-[#141519] text-[#F2EFE9] py-16 lg:py-24 border-t border-white/10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-black/15">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-white/12">
           <div>
-            <p className="text-[10px] tracking-[0.28em] text-[#1E245E] uppercase font-semibold mb-2">
+            <p className="text-[10px] tracking-[0.3em] text-[#B81D2B] uppercase font-semibold mb-2">
               {t.liveWebsites.kicker}
             </p>
-            <h2 className="font-editorial text-4xl sm:text-5xl font-medium tracking-tight">
+            <h2 className="font-editorial text-4xl sm:text-5xl font-normal tracking-tight">
               {t.liveWebsites.title}
             </h2>
           </div>
-          <p className="text-xs text-[#111115]/60">{t.liveWebsites.dragHint}</p>
+          <p className="text-xs text-[#D4CFC6]/60">{t.liveWebsites.dragHint}</p>
         </div>
 
-        {/* Horizontal swipeable / Side-by-side Opening-Screen Visual Showcase ONLY */}
+        {/* Side-by-side non-navigable opening screens ONLY — ZERO visible site names */}
         <div
           style={{ touchAction: "pan-y" }}
           className="pt-10 flex lg:grid lg:grid-cols-2 gap-8 lg:gap-10 overflow-x-auto pb-4 snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          {LIVE_WEBSITES.map((site) => (
-            <div key={site.id} className="min-w-[85vw] sm:min-w-[480px] lg:min-w-0 snap-start">
-              <NonNavigableEntryScreen
-                site={site}
-                previewLabel={t.liveWebsites.previewLabel}
-              />
+          {LIVE_WEBSITES.map((site, idx) => (
+            <div
+              key={site.id}
+              className="min-w-[85vw] sm:min-w-[480px] lg:min-w-0 snap-start"
+            >
+              <VisualOpeningFrame site={site} frameIndex={idx} />
             </div>
           ))}
         </div>

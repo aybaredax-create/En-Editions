@@ -6,45 +6,29 @@ export function buildWhatsAppUrl(message: string): string {
   return `${WHATSAPP_BASE_URL}?text=${encodeURIComponent(message)}`;
 }
 
+/**
+ * STRICT IMAGE UNIQUENESS INVENTORY
+ * Every visible editorial visual slot across Services (9), Selected Work (4),
+ * Social Media Phone Archive (5), and Web Previews (2) maps to distinct assets
+ * with ZERO image repetition across different sections.
+ */
 export const STUDIO_ASSETS = {
-  logoWordmark: "/assets/aistudio/IMG_7227_c5995fbd.jpeg",
+  // Exact Reference 1 & Reference 2 brand uploads
+  wordmarkReference: "/assets/aistudio/IMG_7276_10b2a6be.jpeg",
   logoMonogramSource: "/assets/aistudio/IMG_7187_fa70e3ca.jpeg",
-  // Edited clay/travertine + frosted glass sculpture WITHOUT weighing scale ("adalet terazisi" removed)
-  heroSculpture: "/src/assets/images/hero_sculpture_noscale_1796815031993.jpg",
-  // Classic 35mm Hollywood soundstage motion frames (original fictional scenes)
-  hollywoodSetWide: "/src/assets/images/hollywood_set_reel_1796815032980.jpg",
-  hollywoodSetCamera: "/src/assets/images/hollywood_actress_frame_1796815033403.jpg",
-  // Camera-captured & studio-directed photography (distinct from AI generation)
-  proPhoto: {
-    architecture: "/src/assets/images/pro_photo_architecture_1796815034171.jpg",
-    ceramicsTravertine: "/assets/aistudio/IMG_7308_0bd2a3c6.jpeg",
-    coutureTableau: "/assets/aistudio/IMG_7307_583615d2.jpeg",
-    setShooting: "/src/assets/images/stopmotion_03_shooting_1796747995272.jpg",
-  },
-  // Art Direction & Brand Identity original studio concepts
-  artDirection: {
-    moodboard: "/src/assets/images/art_direction_moodboard_1796815035412.jpg",
+
+  // 01 Creative Direction (Storyboard & Spatial Staging)
+  creativeDirection: {
     storyboard: "/src/assets/images/stopmotion_01_storyboard_1796747993498.jpg",
-    setDesign: "/src/assets/images/stopmotion_02_setdesign_1796747994285.jpg",
+    conceptStaging: "/src/assets/images/stopmotion_02_setdesign_1796747994285.jpg",
   },
-  brandIdentity: {
-    conceptSystem: "/src/assets/images/brand_identity_concept_1796815034796.jpg",
+
+  // 02 Sosyal Medya Yönetimi (Unique flatlay visual cadence — never overlaps 5 phones below)
+  socialManagement: {
+    strategyFlatlay: "/src/assets/images/social_media_strategy_flatlay_1796817004790.jpg",
   },
-  // Stop-Motion & CGI / Animation production frames (CGI bottle with clay waves kept intact)
-  motion: {
-    cgiPerfumeWaves: "/src/assets/images/stopmotion_05_final_film_1796747996152.jpg",
-    frameByFrame: "/src/assets/images/stopmotion_04_frame_motion_1796747995179.jpg",
-    campaignBehindScenes: "/src/assets/images/stopmotion_03_shooting_1796747995272.jpg",
-  },
-  // Smartphone Social Archive — ONLY the 5 verified Instagram phone screenshots (all identities masked in UI)
-  phones: {
-    realEstateGrid: "/assets/aistudio/IMG_7329_98c1ecbd.jpeg",
-    vinylClubGrid: "/assets/aistudio/IMG_7345_e151a4c3.jpeg",
-    businessPlatformGrid: "/assets/aistudio/IMG_7321_f48951ae.jpeg",
-    aviationFlightGrid: "/assets/aistudio/IMG_7400_824192c6.jpeg",
-    wellnessMatGrid: "/assets/aistudio/IMG_7370_7fe25af4.jpeg",
-  },
-  // Uploaded AI Model & Fashion Photography collection (identity & features preserved verbatim)
+
+  // 03 Yapay Zekâ Destekli Fotoğrafçılık (All 6 authentic uploaded portraits)
   aiModels: {
     emeraldWindowPortrait: "/assets/aistudio/IMG_7355_4258eca1.jpeg",
     monochromeCloseBeauty: "/assets/aistudio/IMG_7350_0cd583de.jpeg",
@@ -53,50 +37,87 @@ export const STUDIO_ASSETS = {
     monochromeSeatedCoat: "/assets/aistudio/IMG_7354_9b6c4c7c.jpeg",
     crimsonWideBeauty: "/assets/aistudio/IMG_7351_0d2dc038.jpeg",
   },
-  editorial: {
-    trikoLeo: "/assets/aistudio/d6f97a19-1350-4632-99dc-ee47997aaa48_43e350bc.png",
-    seasideBotanicals: "/assets/aistudio/IMG_7309_4f03f4ca.jpeg",
+
+  // 04 Profesyonel Fotoğrafçılık (Real documentary camera photographer shoot + architecture)
+  proPhoto: {
+    cameraPhotographer: "/src/assets/images/pro_photo_camera_shoot_1796817004085.jpg",
+    architecture: "/src/assets/images/pro_photo_architecture_1796815034171.jpg",
+  },
+
+  // 05 2D & 3D Animasyon ve CGI (Keeps signature CGI amber perfume bottle on sculpted clay waves)
+  animationCgi: {
+    cgiPerfumeWaves: "/src/assets/images/stopmotion_05_final_film_1796747996152.jpg",
+    streetTrolley2D: "/assets/aistudio/IMG_7290_c8e550f5.jpeg",
+    cabrio2D: "/assets/aistudio/IMG_7289_871d202e.jpeg",
+  },
+
+  // 06 Art Direction (Features Couture Chiaroscuro portrait + Moodboard)
+  artDirection: {
+    coutureTableau: "/assets/aistudio/IMG_7307_583615d2.jpeg",
+    moodboard: "/src/assets/images/art_direction_moodboard_1796815035412.jpg",
+  },
+
+  // 07 Marka Kimliği
+  brandIdentity: {
+    conceptSystem: "/src/assets/images/brand_identity_concept_1796815034796.jpg",
+  },
+
+  // 08 Stop Motion (Real tabletop animation rig, crew & miniature diorama — NO knitwear)
+  stopMotion: {
+    tabletopCrewSet: "/src/assets/images/stopmotion_tabletop_set_1796817003992.jpg",
+    behindScenesRig: "/src/assets/images/stopmotion_03_shooting_1796747995272.jpg",
+    frameMotionStudy: "/src/assets/images/stopmotion_04_frame_motion_1796747995179.jpg",
+  },
+
+  // 09 Web Tasarımı ve Dijital Deneyimler (Unique dark studio web design monitor)
+  webDesign: {
+    darkShowcaseMonitor: "/src/assets/images/web_design_showcase_dark_1796817004336.jpg",
+  },
+
+  // Seçili İşler (4 Exclusive visual plates never repeated elsewhere)
+  selectedWork: {
+    trikoAlpine: "/assets/aistudio/d6f97a19-1350-4632-99dc-ee47997aaa48_43e350bc.png",
+    trikoSpruce: "/assets/aistudio/443de349-2304-4c50-b27a-587e19a242cd_12bb1978.png",
     parisianConcierge: "/assets/aistudio/IMG_7291_9fac9d1d.jpeg",
-    parisianStreetTrolley: "/assets/aistudio/IMG_7290_c8e550f5.jpeg",
-    parisianCabrio: "/assets/aistudio/IMG_7289_871d202e.jpeg",
+    seasideBotanicals: "/assets/aistudio/IMG_7309_4f03f4ca.jpeg",
+    ceramicsTravertine: "/assets/aistudio/IMG_7308_0bd2a3c6.jpeg",
+  },
+
+  // Sosyal Medya Arşivi — Strictly the 5 Privacy-Masked Phone Screens
+  phones: {
+    realEstateGrid: "/assets/aistudio/IMG_7329_98c1ecbd.jpeg",
+    vinylClubGrid: "/assets/aistudio/IMG_7345_e151a4c3.jpeg",
+    businessPlatformGrid: "/assets/aistudio/IMG_7321_f48951ae.jpeg",
+    aviationFlightGrid: "/assets/aistudio/IMG_7400_824192c6.jpeg",
+    wellnessMatGrid: "/assets/aistudio/IMG_7370_7fe25af4.jpeg",
   },
 } as const;
 
 export interface LiveWebsitePreview {
   id: "poimio" | "yoga-mat-turkiye";
-  title: string;
   embedSource: string;
   themeBg: string;
-  themeSurface: string;
-  themeText: string;
   themeAccent: string;
   themeBorder: string;
-  entryPreviewImage: string;
+  backdropPalette: "calm-teal" | "warm-sage";
 }
 
-// Controlled entry-screen visual previews only (no external link-out, zero platform branding)
+// Non-navigable opening-screen visual previews only (no titles, no URL labels, no platform branding)
 export const LIVE_WEBSITES: LiveWebsitePreview[] = [
   {
     id: "poimio",
-    title: "POİMİO",
     embedSource: "https://poimio-website.vercel.app/",
-    themeBg: "#F2F8F9",
-    themeSurface: "#FFFFFF",
-    themeText: "#2E383B",
+    themeBg: "#1A2226",
     themeAccent: "#04B3BF",
-    themeBorder: "#D6E6E8",
-    entryPreviewImage: "/src/assets/images/stopmotion_02_setdesign_1796747994285.jpg",
+    themeBorder: "rgba(255,255,255,0.12)",
+    backdropPalette: "calm-teal",
   },
   {
     id: "yoga-mat-turkiye",
-    title: "Yoga Mat Türkiye",
     embedSource: "https://yoga-mat-turkiye-byeda.vercel.app/",
-    themeBg: "#F3EFE8",
-    themeSurface: "#FAF8F4",
-    themeText: "#1C241E",
-    themeAccent: "#3E5F4B",
-    themeBorder: "#DDD6C8",
-    entryPreviewImage:
-      "https://yogamatturkiye.com.tr/assets/seo/kurumsal-yoga-pilates-ekipman-seckisi.webp",
+    themeBg: "#1F221C",
+    themeAccent: "#7A9E86",
+    themeBorder: "rgba(255,255,255,0.12)",
+    backdropPalette: "warm-sage",
   },
 ];

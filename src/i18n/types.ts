@@ -35,38 +35,32 @@ export interface StudioTranslations {
     notFoundTitle: string;
     notFoundDescription: string;
   };
-  announcementBar: string[];
+  marqueeServices: {
+    serviceId: string;
+    label: string;
+  }[];
   nav: {
     creativeWorld: string;
     selectedWork: string;
     socialArchive: string;
     liveProjects: string;
     packages: string;
-    about: string;
     contact: string;
     startProject: string;
     soundOn: string;
     soundOff: string;
     menuLabel: string;
   };
-  cinemaStage: {
-    setReelLabel: string;
-    sculptureReelLabel: string;
-    soundHint: string;
-  };
   hero: {
-    brandSignature: string;
     studioTagline: string;
     headline: string;
-    supporting: string;
-    primaryCta: string;
-    secondaryCta: string;
+    servicesLine: string;
+    sculptureHint: string;
   };
   manifesto: {
     kicker: string;
-    statement: string;
-    photographyNote: string;
-    disciplines: string[];
+    lead: string;
+    body: string;
   };
   creativeWorld: {
     kicker: string;
@@ -113,20 +107,12 @@ export interface StudioTranslations {
     kicker: string;
     title: string;
     dragHint: string;
-    previewLabel: string;
-  };
-  studioIntro: {
-    kicker: string;
-    title: string;
-    biography: string;
-    credentials: string[];
   };
   packages: {
     kicker: string;
     title: string;
     note: string;
     requestQuote: string;
-    customProminentLabel: string;
     customTitle: string;
     customDescription: string;
     customSelectedPrefix: string;
@@ -155,11 +141,9 @@ export interface StudioTranslations {
     close: string;
     categories: string[];
   };
-  eni: {
+  elin: {
     name: string;
     subtitle: string;
-    demoBadge: string;
-    demoNotice: string;
     welcome: string;
     starters: string[];
     placeholder: string;
@@ -177,7 +161,6 @@ export interface StudioTranslations {
     studioLabel: string;
     whatsappLabel: string;
     instagramLabel: string;
-    webhookNotice: string;
     nameLabel: string;
     namePlaceholder: string;
     emailLabel: string;
@@ -188,21 +171,17 @@ export interface StudioTranslations {
     preferredLangLabel: string;
     messageLabel: string;
     messagePlaceholder: string;
-    submitBtn: string;
-    submittingBtn: string;
     sendWhatsAppBtn: string;
-    checkBackendBtn: string;
     validationRequired: string;
     validationEmail: string;
-    successMessage: string;
     projectTypes: string[];
   };
   footer: {
-    tagline: string;
     navigationLabel: string;
     connectLabel: string;
     languagesLabel: string;
-    closingLine: string;
+    signature: string;
+    shortBio: string;
   };
   notFound: {
     code: string;

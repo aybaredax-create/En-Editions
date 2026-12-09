@@ -3,8 +3,6 @@ import {
   ArrowUpRight,
   Instagram,
   MessageCircle,
-  AlertCircle,
-  CheckCircle2,
   Volume2,
   VolumeX,
 } from "lucide-react";
@@ -16,6 +14,7 @@ import {
   type StudioTranslations,
 } from "../i18n";
 import { trackEvent } from "../utils/analytics";
+import { BrandWordmark } from "./BrandMarks";
 
 interface VisualWorldAndContactProps {
   t: StudioTranslations;
@@ -42,12 +41,7 @@ export function VisualWorldAndContact({
     LOCALE_META[locale].nativeName
   );
   const [message, setMessage] = useState("");
-  const [webhookConfigured, setWebhookConfigured] = useState<boolean | null>(null);
-  const [submitting, setSubmitting] = useState(false);
-  const [submitState, setSubmitState] = useState<{
-    type: "success" | "unconfigured" | "error";
-    text: string;
-  } | null>(null);
+  const [validationError, setValidationError] = useState<string | null>(null);
 
   useEffect(() => {
     setProjectType(t.contact.projectTypes[0]);
@@ -57,147 +51,78 @@ export function VisualWorldAndContact({
   useEffect(() => {
     if (!selectedPackageNote) return;
     setMessage((prev) =>
-      prev.trim()
-        ? `${selectedPackageNote}\n\n${prev}`
-        : `${selectedPackageNote}\n\n`
+      prev.trim() ? `${selectedPackageNote}\n\n${prev}` : `${selectedPackageNote}\n\n`
     );
   }, [selectedPackageNote]);
 
-  useEffect(() => {
-    fetch("/api/status")
-      .then((res) => res.json())
-      .then((data) => {
-        setWebhookConfigured(Boolean(data?.contactWebhookConfigured));
-      })
-      .catch(() => setWebhookConfigured(false));
-  }, []);
-
   const buildFormWhatsAppUrl = () => {
     const lines = [
-      `Hello EN EDITIONS By Eda,`,
-      name ? `Name: ${name}` : "",
-      brand ? `Brand: ${brand}` : "",
-      email ? `Email: ${email}` : "",
-      projectType ? `Scope: ${projectType}` : "",
-      preferredLanguage ? `Preferred Language: ${preferredLanguage}` : "",
-      message ? `Message: ${message}` : "",
+      `Merhaba EN EDITIONS By Eda,`,
+      name ? `Ad Soyad: ${name}` : "",
+      brand ? `Marka: ${brand}` : "",
+      email ? `E-posta: ${email}` : "",
+      projectType ? `Kapsam / Alan: ${projectType}` : "",
+      preferredLanguage ? `Dil: ${preferredLanguage}` : "",
+      message ? `Not: ${message}` : "",
     ].filter(Boolean);
     return buildWhatsAppUrl(lines.join("\n"));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitState(null);
-
-    if (!name.trim() || !email.trim() || !message.trim()) {
-      setSubmitState({
-        type: "error",
-        text: t.contact.validationRequired,
-      });
+  const handleWhatsAppLinkClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    setValidationError(null);
+    if (name.trim() && email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      e.preventDefault();
+      setValidationError(t.contact.validationEmail);
       return;
     }
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setSubmitState({
-        type: "error",
-        text: t.contact.validationEmail,
-      });
-      return;
-    }
-
-    trackEvent("contact_form_attempt", {
+    trackEvent("whatsapp_click", {
+      source: "contact_form_handoff",
       locale,
       project_type: projectType,
     });
-
-    setSubmitting(true);
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name,
-          brand,
-          email,
-          projectType,
-          preferredLanguage,
-          description: message,
-        }),
-      });
-      const data = await res.json();
-
-      if (res.ok && data.delivered) {
-        setSubmitState({
-          type: "success",
-          text: t.contact.successMessage,
-        });
-        setName("");
-        setBrand("");
-        setEmail("");
-        setMessage("");
-      } else if (data?.mode === "unconfigured") {
-        setSubmitState({
-          type: "unconfigured",
-          text: t.contact.webhookNotice,
-        });
-      } else {
-        setSubmitState({
-          type: "error",
-          text: data?.error || t.contact.webhookNotice,
-        });
-      }
-    } catch {
-      setSubmitState({
-        type: "error",
-        text: t.contact.webhookNotice,
-      });
-    } finally {
-      setSubmitting(false);
-    }
   };
 
   return (
     <>
-      {/* CONTACT EXPERIENCE */}
+      {/* PROJE BAŞLAT / İLETİŞİM (Dark Smoked Luxury Surface, Direct Working WhatsApp Flow) */}
       <section
         id="contact"
-        className="bg-[#F6F5F1] text-[#111115] py-16 lg:py-24 border-t border-black/15"
+        className="bg-[#141519] text-[#F2EFE9] py-16 lg:py-24 border-t border-white/10"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-5 flex flex-col justify-between space-y-10">
             <div>
-              <p className="text-[10px] tracking-[0.28em] text-[#1E245E] uppercase font-semibold mb-2">
+              <p className="text-[10px] tracking-[0.3em] text-[#B81D2B] uppercase font-semibold mb-2">
                 {t.contact.kicker}
               </p>
-              <h2 className="font-editorial text-4xl sm:text-5xl font-medium tracking-tight">
+              <h2 className="font-editorial text-4xl sm:text-5xl font-normal tracking-tight">
                 {t.contact.title}
               </h2>
-              <p className="mt-4 text-sm sm:text-base text-[#57534C] leading-relaxed max-w-md">
+              <p className="mt-4 text-sm sm:text-base text-[#D4CFC6]/75 leading-relaxed max-w-md">
                 {t.contact.subtitle}
               </p>
             </div>
 
-            <div className="border-t border-black/15 pt-8 space-y-6">
+            <div className="border-t border-white/12 pt-8 space-y-6">
               <div>
-                <p className="text-[10px] tracking-[0.2em] text-[#6E6A63] uppercase">
+                <p className="text-[10px] tracking-[0.22em] text-[#D4CFC6]/50 uppercase mb-2">
                   {t.contact.studioLabel}
                 </p>
-                <p className="font-editorial text-2xl mt-1">
-                  EN EDITIONS{" "}
-                  <span className="italic font-normal text-[#111115]/70">
-                    By Eda
-                  </span>
-                </p>
+                <BrandWordmark
+                  tone="light"
+                  className="h-6 sm:h-7 w-auto"
+                  alt="EN EDITIONS"
+                />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
-                  <p className="text-[10px] tracking-[0.2em] text-[#6E6A63] uppercase">
+                  <p className="text-[10px] tracking-[0.2em] text-[#D4CFC6]/50 uppercase">
                     {t.contact.whatsappLabel}
                   </p>
                   <a
                     href={buildWhatsAppUrl(
-                      "Hello EN EDITIONS By Eda, I would like to start a creative project."
+                      "Merhaba EN EDITIONS By Eda, yeni bir proje görüşmek istiyorum."
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -205,15 +130,15 @@ export function VisualWorldAndContact({
                     onClick={() =>
                       trackEvent("whatsapp_click", { source: "contact_info" })
                     }
-                    className="mt-1 inline-flex items-center gap-2 text-base font-medium hover:text-[#1E245E] transition-colors"
+                    className="mt-1.5 inline-flex items-center gap-2 text-base font-medium text-[#F2EFE9] hover:text-[#B81D2B] transition-colors"
                   >
-                    <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                    <MessageCircle className="w-4 h-4" />
                     <span>+90 543 933 69 16</span>
                   </a>
                 </div>
 
                 <div>
-                  <p className="text-[10px] tracking-[0.2em] text-[#6E6A63] uppercase">
+                  <p className="text-[10px] tracking-[0.2em] text-[#D4CFC6]/50 uppercase">
                     {t.contact.instagramLabel}
                   </p>
                   <a
@@ -221,9 +146,9 @@ export function VisualWorldAndContact({
                     target="_blank"
                     rel="noopener noreferrer"
                     dir="ltr"
-                    className="mt-1 inline-flex items-center gap-2 text-base font-medium hover:text-[#1E245E] transition-colors"
+                    className="mt-1.5 inline-flex items-center gap-2 text-base font-medium text-[#F2EFE9] hover:text-[#B81D2B] transition-colors"
                   >
-                    <Instagram className="w-4 h-4" aria-hidden="true" />
+                    <Instagram className="w-4 h-4" />
                     <span>@eneditions</span>
                   </a>
                 </div>
@@ -231,58 +156,53 @@ export function VisualWorldAndContact({
             </div>
           </div>
 
-          <div className="lg:col-span-7 border-t lg:border-t-0 lg:border-s border-black/15 pt-8 lg:pt-0 lg:ps-12">
-            {webhookConfigured === false && (
-              <div className="mb-6 pb-4 border-b border-black/15 text-xs text-[#57534C] flex items-start gap-3">
-                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#1E245E]" />
-                <span>{t.contact.webhookNotice}</span>
-              </div>
-            )}
-
-            <form onSubmit={handleSubmit} noValidate className="space-y-5">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div className="lg:col-span-7 border-t lg:border-t-0 lg:border-s border-white/12 pt-8 lg:pt-0 lg:ps-12">
+            <form
+              onSubmit={(e) => e.preventDefault()}
+              noValidate
+              className="space-y-6"
+            >
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="block text-[10px] tracking-[0.16em] uppercase text-[#6E6A63] mb-2"
+                    className="block text-[10px] tracking-[0.18em] uppercase text-[#D4CFC6]/60 mb-2"
                   >
                     {t.contact.nameLabel}
                   </label>
                   <input
                     id="contact-name"
                     type="text"
-                    required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder={t.contact.namePlaceholder}
-                    className="w-full px-4 py-3 bg-white border border-black/15 text-sm focus:outline-none focus:border-[#1E245E]"
+                    className="w-full px-0 py-2.5 bg-transparent border-b border-white/20 text-sm text-[#F2EFE9] placeholder:text-white/30 focus:outline-none focus:border-[#B81D2B]"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="block text-[10px] tracking-[0.16em] uppercase text-[#6E6A63] mb-2"
+                    className="block text-[10px] tracking-[0.18em] uppercase text-[#D4CFC6]/60 mb-2"
                   >
                     {t.contact.emailLabel}
                   </label>
                   <input
                     id="contact-email"
                     type="email"
-                    required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder={t.contact.emailPlaceholder}
-                    className="w-full px-4 py-3 bg-white border border-black/15 text-sm focus:outline-none focus:border-[#1E245E]"
+                    className="w-full px-0 py-2.5 bg-transparent border-b border-white/20 text-sm text-[#F2EFE9] placeholder:text-white/30 focus:outline-none focus:border-[#B81D2B]"
                   />
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
                 <div>
                   <label
                     htmlFor="contact-brand"
-                    className="block text-[10px] tracking-[0.16em] uppercase text-[#6E6A63] mb-2"
+                    className="block text-[10px] tracking-[0.18em] uppercase text-[#D4CFC6]/60 mb-2"
                   >
                     {t.contact.brandLabel}
                   </label>
@@ -292,14 +212,14 @@ export function VisualWorldAndContact({
                     value={brand}
                     onChange={(e) => setBrand(e.target.value)}
                     placeholder={t.contact.brandPlaceholder}
-                    className="w-full px-4 py-3 bg-white border border-black/15 text-sm focus:outline-none focus:border-[#1E245E]"
+                    className="w-full px-0 py-2.5 bg-transparent border-b border-white/20 text-sm text-[#F2EFE9] placeholder:text-white/30 focus:outline-none focus:border-[#B81D2B]"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-type"
-                    className="block text-[10px] tracking-[0.16em] uppercase text-[#6E6A63] mb-2"
+                    className="block text-[10px] tracking-[0.18em] uppercase text-[#D4CFC6]/60 mb-2"
                   >
                     {t.contact.projectTypeLabel}
                   </label>
@@ -307,10 +227,10 @@ export function VisualWorldAndContact({
                     id="contact-type"
                     value={projectType}
                     onChange={(e) => setProjectType(e.target.value)}
-                    className="w-full px-4 py-3 bg-white border border-black/15 text-sm focus:outline-none focus:border-[#1E245E]"
+                    className="w-full px-0 py-2.5 bg-[#141519] border-b border-white/20 text-sm text-[#F2EFE9] focus:outline-none focus:border-[#B81D2B]"
                   >
                     {t.contact.projectTypes.map((type) => (
-                      <option key={type} value={type}>
+                      <option key={type} value={type} className="bg-[#16171C]">
                         {type}
                       </option>
                     ))}
@@ -320,7 +240,7 @@ export function VisualWorldAndContact({
                 <div>
                   <label
                     htmlFor="contact-lang"
-                    className="block text-[10px] tracking-[0.16em] uppercase text-[#6E6A63] mb-2"
+                    className="block text-[10px] tracking-[0.18em] uppercase text-[#D4CFC6]/60 mb-2"
                   >
                     {t.contact.preferredLangLabel}
                   </label>
@@ -328,10 +248,14 @@ export function VisualWorldAndContact({
                     id="contact-lang"
                     value={preferredLanguage}
                     onChange={(e) => setPreferredLanguage(e.target.value)}
-                    className="w-full px-4 py-3 bg-white border border-black/15 text-sm focus:outline-none focus:border-[#1E245E]"
+                    className="w-full px-0 py-2.5 bg-[#141519] border-b border-white/20 text-sm text-[#F2EFE9] focus:outline-none focus:border-[#B81D2B]"
                   >
                     {SUPPORTED_LOCALES.map((loc) => (
-                      <option key={loc} value={LOCALE_META[loc].nativeName}>
+                      <option
+                        key={loc}
+                        value={LOCALE_META[loc].nativeName}
+                        className="bg-[#16171C]"
+                      >
                         {LOCALE_META[loc].nativeName}
                       </option>
                     ))}
@@ -342,100 +266,63 @@ export function VisualWorldAndContact({
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="block text-[10px] tracking-[0.16em] uppercase text-[#6E6A63] mb-2"
+                  className="block text-[10px] tracking-[0.18em] uppercase text-[#D4CFC6]/60 mb-2"
                 >
                   {t.contact.messageLabel}
                 </label>
                 <textarea
                   id="contact-message"
                   rows={4}
-                  required
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder={t.contact.messagePlaceholder}
-                  className="w-full px-4 py-3 bg-white border border-black/15 text-sm focus:outline-none focus:border-[#1E245E]"
+                  className="w-full px-0 py-2.5 bg-transparent border-b border-white/20 text-sm text-[#F2EFE9] placeholder:text-white/30 focus:outline-none focus:border-[#B81D2B]"
                 />
               </div>
 
-              {submitState && (
-                <div
-                  role="status"
-                  className={`p-4 border text-xs leading-relaxed flex items-start gap-2.5 ${
-                    submitState.type === "success"
-                      ? "bg-emerald-50 border-emerald-300 text-emerald-900"
-                      : "bg-[#EAE7DF] border-black/20 text-[#111115]"
-                  }`}
-                >
-                  {submitState.type === "success" ? (
-                    <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-700" />
-                  ) : (
-                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#1E245E]" />
-                  )}
-                  <span>{submitState.text}</span>
-                </div>
+              {validationError && (
+                <p role="alert" className="text-xs text-[#E57373]">
+                  {validationError}
+                </p>
               )}
 
-              <div className="flex flex-wrap items-center gap-4 pt-2">
-                {webhookConfigured && (
-                  <button
-                    type="submit"
-                    disabled={submitting}
-                    className="px-6 py-3.5 bg-[#111115] text-[#F6F5F1] text-xs tracking-[0.16em] font-semibold hover:bg-[#1E245E] transition-colors disabled:opacity-50 cursor-pointer"
-                  >
-                    {submitting ? t.contact.submittingBtn : t.contact.submitBtn}
-                  </button>
-                )}
-
+              <div className="pt-2">
                 <a
                   href={buildFormWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() =>
-                    trackEvent("whatsapp_click", { source: "contact_form_handoff" })
-                  }
-                  className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#1E245E] text-white text-xs tracking-[0.16em] font-semibold hover:bg-[#111115] transition-colors"
+                  onClick={handleWhatsAppLinkClick}
+                  className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-[#B81D2B] text-white text-xs tracking-[0.18em] uppercase font-medium hover:bg-[#991521] transition-colors"
                 >
                   <span>{t.contact.sendWhatsAppBtn}</span>
-                  <ArrowUpRight className="w-4 h-4 rtl:-scale-x-100" aria-hidden="true" />
+                  <ArrowUpRight className="w-4 h-4 rtl:-scale-x-100" />
                 </a>
-
-                {!webhookConfigured && (
-                  <button
-                    type="submit"
-                    disabled={submitting}
-                    className="px-5 py-3.5 border border-black/25 text-xs tracking-[0.14em] font-medium hover:bg-[#EAE7DF] transition-colors cursor-pointer"
-                  >
-                    {t.contact.checkBackendBtn}
-                  </button>
-                )}
               </div>
             </form>
           </div>
         </div>
       </section>
 
-      {/* CLEAN EDITORIAL FOOTER (ZERO DOT BULLETS, NO OLD REMOVED SECTIONS) */}
-      <footer className="bg-[#0B0B0D] text-[#F6F5F1] border-t border-white/10 pt-16 pb-12">
+      {/* DARK SMOKED LUXURY FOOTER — Exact Ref 1 EN EDITIONS wordmark, clean minimal bottom-right EN EDITIONS BY EDA + short bio */}
+      <footer className="bg-[#0E0F13] text-[#F2EFE9] border-t border-white/10 pt-16 pb-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-white/10">
-            <div className="lg:col-span-4 space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-white/10 items-start">
+            {/* Prominent Exact Reference 1 Typography Logo */}
+            <div className="lg:col-span-4 space-y-5">
+              <BrandWordmark
+                tone="light"
+                className="h-9 sm:h-11 w-auto"
+                alt="EN EDITIONS"
+              />
               <div>
-                <p className="font-editorial text-4xl tracking-tight">EN EDITIONS</p>
-                <p className="font-editorial italic text-xl font-light text-white/75">
-                  By Eda
-                </p>
-              </div>
-              <p className="text-[11px] tracking-[0.24em] text-white/55 uppercase">
-                {t.footer.tagline}
-              </p>
-              <div className="pt-2">
                 <button
                   type="button"
                   onClick={onToggleSound}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-white/20 text-[11px] tracking-[0.14em] hover:bg-white hover:text-black transition-colors cursor-pointer"
+                  aria-label={soundOn ? t.nav.soundOn : t.nav.soundOff}
+                  className="inline-flex items-center gap-2 text-[11px] tracking-[0.18em] uppercase text-[#D4CFC6]/65 hover:text-white transition-colors cursor-pointer"
                 >
                   {soundOn ? (
-                    <Volume2 className="w-3.5 h-3.5" />
+                    <Volume2 className="w-3.5 h-3.5 text-[#B81D2B]" />
                   ) : (
                     <VolumeX className="w-3.5 h-3.5" />
                   )}
@@ -444,43 +331,42 @@ export function VisualWorldAndContact({
               </div>
             </div>
 
+            {/* Clean Sections Navigation (no dot bullets) */}
             <div className="lg:col-span-3">
-              <p className="text-[10px] tracking-[0.22em] text-white/45 uppercase mb-4">
+              <p className="text-[10px] tracking-[0.24em] text-[#D4CFC6]/45 uppercase mb-4">
                 {t.footer.navigationLabel}
               </p>
               <nav
                 aria-label={t.footer.navigationLabel}
-                className="grid grid-cols-2 gap-y-2.5 gap-x-4 text-xs tracking-[0.1em]"
+                className="grid grid-cols-2 gap-y-2.5 gap-x-4 text-xs tracking-[0.08em]"
               >
-                <a href="#creative-world" className="text-white/75 hover:text-white">
+                <a href="#creative-world" className="text-[#D4CFC6]/75 hover:text-white">
                   {t.nav.creativeWorld}
                 </a>
-                <a href="#selected-work" className="text-white/75 hover:text-white">
+                <a href="#selected-work" className="text-[#D4CFC6]/75 hover:text-white">
                   {t.nav.selectedWork}
                 </a>
-                <a href="#social-archive" className="text-white/75 hover:text-white">
+                <a href="#social-archive" className="text-[#D4CFC6]/75 hover:text-white">
                   {t.nav.socialArchive}
                 </a>
-                <a href="#websites" className="text-white/75 hover:text-white">
+                <a href="#websites" className="text-[#D4CFC6]/75 hover:text-white">
                   {t.nav.liveProjects}
                 </a>
-                <a href="#packages" className="text-white/75 hover:text-white">
+                <a href="#packages" className="text-[#D4CFC6]/75 hover:text-white">
                   {t.nav.packages}
                 </a>
-                <a href="#about" className="text-white/75 hover:text-white">
-                  {t.nav.about}
-                </a>
-                <a href="#contact" className="text-white/75 hover:text-white">
+                <a href="#contact" className="text-[#D4CFC6]/75 hover:text-white">
                   {t.nav.contact}
                 </a>
               </nav>
             </div>
 
+            {/* Minimal Language Selector */}
             <div className="lg:col-span-2">
-              <p className="text-[10px] tracking-[0.22em] text-white/45 uppercase mb-4">
+              <p className="text-[10px] tracking-[0.24em] text-[#D4CFC6]/45 uppercase mb-4">
                 {t.footer.languagesLabel}
               </p>
-              <div className="flex flex-wrap gap-2 text-xs">
+              <div className="flex flex-wrap gap-3 text-xs">
                 {SUPPORTED_LOCALES.map((loc) => (
                   <a
                     key={loc}
@@ -489,10 +375,10 @@ export function VisualWorldAndContact({
                       e.preventDefault();
                       onSelectLocale(loc);
                     }}
-                    className={`px-2 py-1 border transition-colors ${
+                    className={`pb-0.5 border-b transition-colors ${
                       loc === locale
-                        ? "bg-white text-black border-white font-semibold"
-                        : "border-white/20 text-white/75 hover:border-white"
+                        ? "text-[#F2EFE9] border-[#B81D2B] font-medium"
+                        : "text-[#D4CFC6]/55 border-transparent hover:text-white"
                     }`}
                   >
                     {LOCALE_META[loc].label}
@@ -501,43 +387,47 @@ export function VisualWorldAndContact({
               </div>
             </div>
 
+            {/* Direct Channels */}
             <div className="lg:col-span-3 space-y-3">
-              <p className="text-[10px] tracking-[0.22em] text-white/45 uppercase mb-4">
+              <p className="text-[10px] tracking-[0.24em] text-[#D4CFC6]/45 uppercase mb-4">
                 {t.footer.connectLabel}
               </p>
-              <div className="flex flex-col gap-3 text-xs tracking-[0.14em]">
+              <div className="flex flex-col gap-3 text-xs tracking-[0.1em]">
                 <a
                   href={INSTAGRAM_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   dir="ltr"
-                  className="inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-2 text-[#D4CFC6]/80 hover:text-white transition-colors"
                 >
-                  <span>INSTAGRAM / @eneditions</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>@eneditions</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
                 <a
                   href={buildWhatsAppUrl(
-                    "Hello EN EDITIONS By Eda, I would like to discuss a creative project."
+                    "Merhaba EN EDITIONS By Eda, bir proje hakkında görüşmek istiyorum."
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
                   dir="ltr"
-                  onClick={() =>
-                    trackEvent("whatsapp_click", { source: "footer" })
-                  }
-                  className="inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors"
+                  onClick={() => trackEvent("whatsapp_click", { source: "footer" })}
+                  className="inline-flex items-center gap-2 text-[#D4CFC6]/80 hover:text-white transition-colors"
                 >
-                  <span>WHATSAPP / +90 543 933 69 16</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>+90 543 933 69 16</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
               </div>
             </div>
           </div>
 
-          <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs tracking-[0.18em] text-white/55">
-            <span>{t.footer.closingLine}</span>
-            <span>EN EDITIONS By Eda</span>
+          {/* Minimal Bottom Row — Concise short bio + quiet bottom-right EN EDITIONS BY EDA signature (zero titles) */}
+          <div className="pt-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <p className="text-[11px] leading-relaxed text-[#D4CFC6]/50 max-w-xl">
+              {t.footer.shortBio}
+            </p>
+            <span className="text-[10px] tracking-[0.26em] uppercase text-[#D4CFC6]/65 whitespace-nowrap">
+              {t.footer.signature}
+            </span>
           </div>
         </div>
       </footer>

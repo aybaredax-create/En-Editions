@@ -18,8 +18,7 @@ export function buildSchemaOrgGraph(origin: string, locale: Locale) {
         founder: {
           "@type": "Person",
           name: "Eda",
-          jobTitle: "Founder & Creative Director",
-          description: t.studioIntro.biography,
+          description: t.footer.shortBio,
         },
         sameAs: ["https://www.instagram.com/eneditions/"],
         contactPoint: {

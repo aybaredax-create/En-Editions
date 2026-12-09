@@ -1,8 +1,3 @@
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
-
 import { Component, useEffect, useState, type ReactNode } from "react";
 import { MotionConfig } from "motion/react";
 import {
@@ -22,7 +17,7 @@ import { SignaturePhoneGallery } from "./components/SignaturePhoneGallery";
 import { OurWorkSection } from "./components/OurWorkSection";
 import { AboutPackagesSection } from "./components/AboutPackagesSection";
 import { ProjectStartModal } from "./components/ProjectStartModal";
-import { EniAssistant } from "./components/EniAssistant";
+import { ElinAssistant } from "./components/ElinAssistant";
 import { VisualWorldAndContact } from "./components/VisualWorldAndContact";
 import { NotFoundView } from "./components/NotFoundView";
 
@@ -42,10 +37,10 @@ class StudioErrorBoundary extends Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#0B0B0D] text-[#F6F5F1] flex flex-col items-center justify-center p-6 text-center space-y-4">
+        <div className="min-h-screen bg-[#141519] text-[#F2EFE9] flex flex-col items-center justify-center p-6 text-center space-y-4">
           <h1 className="font-editorial text-4xl">EN EDITIONS By Eda</h1>
-          <p className="text-sm text-white/70">
-            Please refresh the page or reach us directly on WhatsApp (+90 543 933 69 16).
+          <p className="text-sm text-[#D4CFC6]/75">
+            Sayfayı yenileyin veya WhatsApp üzerinden (+90 543 933 69 16) bize ulaşın.
           </p>
         </div>
       );
@@ -68,11 +63,11 @@ export default function App() {
   const [selectedPackageNote, setSelectedPackageNote] = useState<string | null>(
     null
   );
+  const [activeServiceId, setActiveServiceId] = useState<string>("creative-direction");
 
   const t = TRANSLATIONS[locale];
   const meta = LOCALE_META[locale];
 
-  // Sync browser back/forward navigation across localized URLs
   useEffect(() => {
     const onPopState = () => {
       const parsed = getLocaleFromPathname(window.location.pathname);
@@ -83,7 +78,6 @@ export default function App() {
     return () => window.removeEventListener("popstate", onPopState);
   }, []);
 
-  // Dynamically sync <html lang>, dir (RTL for Arabic), title, meta description, and Schema.org JSON-LD
   useEffect(() => {
     document.documentElement.lang = meta.hreflang;
     document.documentElement.dir = meta.dir;
@@ -155,12 +149,20 @@ export default function App() {
     }
   };
 
+  const handleSelectDisciplineFromMarquee = (serviceId: string) => {
+    setActiveServiceId(serviceId);
+    const section = document.getElementById("creative-world");
+    if (section) {
+      section.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
     <StudioErrorBoundary>
       <MotionConfig reducedMotion="user">
         <div
           dir={meta.dir}
-          className="min-h-screen flex flex-col bg-[#F6F5F1] text-[#111115]"
+          className="min-h-screen flex flex-col bg-[#141519] text-[#F2EFE9]"
         >
           <TopBar
             t={t}
@@ -169,6 +171,7 @@ export default function App() {
             soundOn={soundOn}
             onToggleSound={handleToggleSound}
             onOpenProjectStart={() => setProjectModalOpen(true)}
+            onSelectDiscipline={handleSelectDisciplineFromMarquee}
           />
 
           {isNotFound ? (
@@ -179,14 +182,11 @@ export default function App() {
             />
           ) : (
             <main className="flex-1">
-              <HeroAndManifesto
-                t={t}
-                soundOn={soundOn}
-                onToggleSound={handleToggleSound}
-                onOpenProjectStart={() => setProjectModalOpen(true)}
-              />
+              <HeroAndManifesto t={t} />
               <CreativeWorldSection
                 t={t}
+                activeServiceId={activeServiceId}
+                onSelectService={setActiveServiceId}
                 onInquireDiscipline={(discipline) =>
                   handleSelectPackageForContact(discipline)
                 }
@@ -216,7 +216,7 @@ export default function App() {
             onSelectForContact={handleSelectPackageForContact}
           />
 
-          <EniAssistant t={t} locale={locale} />
+          <ElinAssistant t={t} locale={locale} />
         </div>
       </MotionConfig>
     </StudioErrorBoundary>
