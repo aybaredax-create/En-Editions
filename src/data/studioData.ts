@@ -8,13 +8,19 @@ export function buildWhatsAppUrl(message: string): string {
 
 /**
  * STRICT IMAGE UNIQUENESS INVENTORY
- * Every visible editorial slot across the 10 Creative Disciplines, 4 Selected Work plates,
- * 5 Social Media Phones, and 3 Live Websites maps to distinct authentic assets with ZERO repeats.
+ * Every editorial image slot maps to distinct, authentic assets with zero duplication:
+ * - Hero centerpiece exclusively restores the original Frosted Glass & Travertine sculpture.
+ * - Görsel Kimlik showcases the brand-new surrealist frosted-glass & travertine 3D artwork.
+ * - Marka Stratejisi showcases the minimalist smoked-glass prism & basalt equilibrium piece.
+ * - Stop Motion replaces Stone/Vessel across both Selected Work and Disciplines.
  */
 export const STUDIO_ASSETS = {
-  // Exact Reference 1 & Reference 2 brand uploads
+  // Exact user-provided Reference 1 & Reference 2 brand uploads
   wordmarkReference: "/assets/aistudio/IMG_7276_10b2a6be.jpeg",
   logoMonogramSource: "/assets/aistudio/IMG_7187_fa70e3ca.jpeg",
+
+  // Exclusive Hero Centerpiece: Original Frosted Glass & Travertine Sculpture
+  heroFrostedSculpture: "/src/assets/images/hero_sculpture_noscale_1796815031993.jpg",
 
   // 01 Yaratıcı Yönetim
   creativeDirection: {
@@ -22,40 +28,40 @@ export const STUDIO_ASSETS = {
     conceptStaging: "/src/assets/images/stopmotion_02_setdesign_1796747994285.jpg",
   },
 
-  // 02 Marka Stratejisi
-  brandStrategy: {
-    sculpturalVision: "/src/assets/images/hero_sculpture_noscale_1796815031993.jpg",
-  },
-
-  // 03 Görsel Kimlik (Brand-new surrealist sculptural 3D artwork matching the pink pearl & deep plum aesthetic)
-  brandIdentity: {
-    pearlSculpture: "/src/assets/images/brand_identity_pearl_sculpture_1796819106517.jpg",
-  },
-
-  // 04 Sanat Yönetimi
+  // 02 Sanat Yönetimi
   artDirection: {
     coutureTableau: "/assets/aistudio/IMG_7307_583615d2.jpeg",
     moodboard: "/src/assets/images/art_direction_moodboard_1796815035412.jpg",
   },
 
-  // 05 Sosyal Medya Yönetimi
-  socialManagement: {
-    strategyFlatlay: "/src/assets/images/social_media_strategy_flatlay_1796817004790.jpg",
+  // 03 Marka Stratejisi (Dedicated Frosted Glass Prism & Basalt Equilibrium)
+  brandStrategy: {
+    prismEquilibrium: "/src/assets/images/brand_strategy_glass_equilibrium_1796821102397.jpg",
   },
 
-  // 06 Dijital Tasarım
+  // 04 Görsel Kimlik (Dedicated Surrealist Frosted Glass & Travertine 3D Sculpture)
+  brandIdentity: {
+    frostedSculpture: "/src/assets/images/brand_identity_frosted_sculpture_1796821102465.jpg",
+  },
+
+  // 05 Dijital Tasarım
   digitalDesign: {
     darkShowcaseMonitor: "/src/assets/images/web_design_showcase_dark_1796817004336.jpg",
   },
 
-  // 07 Animasyon ve CGI
+  // 06 Sosyal Medya Yönetimi
+  socialManagement: {
+    strategyFlatlay: "/src/assets/images/social_media_strategy_flatlay_1796817004790.jpg",
+  },
+
+  // 07 Animasyon (2D + 3D + CGI)
   animationCgi: {
     cgiPerfumeWaves: "/src/assets/images/stopmotion_05_final_film_1796747996152.jpg",
     streetTrolley2D: "/assets/aistudio/IMG_7290_c8e550f5.jpeg",
     cabrio2D: "/assets/aistudio/IMG_7289_871d202e.jpeg",
   },
 
-  // 08 Stop Motion (Editorial discipline plates)
+  // 08 Stop Motion (Real tabletop rig & frame-by-frame motion)
   stopMotion: {
     behindScenesRig: "/src/assets/images/stopmotion_03_shooting_1796747995272.jpg",
     frameMotionStudy: "/src/assets/images/stopmotion_04_frame_motion_1796747995179.jpg",
@@ -69,7 +75,7 @@ export const STUDIO_ASSETS = {
     cinemaFrame: "/src/assets/images/hollywood_actress_frame_1796815033403.jpg",
   },
 
-  // 10 Yapay Zekâ Destekli Görsel Üretim (All 6 authentic uploaded portraits)
+  // 10 Yapay Zekâ Destekli Görsel Üretim
   aiModels: {
     emeraldWindowPortrait: "/assets/aistudio/IMG_7355_4258eca1.jpeg",
     monochromeCloseBeauty: "/assets/aistudio/IMG_7350_0cd583de.jpeg",
@@ -79,7 +85,7 @@ export const STUDIO_ASSETS = {
     crimsonWideBeauty: "/assets/aistudio/IMG_7351_0d2dc038.jpeg",
   },
 
-  // Seçili İşler (4 Exclusive visual plates — Stop Motion replaces Stone/Vessel)
+  // Seçili İşler (4 Exclusive Visual Studies — Stop Motion replaces Stone/Vessel)
   selectedWork: {
     trikoAlpine: "/assets/aistudio/d6f97a19-1350-4632-99dc-ee47997aaa48_43e350bc.png",
     trikoSpruce: "/assets/aistudio/443de349-2304-4c50-b27a-587e19a242cd_12bb1978.png",
@@ -89,7 +95,7 @@ export const STUDIO_ASSETS = {
     stopMotionSurrealCraft: "/src/assets/images/hero_surreal_stopmotion_1796747992997.jpg",
   },
 
-  // Sosyal Medya Arşivi — Strictly the 5 Privacy-Masked Phone Screens
+  // Sosyal Medya Arşivi — 5 Privacy-Masked Phone Feeds (İstanbul Devran, Marlon Kuruçeşme, MNR Real Estate preserved safely)
   phones: {
     realEstateGrid: "/assets/aistudio/IMG_7329_98c1ecbd.jpeg",
     vinylClubGrid: "/assets/aistudio/IMG_7345_e151a4c3.jpeg",
@@ -105,15 +111,15 @@ export interface LiveWebsitePreview {
   themeBg: string;
   themeAccent: string;
   themeBorder: string;
-  backdropPalette: "calm-teal" | "warm-sage" | "plum-editorial";
+  backdropPalette: "calm-teal" | "warm-sage" | "smoked-indigo";
 }
 
-// Non-navigable opening-screen visual previews ONLY (preserves both existing sites + newly added 3rd project)
+// Preserved live websites + newly integrated 3rd showcase site side-by-side
 export const LIVE_WEBSITES: LiveWebsitePreview[] = [
   {
     id: "poimio",
     embedSource: "https://poimio-website.vercel.app/",
-    themeBg: "#1A2226",
+    themeBg: "#24272B",
     themeAccent: "#04B3BF",
     themeBorder: "rgba(255,255,255,0.14)",
     backdropPalette: "calm-teal",
@@ -121,7 +127,7 @@ export const LIVE_WEBSITES: LiveWebsitePreview[] = [
   {
     id: "yoga-mat-turkiye",
     embedSource: "https://yoga-mat-turkiye-byeda.vercel.app/",
-    themeBg: "#1F221C",
+    themeBg: "#24272B",
     themeAccent: "#7A9E86",
     themeBorder: "rgba(255,255,255,0.14)",
     backdropPalette: "warm-sage",
@@ -129,9 +135,9 @@ export const LIVE_WEBSITES: LiveWebsitePreview[] = [
   {
     id: "yapay-zeka-editorial",
     embedSource: "https://yapay-zek-n-n-i-ini-elinden-almak.ai.studio/",
-    themeBg: "#22112F",
-    themeAccent: "#D89BB8",
+    themeBg: "#241C2B",
+    themeAccent: "#A98BC9",
     themeBorder: "rgba(255,255,255,0.14)",
-    backdropPalette: "plum-editorial",
+    backdropPalette: "smoked-indigo",
   },
 ];

@@ -30,18 +30,6 @@ const SERVICE_GALLERIES: Record<string, PlateMedia[]> = {
       alt: "Mekânsal Konsept Kompozisyonu",
     },
   ],
-  "marka-stratejisi": [
-    {
-      src: STUDIO_ASSETS.brandStrategy.sculpturalVision,
-      alt: "Marka Stratejisi ve Konumlandırma Vizyonu",
-    },
-  ],
-  "gorsel-kimlik": [
-    {
-      src: STUDIO_ASSETS.brandIdentity.pearlSculpture,
-      alt: "Sürrealist Pembe İnci ve Gül Altını Heykelsi Marka Kimliği",
-    },
-  ],
   "sanat-yonetimi": [
     {
       src: STUDIO_ASSETS.artDirection.coutureTableau,
@@ -53,10 +41,16 @@ const SERVICE_GALLERIES: Record<string, PlateMedia[]> = {
       alt: "Editoryal Sanat Yönetimi Moodboard Çalışması",
     },
   ],
-  "sosyal-medya-yonetimi": [
+  "marka-stratejisi": [
     {
-      src: STUDIO_ASSETS.socialManagement.strategyFlatlay,
-      alt: "Editoryal Sosyal Medya Planlaması ve Grid Kurgusu",
+      src: STUDIO_ASSETS.brandStrategy.prismEquilibrium,
+      alt: "Buzlu Füme Cam Prizma ve Bazalt Denge — Marka Stratejisi",
+    },
+  ],
+  "gorsel-kimlik": [
+    {
+      src: STUDIO_ASSETS.brandIdentity.frostedSculpture,
+      alt: "Sürrealist Buzlu Cam ve Traverten Heykelsi Marka Kimliği",
     },
   ],
   "dijital-tasarim": [
@@ -65,7 +59,13 @@ const SERVICE_GALLERIES: Record<string, PlateMedia[]> = {
       alt: "Minimalist Dijital Tasarım ve Web Mimarisi",
     },
   ],
-  "animasyon-cgi": [
+  "sosyal-medya-yonetimi": [
+    {
+      src: STUDIO_ASSETS.socialManagement.strategyFlatlay,
+      alt: "Editoryal Sosyal Medya Planlaması ve Grid Kurgusu",
+    },
+  ],
+  animasyon: [
     {
       src: STUDIO_ASSETS.animationCgi.cgiPerfumeWaves,
       alt: "CGI Mineral Dalgalar Üzerinde Ürün Sahneleme",

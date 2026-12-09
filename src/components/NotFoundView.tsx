@@ -11,7 +11,7 @@ export function NotFoundView({
   onGoHome: () => void;
 }) {
   return (
-    <main className="min-h-[70vh] bg-[#180923] text-[#FAF6EE] flex items-center justify-center px-6 py-24">
+    <main className="min-h-[70vh] bg-[#292929] text-[#FAF6EE] flex items-center justify-center px-6 py-24">
       <div className="max-w-xl text-center space-y-6">
         <span className="font-mono-code text-xs tracking-[0.3em] text-[#B81D2B] block">
           {t.notFound.code}
@@ -19,7 +19,7 @@ export function NotFoundView({
         <h1 className="font-editorial text-5xl sm:text-6xl font-normal">
           {t.notFound.title}
         </h1>
-        <p className="text-sm sm:text-base text-[#EADFF2]/75">
+        <p className="text-sm sm:text-base text-[#D4CFC6]/80">
           {t.notFound.description}
         </p>
         <div className="pt-4">
@@ -29,7 +29,7 @@ export function NotFoundView({
               e.preventDefault();
               onGoHome();
             }}
-            className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#FAF6EE] text-[#180923] text-xs tracking-[0.16em] uppercase font-medium hover:bg-[#B81D2B] hover:text-white transition-colors"
+            className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#FAF6EE] text-[#292929] text-xs tracking-[0.16em] uppercase font-medium hover:bg-[#B81D2B] hover:text-white transition-colors"
           >
             <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
             <span>{t.notFound.backHome}</span>

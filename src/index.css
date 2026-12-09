@@ -10,8 +10,8 @@
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    background-color: #180923;
-    color: #FAF6EE;
+    background-color: #292929;
+    color: #F2EFE9;
   }
 
   html[dir="rtl"] body {

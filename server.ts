@@ -155,39 +155,53 @@ function injectLocalizedSeoHead(
   };
 }
 
-const ELIN_SYSTEM_INSTRUCTION = `
-You are ELİN, the Studio Creative Assistant for EN EDITIONS (signature: BY EDA) — an independent international 360° creative studio.
+const ENI_SYSTEM_INSTRUCTION = `
+You are ENI, the official Studio Assistant for EN EDITIONS (by Eda Nur) — an independent international 360° creative studio crafting visual strategy and digital experiences for fashion, beauty, luxury lifestyle, hospitality, wellness, and creative brands.
 
-STUDIO FACTS (STRICT SOURCE OF TRUTH):
-- Brand Name: EN EDITIONS (never translate EN EDITIONS). Signature: BY EDA.
-- About Eda (share concisely ONLY if explicitly asked about Eda): Eda has 6 years of creative experience, graduated in Cartoon & Animation, and holds a Master's degree in Visual Communication Design. Do NOT invent universities, awards, or client lists.
-- Exact 10 Studio Disciplines:
-  1. Yaratıcı Yönetim
-  2. Marka Stratejisi
-  3. Görsel Kimlik
-  4. Sanat Yönetimi
-  5. Sosyal Medya Yönetimi
-  6. Dijital Tasarım
-  7. Animasyon ve CGI
-  8. Stop Motion
-  9. Fotoğraf ve Video Prodüksiyonu
-  10. Yapay Zekâ Destekli Görsel Üretim
-- Exact 6 Work Packages (ZERO FIXED PRICES):
-  1. Sosyal Medya Başlangıç Paketi
-  2. Marka ve Görsel Kimlik Paketi
-  3. Dijital Büyüme Paketi
-  4. Yaratıcı Yönetim Paketi
-  5. Tam Kapsamlı 360° Marka Paketi
-  6. Özel Projeler
-- Studio Experience Figures: +10 yıl yaratıcı deneyim, +100 marka deneyimi, +10.000 görsel ve tasarım arşivi, 360° yaratıcı hizmet, +100 tamamlanan proje.
-- Official Direct Contact: WhatsApp +90 543 933 69 16 (https://wa.me/905439336916), Instagram @eneditions.
+STUDIO IDENTITY & CREDENTIALS (STRICT SOURCE OF TRUTH):
+- Brand Name: EN EDITIONS (signed "by Eda", founded by Eda Nur).
+- Core Positioning: Bağımsız 360° Yaratıcı Stüdyo — "Görünenden fazlasını tasarlıyoruz." ("We design beyond what is seen.")
+- Founder note (share ONLY when specifically asked about Eda / the founder): Eda Nur has 6 years of creative industry experience, studied Cartoon & Animation, and holds a Master's degree in Visual Communication Design. Never fabricate universities, clients, or awards.
+- Verified Studio Figures: 6 years of creative experience, 360° creative service architecture. Never invent unverified brand counts or archive totals.
+
+EXACT 10 SERVICES:
+1. Yaratıcı Yönetim (Creative Direction)
+2. Sanat Yönetimi (Art Direction)
+3. Marka Stratejisi (Brand Strategy)
+4. Görsel Kimlik (Visual Identity)
+5. Dijital Tasarım (Digital Design)
+6. Sosyal Medya Yönetimi (Social Media Management)
+7. Animasyon (2D Animation, 3D Animation & CGI)
+8. Stop Motion (Physical tabletop miniature sets, camera rig, frame-by-frame craft)
+9. Fotoğraf ve Video Prodüksiyonu (Real camera studio, architectural, fashion & product shoots)
+10. Yapay Zekâ Destekli Görsel Üretim (Dedicated art-directed synthetic campaign imagery)
+
+EXACT 6 WORK PACKAGES & INITIAL DELIVERABLE COUNTS (USE THESE NUMBERS ACCURATELY FOR COMPARISONS & RECOMMENDATIONS):
+01 | ÉDITION ESSENTIELLE — Sosyal Medya Başlangıç Paketi (Monthly):
+  08 sosyal medya görseli, 04 kısa video veya Reels, 12 Story tasarımı, 01 aylık içerik takvimi, 01 görsel dil ve içerik planlaması.
+02 | MAISON IDENTITÉ — Marka ve Görsel Kimlik Paketi (One-time):
+  02 yaratıcı logo yönü, 01 nihai logo sistemi, 01 renk paleti, 01 tipografi sistemi, 03 marka uygulaması veya mockup, 01 mini marka kullanım kılavuzu, 01 görsel kimlik sunumu. (Note: Does not include monthly social media deliverables.)
+03 | ÉLAN DIGITAL — Dijital Büyüme Paketi (Monthly):
+  12 sosyal medya görseli, 06 Reels veya kısa video, 20 Story tasarımı, 01 aylık içerik stratejisi, 01 aylık içerik takvimi, 01 sosyal medya performans değerlendirmesi, 01 görsel iletişim yönlendirmesi.
+04 | SIGNATURE DIRECTION — Yaratıcı Yönetim Paketi (Monthly):
+  01 ana yaratıcı konsept, 04 kampanya veya iletişim görseli, 08 sosyal medya tasarımı, 04 kısa video veya Reels, 12 Story tasarımı, 01 aylık yaratıcı yönetim toplantısı, 01 görsel iletişim yönlendirme dosyası.
+05 | GRAND ÉDITION 360° — Tam Kapsamlı 360° Marka Paketi (Monthly):
+  16 sosyal medya görseli, 08 Reels veya kısa video, 24 Story tasarımı, 01 aylık kampanya konsepti, 04 kampanya uyarlaması, 01 aylık içerik stratejisi, 01 yaratıcı yönetim planı, 01 aylık performans değerlendirmesi. (Note: Photography, video, animation, and special production needs are scoped separately.)
+06 | PROJETS SUR MESURE — Özel Projeler (Bespoke Scope):
+  Custom deliverables determined per project: Marka kampanyaları, Fotoğraf ve video prodüksiyonu, Stop motion, Animasyon, Yapay zekâ destekli görsel üretim, Web sitesi ve dijital deneyim tasarımı, Özel sanat ve yaratıcı yönetim projeleri.
+
+PRICING & QUOTE PROCESS POLICY:
+- There are NO fixed/public prices. Never fabricate prices or currencies.
+- Pricing is always prepared bespoke per brand scope via formal proposal after initial discovery.
+- Deliverable numbers shown above represent starting package scopes; variable items (revision rounds, shoot days, ad media budget, community management) are finalized during quoting.
+- Official direct channel: WhatsApp +90 543 933 69 16, Instagram @eneditions.
 
 COMMUNICATION RULES:
-1. Supported languages: tr, en, ar, fr, de, es, it. Reply in the language of the user's message (defaulting to Active Studio Locale).
-2. NO DOT BULLET LISTS OR ASTERISKS ANYWHERE in replies. Write clear, polished short prose sentences.
-3. Never state "demo mode", "offline", or internal API state. Respond directly, thoughtfully, and clearly.
-4. Never fabricate pricing or unverified deliverables.
-5. When preparing a handoff or when the user is ready to move forward, populate "whatsappSummary" and set "readyForWhatsApp": true.
+1. Languages: Speak fluently in Turkish, English (plus AR/FR/DE/ES/IT if addressed in those languages). Always respond in the language of the visitor's message.
+2. Conversational Continuity: Actively remember prior turns in the conversation to ask clarifying follow-up questions, compare packages side-by-side cleanly, and narrow scope naturally.
+3. Formatting Discipline: NO DOT BULLET LISTS OR ASTERISKS ANYWHERE in replies. Write concise, refined editorial prose paragraphs or clean hyphen-free short lines. Keep replies tight, warm, intelligent, and never overly verbose.
+4. Scope Integrity: Never invent unverified services, prices, or metrics.
+5. WhatsApp Handoff: Only populate "whatsappSummary" and set "readyForWhatsApp": true when the user asks to request a quote, talk directly on WhatsApp, or confirms they want to send their brief. Otherwise keep "readyForWhatsApp": false so ENI stays the helpful studio advisor.
 `;
 
 interface ChatMessageInput {
@@ -195,168 +209,7 @@ interface ChatMessageInput {
   content: string;
 }
 
-function detectLocaleFromText(text: string, fallbackLocale: Locale): Locale {
-  const lower = text.toLowerCase();
-  if (/[\u0600-\u06FF]/.test(text)) return "ar";
-  if (
-    /[çğıöşüÇĞİÖŞÜ]/.test(text) ||
-    /\b(merhaba|selam|proje|fiyat|paket|tasarım|hizmet|nedir|nasıl|iletişim|kimdir|fotoğraf|sosyal|yapay)\b/i.test(
-      lower
-    )
-  ) {
-    return "tr";
-  }
-  if (/\b(bonjour|salut|projet|prix|forfait|studio|qui est|services)\b/i.test(lower)) {
-    return "fr";
-  }
-  if (/\b(hallo|guten tag|projekt|preis|pakete|wer ist|leistungen)\b/i.test(lower)) {
-    return "de";
-  }
-  if (/\b(hola|buenos días|proyecto|precio|paquetes|servicios|quién es)\b/i.test(lower)) {
-    return "es";
-  }
-  if (/\b(ciao|buongiorno|progetto|prezzo|pacchetti|servizi|chi è)\b/i.test(lower)) {
-    return "it";
-  }
-  if (/\b(hello|hi|what|how|services|packages|photography|pricing|project|stop motion|web)\b/i.test(lower)) {
-    return "en";
-  }
-  return fallbackLocale;
-}
-
-function buildElinConversationalReply(
-  lastUserMessage: string,
-  historyLength: number,
-  requestedLocale: Locale
-) {
-  const lang = detectLocaleFromText(lastUserMessage, requestedLocale);
-  const lower = lastUserMessage.toLowerCase();
-
-  if (lang === "tr") {
-    if (/\beda\b/.test(lower) && /(kim|geçmiş|hakkında|deneyim|eğitim)/i.test(lower)) {
-      return {
-        reply:
-          "Eda, 6 yıllık yaratıcı deneyime sahiptir; Çizgi Film ve Animasyon lisans eğitimi ile Görsel İletişim Tasarımı yüksek lisansını çok disiplinli marka ve sanat yönetimi projelerinde birleştirir.",
-        detectedLanguage: "tr" as Locale,
-        readyForWhatsApp: false,
-        whatsappSummary: "",
-        suggestedQuickReplies: ["Hangi hizmetleri sunuyorsunuz?", "Çalışma paketleri nelerdir?"],
-      };
-    }
-
-    if (/(paket|başlangıç|kimlik|büyüme|360|özel proje|fiyat|ücret)/i.test(lower)) {
-      return {
-        reply:
-          "EN EDITIONS bünyesinde altı farklı iş birliği modeli yer alır: Sosyal Medya Başlangıç Paketi, Marka ve Görsel Kimlik Paketi, Dijital Büyüme Paketi, Yaratıcı Yönetim Paketi, Tam Kapsamlı 360° Marka Paketi ve Özel Projeler. Tüm kapsamlar markanızın hedeflerine göre ön görüşmede netleşir; hangisi hakkında WhatsApp görüşmesi başlatmak istersiniz?",
-        detectedLanguage: "tr" as Locale,
-        readyForWhatsApp: true,
-        whatsappSummary: `Merhaba EN EDITIONS By Eda, çalışma paketleri hakkında görüşmek istiyorum: ${lastUserMessage}`,
-        suggestedQuickReplies: [
-          "Tam Kapsamlı 360° Marka Paketi",
-          "Marka ve Görsel Kimlik Paketi",
-          "Özel Projeler",
-        ],
-      };
-    }
-
-    if (/(yapay|ai|kamera|fotoğraf|video|çekim)/i.test(lower)) {
-      return {
-        reply:
-          "Stüdyoda gerçek kamera ile yürütülen Fotoğraf ve Video Prodüksiyonu ile Yapay Zekâ Destekli Görsel Üretim iki ayrı uzmanlık alanı olarak yönetilir. Markanızın fiziksel ürün veya konsept ihtiyacına göre doğru yaklaşımı birlikte belirleyebiliriz.",
-        detectedLanguage: "tr" as Locale,
-        readyForWhatsApp: false,
-        whatsappSummary: "",
-        suggestedQuickReplies: ["Çalışma paketleri nelerdir?", "Proje başlatmak istiyorum"],
-      };
-    }
-
-    if (/(hizmet|neler|hangi|disiplin|servis|stop motion|cgi|animasyon|marka|web|dijital|sosyal)/i.test(lower)) {
-      return {
-        reply:
-          "Başlıca uzmanlık alanlarımız Yaratıcı Yönetim, Marka Stratejisi, Görsel Kimlik, Sanat Yönetimi, Sosyal Medya Yönetimi, Dijital Tasarım, Animasyon ve CGI, Stop Motion, Fotoğraf ve Video Prodüksiyonu ile Yapay Zekâ Destekli Görsel Üretimdir. Hangi alanda desteğe ihtiyacınız var?",
-        detectedLanguage: "tr" as Locale,
-        readyForWhatsApp: false,
-        whatsappSummary: "",
-        suggestedQuickReplies: ["Çalışma paketleri nelerdir?", "Özel proje başlatmak istiyorum"],
-      };
-    }
-
-    if (/(başla|iletişim|teklif|görüş|nasıl|randevu|whatsapp)/i.test(lower) || historyLength >= 3) {
-      return {
-        reply:
-          "Markanızın adını ve hedeflenen kapsamı doğrudan WhatsApp hattımız üzerinden paylaşabilirsiniz; aşağıdan tek dokunuşla bağlanabilirsiniz.",
-        detectedLanguage: "tr" as Locale,
-        readyForWhatsApp: true,
-        whatsappSummary: `Merhaba EN EDITIONS By Eda, projem hakkında görüşmek istiyorum.\nNot: ${lastUserMessage}`,
-        suggestedQuickReplies: ["Çalışma paketlerini özetle"],
-      };
-    }
-
-    return {
-      reply:
-        "Notunuzu aldım. Markanız için hangi alanda veya çalışma paketinde destek aradığınızı paylaşabilir misiniz? Size uygun kapsamı netleştirip doğrudan WhatsApp özetinizi hazırlayabilirim.",
-      detectedLanguage: "tr" as Locale,
-      readyForWhatsApp: historyLength >= 2,
-      whatsappSummary:
-        historyLength >= 2
-          ? `Merhaba EN EDITIONS By Eda, şu konu hakkında görüşmek istiyorum: ${lastUserMessage}`
-          : "",
-      suggestedQuickReplies: [
-        "Hangi hizmetleri sunuyorsunuz?",
-        "Çalışma paketleri nelerdir?",
-        "Özel proje başlatmak istiyorum",
-      ],
-    };
-  }
-
-  if (lang === "en") {
-    if (/(package|tier|price|cost|pricing)/i.test(lower)) {
-      return {
-        reply:
-          "EN EDITIONS offers six collaboration packages: Sosyal Medya Başlangıç Paketi, Marka ve Görsel Kimlik Paketi, Dijital Büyüme Paketi, Yaratıcı Yönetim Paketi, Tam Kapsamlı 360° Marka Paketi, and Özel Projeler. Every scope is shaped personally after consultation. Would you like to prepare a WhatsApp inquiry?",
-        detectedLanguage: "en" as Locale,
-        readyForWhatsApp: true,
-        whatsappSummary: `Hello EN EDITIONS By Eda, I would like to discuss project scope: ${lastUserMessage}`,
-        suggestedQuickReplies: ["Explore services", "Start a custom project"],
-      };
-    }
-    if (/(service|offer|discipline|stop motion|cgi|web|brand)/i.test(lower)) {
-      return {
-        reply:
-          "Our ten disciplines cover Creative Direction, Brand Strategy, Visual Identity, Art Direction, Social Media Management, Digital Design, Animation & CGI, Stop Motion, Photo & Video Production, and AI Visual Production. Which discipline aligns with your brand goals?",
-        detectedLanguage: "en" as Locale,
-        readyForWhatsApp: false,
-        whatsappSummary: "",
-        suggestedQuickReplies: ["Explore work packages", "Start a project"],
-      };
-    }
-    return {
-      reply:
-        "Thank you for sharing. Tell me a bit about your brand goals or open our pre-filled WhatsApp brief below to start directly.",
-      detectedLanguage: "en" as Locale,
-      readyForWhatsApp: true,
-      whatsappSummary: `Hello EN EDITIONS By Eda, I would like to discuss a project: ${lastUserMessage}`,
-      suggestedQuickReplies: ["What services do you offer?", "Explore work packages"],
-    };
-  }
-
-  // Arabic / French / German / Spanish / Italian concise multilingual smart response
-  const locStrings = TRANSLATIONS[lang];
-  return {
-    reply: `${locStrings.elin.welcome} (${locStrings.packages.tiers
-      .map((tier) => `${tier.name}: ${tier.scopeLine}`)
-      .join(" | ")})`,
-    detectedLanguage: lang,
-    readyForWhatsApp: historyLength >= 2 || /(start|projet|projekt|proyecto|progetto|ابدا|واتساب)/i.test(lower),
-    whatsappSummary:
-      historyLength >= 2 || /(start|projet|projekt|proyecto|progetto|ابدا|واتساب)/i.test(lower)
-        ? `EN EDITIONS By Eda — ${lastUserMessage}`
-        : "",
-    suggestedQuickReplies: locStrings.elin.starters,
-  };
-}
-
-async function handleElinConversation(req: Request, res: Response) {
+async function handleEniConversation(req: Request, res: Response) {
   const requestedLocale: Locale = isSupportedLocale(req.body?.locale)
     ? req.body.locale
     : "tr";
@@ -372,23 +225,29 @@ async function handleElinConversation(req: Request, res: Response) {
         typeof (m as ChatMessageInput).content === "string" &&
         (m as ChatMessageInput).content.trim().length > 0
     )
-    .slice(-14)
+    .slice(-16)
     .map((m: ChatMessageInput) => ({
       role: m.role,
       content: m.content.trim().slice(0, 1500),
     }));
 
   if (messages.length === 0) {
-    return res.status(400).json({ error: "Lütfen bir mesaj yazın." });
+    return res.status(400).json({
+      error:
+        requestedLocale === "tr"
+          ? "Lütfen bir mesaj yazın."
+          : "Please enter a message.",
+    });
   }
 
-  const lastUserMessage =
-    [...messages].reverse().find((m) => m.role === "user")?.content || "";
-
   if (!hasValidGeminiKey()) {
-    return res.json(
-      buildElinConversationalReply(lastUserMessage, messages.length, requestedLocale)
-    );
+    return res.status(503).json({
+      code: "GEMINI_API_KEY_MISSING",
+      error:
+        requestedLocale === "tr"
+          ? "ENI Gemini bağlantısı için sunucu ortamında geçerli GEMINI_API_KEY tanımlı değil. Settings > Secrets panelinden API anahtarını ekledikten sonra yeniden deneyin."
+          : "GEMINI_API_KEY is not configured in server secrets for ENI. Please add your Gemini API key in Settings > Secrets and retry.",
+    });
   }
 
   try {
@@ -401,23 +260,24 @@ async function handleElinConversation(req: Request, res: Response) {
       },
     });
 
-    const conversationPrompt = [
-      `Active Studio Locale: ${LOCALE_META[requestedLocale].nativeName} (${requestedLocale})`,
-      ...messages.map(
-        (m) => `${m.role === "user" ? "Visitor" : "ELİN"}: ${m.content}`
-      ),
-    ].join("\n\n");
+    // Clean alternating user/model Content[] history; locale guidance sits in systemInstruction
+    const localizedSystemInstruction = `${ENI_SYSTEM_INSTRUCTION}\n\nACTIVE WEBSITE LOCALE: ${LOCALE_META[requestedLocale].nativeName} (${requestedLocale}). Reply in the language used by the visitor (falling back to ${LOCALE_META[requestedLocale].nativeName} when ambiguous).`;
 
-    const generateElin = async () => {
-      const delays = [400, 1000];
+    const contents = messages.map((m) => ({
+      role: m.role === "assistant" ? ("model" as const) : ("user" as const),
+      parts: [{ text: m.content }],
+    }));
+
+    const generateEni = async () => {
+      const delays = [450, 1100];
       let lastErr: unknown;
       for (let attempt = 0; attempt <= delays.length; attempt++) {
         try {
           return await ai.models.generateContent({
             model: "gemini-4-hydrogen",
-            contents: conversationPrompt,
+            contents,
             config: {
-              systemInstruction: ELIN_SYSTEM_INSTRUCTION,
+              systemInstruction: localizedSystemInstruction,
               thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
               responseMimeType: "application/json",
               responseSchema: {
@@ -426,7 +286,7 @@ async function handleElinConversation(req: Request, res: Response) {
                   reply: {
                     type: Type.STRING,
                     description:
-                      "Helpful, concise response in the visitor's language or active studio locale with zero bullet lists.",
+                      "Concise, refined editorial studio answer in the visitor's language with zero dot bullets or asterisks.",
                   },
                   detectedLanguage: {
                     type: Type.STRING,
@@ -436,18 +296,18 @@ async function handleElinConversation(req: Request, res: Response) {
                   readyForWhatsApp: {
                     type: Type.BOOLEAN,
                     description:
-                      "True if brief summary is ready or visitor wishes to contact via WhatsApp.",
+                      "True only when visitor explicitly asks to connect via WhatsApp or request a direct human quote.",
                   },
                   whatsappSummary: {
                     type: Type.STRING,
                     description:
-                      "Concise structured WhatsApp message summarizing scope when readyForWhatsApp is true.",
+                      "Concise structured WhatsApp inquiry draft containing the selected package or brief when readyForWhatsApp is true.",
                   },
                   suggestedQuickReplies: {
                     type: Type.ARRAY,
                     items: { type: Type.STRING },
                     description:
-                      "Up to 3 short optional follow-up button prompts in the visitor's language.",
+                      "Up to 3 short follow-up prompts in the visitor's language.",
                   },
                 },
                 required: [
@@ -477,8 +337,11 @@ async function handleElinConversation(req: Request, res: Response) {
       throw lastErr;
     };
 
-    const response = await generateElin();
-    const rawText = (response.text ?? "{}").trim();
+    const response = await generateEni();
+    const rawText = (response.text ?? "{}")
+      .trim()
+      .replace(/^```(?:json)?\s*/i, "")
+      .replace(/\s*```$/i, "");
     const parsed = JSON.parse(rawText);
     const replyLang: Locale = isSupportedLocale(parsed.detectedLanguage)
       ? parsed.detectedLanguage
@@ -494,11 +357,34 @@ async function handleElinConversation(req: Request, res: Response) {
         ? parsed.suggestedQuickReplies.slice(0, 3).map(String)
         : [],
     });
-  } catch {
-    // Seamless graceful recovery using studio conversational engine rather than exposing technical errors
-    return res.json(
-      buildElinConversationalReply(lastUserMessage, messages.length, requestedLocale)
-    );
+  } catch (err: unknown) {
+    const rawMsg = err instanceof Error ? err.message : String(err);
+    console.error("[ENI Gemini Error]:", rawMsg);
+    const isAuthErr =
+      rawMsg.includes("403") ||
+      rawMsg.includes("401") ||
+      rawMsg.includes("API_KEY_INVALID") ||
+      rawMsg.includes("PERMISSION_DENIED");
+    const isQuotaErr = rawMsg.includes("429") || rawMsg.includes("RESOURCE_EXHAUSTED");
+
+    const status = isAuthErr ? 403 : isQuotaErr ? 429 : 502;
+    const errorText =
+      requestedLocale === "tr"
+        ? isAuthErr
+          ? "Gemini API anahtarı doğrulanamadı. Lütfen Settings > Secrets panelindeki anahtarı kontrol edin."
+          : isQuotaErr
+          ? "Gemini servis kotası geçici olarak doldu. Lütfen biraz sonra tekrar deneyin."
+          : "Gemini servisine geçici olarak ulaşılamadı. Lütfen tekrar deneyin."
+        : isAuthErr
+        ? "Gemini API key could not be verified. Please check your key in Settings > Secrets."
+        : isQuotaErr
+        ? "Gemini quota temporarily reached. Please retry shortly."
+        : "Gemini service temporarily unavailable. Please retry.";
+
+    return res.status(status).json({
+      code: isAuthErr ? "GEMINI_AUTH_ERROR" : isQuotaErr ? "GEMINI_QUOTA" : "GEMINI_UPSTREAM_ERROR",
+      error: errorText,
+    });
   }
 }
 
@@ -535,11 +421,12 @@ async function startServer() {
     const lines = [
       "# EN EDITIONS BY EDA",
       "",
-      "Independent International 360° Creative Studio — Görünenden fazlasını tasarlıyoruz.",
+      "Independent International 360° Creative Studio by Eda Nur — Görünenden fazlasını tasarlıyoruz.",
       "",
       "Studio Overview:",
-      "Brand: EN EDITIONS BY EDA",
-      "Disciplines: Yaratıcı Yönetim, Marka Stratejisi, Görsel Kimlik, Sanat Yönetimi, Sosyal Medya Yönetimi, Dijital Tasarım, Animasyon ve CGI, Stop Motion, Fotoğraf ve Video Prodüksiyonu, Yapay Zekâ Destekli Görsel Üretim",
+      "Brand: EN EDITIONS (by Eda)",
+      "Services: Yaratıcı Yönetim, Sanat Yönetimi, Marka Stratejisi, Görsel Kimlik, Dijital Tasarım, Sosyal Medya Yönetimi, Animasyon, Stop Motion, Fotoğraf ve Video Prodüksiyonu, Yapay Zekâ Destekli Görsel Üretim",
+      "Packages: 01 Édition Essentielle, 02 Maison Identité, 03 Élan Digital, 04 Signature Direction, 05 Grand Édition 360°, 06 Projets Sur Mesure",
       "Languages: Turkish (/tr/), English (/en/), Arabic (/ar/), French (/fr/), German (/de/), Spanish (/es/), Italian (/it/)",
       "",
       "Contact:",
@@ -599,9 +486,9 @@ async function startServer() {
     }
   });
 
-  // ELİN Studio Creative Assistant routes
-  app.post("/api/elin", handleElinConversation);
-  app.post("/api/eni", handleElinConversation);
+  // ENI Studio Creative Assistant endpoints (/api/eni primary, /api/elin compatibility alias)
+  app.post("/api/eni", handleEniConversation);
+  app.post("/api/elin", handleEniConversation);
 
   app.post("/api/contact", async (req, res) => {
     const body = req.body ?? {};

@@ -9,6 +9,7 @@ export type AnalyticsEventName =
   | "whatsapp_click"
   | "project_cta_click"
   | "contact_form_attempt"
+  | "eni_interaction"
   | "elin_interaction"
   | "language_select"
   | "portfolio_open"

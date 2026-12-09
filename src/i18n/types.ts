@@ -28,10 +28,30 @@ export const LOCALE_META: Record<
 export interface StatMetricItem {
   id: string;
   prefix: string;
-  value: number;
+  value: number | null;
   suffix: string;
   label: string;
-  useThousandsSeparator?: boolean;
+  verified?: boolean;
+  editable?: boolean;
+}
+
+export interface PackageHighlight {
+  num: string;
+  label: string;
+}
+
+export interface PackageTier {
+  id: string;
+  indexLabel: string;
+  editorialTitle: string;
+  name: string;
+  subtitle: string;
+  cadenceLabel: string;
+  highlights: PackageHighlight[];
+  deliverables: string[];
+  exclusionNote?: string;
+  whatsappMessage: string;
+  featured?: boolean;
 }
 
 export interface StudioTranslations {
@@ -121,19 +141,24 @@ export interface StudioTranslations {
     kicker: string;
     title: string;
     note: string;
+    scopeDisclaimer: string;
     requestQuote: string;
-    customCta: string;
-    tiers: {
-      id: string;
-      name: string;
-      subtitle: string;
-      scopeLine: string;
-      whatsappMessage: string;
-      featured?: boolean;
-    }[];
+    detailToggleOpen: string;
+    detailToggleClose: string;
+    compareToggleOpen: string;
+    compareToggleClose: string;
+    compareTitle: string;
+    compareSubtitle: string;
+    tiers: PackageTier[];
   };
   statsStrip: {
     kicker: string;
+    editButtonLabel: string;
+    saveButtonLabel: string;
+    cancelButtonLabel: string;
+    resetButtonLabel: string;
+    unverifiedLabel: string;
+    editorHint: string;
     items: StatMetricItem[];
   };
   projectModal: {
@@ -157,6 +182,7 @@ export interface StudioTranslations {
     briefTitle: string;
     openWhatsApp: string;
     retry: string;
+    errorMissingKey: string;
     errorFallback: string;
     whatsappDirect: string;
   };

@@ -37,10 +37,10 @@ function VisualOpeningFrame({
 
   const fallbackGradient =
     site.backdropPalette === "calm-teal"
-      ? "linear-gradient(135deg, #1E282B 0%, #162024 55%, #0F171A 100%)"
+      ? "linear-gradient(135deg, #24272B 0%, #171B27 58%, #13161F 100%)"
       : site.backdropPalette === "warm-sage"
-      ? "linear-gradient(135deg, #242620 0%, #1B1E18 60%, #141612 100%)"
-      : "linear-gradient(135deg, #2E153F 0%, #210E30 58%, #160821 100%)";
+      ? "linear-gradient(135deg, #292929 0%, #24272B 60%, #1B1D20 100%)"
+      : "linear-gradient(135deg, #241C2B 0%, #1F1926 58%, #171B27 100%)";
 
   return (
     <div
@@ -110,19 +110,19 @@ export function OurWorkSection({ t }: { t: StudioTranslations }) {
   return (
     <section
       id="websites"
-      className="bg-[#180923] text-[#FAF6EE] py-16 lg:py-24 border-t border-white/10"
+      className="bg-[#24272B] text-[#FAF6EE] py-16 lg:py-24 border-t border-white/10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-white/12">
           <div>
-            <p className="text-[10px] tracking-[0.3em] text-[#D89BB8] uppercase font-semibold mb-2">
+            <p className="text-[10px] tracking-[0.3em] text-[#C4B3D6] uppercase font-semibold mb-2">
               {t.liveWebsites.kicker}
             </p>
             <h2 className="font-editorial text-4xl sm:text-5xl font-normal tracking-tight">
               {t.liveWebsites.title}
             </h2>
           </div>
-          <p className="text-xs text-[#E3D8E6]/65">{t.liveWebsites.dragHint}</p>
+          <p className="text-xs text-[#D4CFC6]/70">{t.liveWebsites.dragHint}</p>
         </div>
 
         {/* All 3 live website opening screens rendered cleanly side by side */}

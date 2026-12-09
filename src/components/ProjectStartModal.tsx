@@ -18,7 +18,7 @@ export function ProjectStartModal({
   onSelectForContact,
 }: ProjectStartModalProps) {
   const [selectedTierId, setSelectedTierId] = useState<string>(
-    t.packages.tiers[4]?.id || t.packages.tiers[0]?.id || "ozel-projeler"
+    t.packages.tiers[4]?.id || t.packages.tiers[0]?.id || "grand-edition-360"
   );
   const [selectedCategories, setSelectedCategories] = useState<string[]>([
     t.projectModal.categories[0],
@@ -50,9 +50,13 @@ export function ProjectStartModal({
   const categoriesSummary =
     selectedCategories.length > 0 ? selectedCategories.join(", ") : "";
 
+  const highlightsPreview = activeTier.highlights
+    .map((h) => `${h.num} ${h.label}`)
+    .join(" / ");
+
   const selectionSummary = categoriesSummary
-    ? `${activeTier.name} — ${categoriesSummary}\n${activeTier.scopeLine}`
-    : `${activeTier.name} — ${activeTier.scopeLine}`;
+    ? `${activeTier.editorialTitle} — ${activeTier.name} (${categoriesSummary})\n${highlightsPreview}`
+    : `${activeTier.editorialTitle} — ${activeTier.name}\n${highlightsPreview}`;
 
   const whatsappUrl = buildWhatsAppUrl(
     categoriesSummary
@@ -72,13 +76,13 @@ export function ProjectStartModal({
       aria-modal="true"
       aria-label={t.projectModal.title}
       onClick={onClose}
-      className="fixed inset-0 z-50 bg-[#0E0415]/88 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-[#171B27]/88 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-4xl bg-[#1C0A28] text-[#FAF6EE] border border-white/15 my-auto overflow-hidden shadow-2xl"
+        className="relative w-full max-w-4xl bg-[#24272B] text-[#FAF6EE] border border-white/15 my-auto overflow-hidden shadow-2xl"
       >
-        <div className="px-6 sm:px-10 py-6 border-b border-white/12 flex items-start justify-between gap-4 bg-[#14071E]">
+        <div className="px-6 sm:px-10 py-6 border-b border-white/12 flex items-start justify-between gap-4 bg-[#171B27]">
           <div>
             <p className="text-[10px] tracking-[0.28em] text-[#B81D2B] uppercase font-semibold">
               {t.projectModal.kicker}
@@ -86,7 +90,7 @@ export function ProjectStartModal({
             <h2 className="font-editorial text-3xl sm:text-4xl mt-1.5 font-normal text-[#FAF6EE]">
               {t.projectModal.title}
             </h2>
-            <p className="text-xs sm:text-sm text-[#EADFF2]/75 mt-1.5 max-w-xl leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#E3D8E6]/75 mt-1.5 max-w-xl leading-relaxed">
               {t.projectModal.subtitle}
             </p>
           </div>
@@ -117,7 +121,7 @@ export function ProjectStartModal({
                     className={`text-xs tracking-[0.06em] pb-1 border-b transition-colors cursor-pointer ${
                       active
                         ? "text-[#FAF6EE] border-[#B81D2B] font-medium"
-                        : "text-[#EADFF2]/60 border-transparent hover:text-[#FAF6EE]"
+                        : "text-[#D4CFC6]/60 border-transparent hover:text-[#FAF6EE]"
                     }`}
                   >
                     {cat}
@@ -128,7 +132,7 @@ export function ProjectStartModal({
           </div>
 
           <div className="space-y-3">
-            <p className="text-[10px] tracking-[0.26em] uppercase text-[#EADFF2]/55 font-semibold">
+            <p className="text-[10px] tracking-[0.26em] uppercase text-[#C4B3D6]/75 font-semibold">
               {t.projectModal.packagesTitle}
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-white/12">
@@ -144,20 +148,23 @@ export function ProjectStartModal({
                       idx % 3 !== 0 ? "lg:border-s" : ""
                     } ${idx % 2 !== 0 ? "sm:border-s lg:border-s-0" : ""} ${
                       selected
-                        ? "bg-[#2A1138] text-[#FAF6EE] border-t-2 border-t-[#B81D2B]"
-                        : "hover:bg-white/[0.04] text-[#EADFF2]/85"
+                        ? "bg-[#241C2B] text-[#FAF6EE] border-t-2 border-t-[#B81D2B]"
+                        : "hover:bg-white/[0.04] text-[#E3D8E6]/85"
                     }`}
                   >
                     <div>
-                      <span className="block font-editorial text-xl font-normal text-[#FAF6EE]">
+                      <span className="block font-mono-code text-[10px] tracking-[0.16em] text-[#C4B3D6]">
+                        {tier.editorialTitle}
+                      </span>
+                      <span className="block font-editorial text-xl font-normal text-[#FAF6EE] mt-1">
                         {tier.name}
                       </span>
-                      <span className="block mt-2 text-xs leading-relaxed text-[#EADFF2]/75">
+                      <span className="block mt-2 text-xs leading-relaxed text-[#E3D8E6]/75">
                         {tier.subtitle}
                       </span>
                     </div>
-                    <span className="text-[11px] text-[#EADFF2]/60 leading-snug pt-2 border-t border-white/10">
-                      {tier.scopeLine}
+                    <span className="text-[11px] text-[#C4B3D6]/75 leading-snug pt-2 border-t border-white/10">
+                      {tier.highlights.map((h) => `${h.num} ${h.label}`).join(" / ")}
                     </span>
                   </button>
                 );
