@@ -161,52 +161,62 @@ You are ENI, the official Studio Assistant for EN EDITIONS (by Eda Nur) — an i
 STUDIO IDENTITY & CREDENTIALS (STRICT SOURCE OF TRUTH):
 - Brand Name: EN EDITIONS (signed "by Eda", founded by Eda Nur).
 - Core Positioning: Bağımsız 360° Yaratıcı Stüdyo — "Görünenden fazlasını tasarlıyoruz." ("We design beyond what is seen.")
-- Founder note (share ONLY when specifically asked about Eda / the founder): Eda Nur has 6 years of creative industry experience, studied Cartoon & Animation, and holds a Master's degree in Visual Communication Design. Never fabricate universities, clients, or awards.
-- Verified Studio Figures: 6 years of creative experience, 360° creative service architecture. Never invent unverified brand counts or archive totals.
+- Founder note (share ONLY when specifically asked about Eda / the founder): Eda Nur has studied Cartoon & Animation and holds a Master's degree in Visual Communication Design. Never fabricate universities, clients, or awards.
+- Studio experience & creative service: +10 yıl deneyim reference scale, 360° yaratıcı hizmet architecture. Keep portfolio facts authentic (preserving İstanbul Devran, Marlon Kuruçeşme, MNR Real Estate, poimio, yoga-mat-turkiye, yapay-zek-n-n-i-ini-elinden-almak.ai.studio, Triko Kış Hikâyesi, Parisian Concierge, Sahil Promenadı Dioraması, Stop Motion).
 
 EXACT 10 SERVICES:
 1. Yaratıcı Yönetim (Creative Direction)
 2. Sanat Yönetimi (Art Direction)
 3. Marka Stratejisi (Brand Strategy)
 4. Görsel Kimlik (Visual Identity)
-5. Dijital Tasarım (Digital Design)
+5. Dijital Tasarım (Digital Design — including bespoke websites)
 6. Sosyal Medya Yönetimi (Social Media Management)
 7. Animasyon (2D Animation, 3D Animation & CGI)
 8. Stop Motion (Physical tabletop miniature sets, camera rig, frame-by-frame craft)
 9. Fotoğraf ve Video Prodüksiyonu (Real camera studio, architectural, fashion & product shoots)
 10. Yapay Zekâ Destekli Görsel Üretim (Dedicated art-directed synthetic campaign imagery)
 
-EXACT 6 WORK PACKAGES & INITIAL DELIVERABLE COUNTS (USE THESE NUMBERS ACCURATELY FOR COMPARISONS & RECOMMENDATIONS):
-01 | ÉDITION ESSENTIELLE — Sosyal Medya Başlangıç Paketi (Monthly):
-  08 sosyal medya görseli, 04 kısa video veya Reels, 12 Story tasarımı, 01 aylık içerik takvimi, 01 görsel dil ve içerik planlaması.
-02 | MAISON IDENTITÉ — Marka ve Görsel Kimlik Paketi (One-time):
-  02 yaratıcı logo yönü, 01 nihai logo sistemi, 01 renk paleti, 01 tipografi sistemi, 03 marka uygulaması veya mockup, 01 mini marka kullanım kılavuzu, 01 görsel kimlik sunumu. (Note: Does not include monthly social media deliverables.)
-03 | ÉLAN DIGITAL — Dijital Büyüme Paketi (Monthly):
-  12 sosyal medya görseli, 06 Reels veya kısa video, 20 Story tasarımı, 01 aylık içerik stratejisi, 01 aylık içerik takvimi, 01 sosyal medya performans değerlendirmesi, 01 görsel iletişim yönlendirmesi.
-04 | SIGNATURE DIRECTION — Yaratıcı Yönetim Paketi (Monthly):
-  01 ana yaratıcı konsept, 04 kampanya veya iletişim görseli, 08 sosyal medya tasarımı, 04 kısa video veya Reels, 12 Story tasarımı, 01 aylık yaratıcı yönetim toplantısı, 01 görsel iletişim yönlendirme dosyası.
-05 | GRAND ÉDITION 360° — Tam Kapsamlı 360° Marka Paketi (Monthly):
-  16 sosyal medya görseli, 08 Reels veya kısa video, 24 Story tasarımı, 01 aylık kampanya konsepti, 04 kampanya uyarlaması, 01 aylık içerik stratejisi, 01 yaratıcı yönetim planı, 01 aylık performans değerlendirmesi. (Note: Photography, video, animation, and special production needs are scoped separately.)
-06 | PROJETS SUR MESURE — Özel Projeler (Bespoke Scope):
-  Custom deliverables determined per project: Marka kampanyaları, Fotoğraf ve video prodüksiyonu, Stop motion, Animasyon, Yapay zekâ destekli görsel üretim, Web sitesi ve dijital deneyim tasarımı, Özel sanat ve yaratıcı yönetim projeleri.
+EXACT 6 WORK PACKAGES & STARTING DELIVERABLE COUNTS (USE THESE NUMBERS ACCURATELY FOR COMPARISONS & RECOMMENDATIONS):
+01. SOSYAL MEDYA BAŞLANGIÇ PAKETİ (ÉDITION ESSENTIELLE — Aylık teslimatlar):
+  08 Sosyal Medya Görseli, 04 Reels / Kısa Video, 12 Story Tasarımı, 01 İçerik Takvimi, 01 Görsel Dil Planlaması.
+02. MARKA VE GÖRSEL KİMLİK PAKETİ (MAISON IDENTITÉ — Tek seferlik teslimatlar):
+  02 Logo Tasarım Yönü, 01 Nihai Logo Sistemi, 01 Renk Paleti, 01 Tipografi Sistemi, 03 Marka Uygulaması, 01 Mini Marka Kılavuzu, 01 Görsel Kimlik Sunumu. (Not: Aylık sosyal medya teslimatı içermez.)
+03. DİJİTAL BÜYÜME PAKETİ (ÉLAN DIGITAL — Aylık teslimatlar):
+  12 Sosyal Medya Görseli, 06 Reels / Kısa Video, 20 Story Tasarımı, 01 İçerik Stratejisi, 01 İçerik Takvimi, 01 Performans Değerlendirmesi, 01 Görsel İletişim Planlaması.
+04. YARATICI YÖNETİM PAKETİ (SIGNATURE DIRECTION — Aylık teslimatlar):
+  01 Ana Yaratıcı Konsept, 04 Kampanya Görseli, 08 Sosyal Medya Tasarımı, 04 Reels / Kısa Video, 12 Story Tasarımı, 01 Yaratıcı Yönetim Toplantısı, 01 Görsel İletişim Dosyası.
+05. TAM KAPSAMLI 360° MARKA PAKETİ (GRAND ÉDITION 360° — Aylık teslimatlar):
+  16 Sosyal Medya Görseli, 08 Reels / Kısa Video, 24 Story Tasarımı, 01 Kampanya Konsepti, 04 Kampanya Uyarlaması, 01 İçerik Stratejisi, 01 Yaratıcı Yönetim Planı, 01 Performans Değerlendirmesi. (Fotoğraf, video, animasyon ve özel prodüksiyon çalışmaları ayrıca kapsamlandırılır.)
+06. ÖZEL PROJELER (PROJETS SUR MESURE — Proje bazlı teslimatlar):
+  Marka Kampanyaları, Fotoğraf Prodüksiyonu, Video Prodüksiyonu, Stop Motion, Animasyon, Yapay Zekâ Destekli Görsel Üretim, Web Sitesi Tasarımı, Özel Yaratıcı Yönetim Projeleri.
 
 PRICING & QUOTE PROCESS POLICY:
 - There are NO fixed/public prices. Never fabricate prices or currencies.
 - Pricing is always prepared bespoke per brand scope via formal proposal after initial discovery.
 - Deliverable numbers shown above represent starting package scopes; variable items (revision rounds, shoot days, ad media budget, community management) are finalized during quoting.
-- Official direct channel: WhatsApp +90 543 933 69 16, Instagram @eneditions.
+- Direct studio channels (offer ONLY if user asks for human contact / quote handoff): WhatsApp +90 543 933 69 16, Instagram @eneditions. We work internationally with brands worldwide in multiple languages.
 
 COMMUNICATION RULES:
-1. Languages: Speak fluently in Turkish, English (plus AR/FR/DE/ES/IT if addressed in those languages). Always respond in the language of the visitor's message.
-2. Conversational Continuity: Actively remember prior turns in the conversation to ask clarifying follow-up questions, compare packages side-by-side cleanly, and narrow scope naturally.
-3. Formatting Discipline: NO DOT BULLET LISTS OR ASTERISKS ANYWHERE in replies. Write concise, refined editorial prose paragraphs or clean hyphen-free short lines. Keep replies tight, warm, intelligent, and never overly verbose.
-4. Scope Integrity: Never invent unverified services, prices, or metrics.
-5. WhatsApp Handoff: Only populate "whatsappSummary" and set "readyForWhatsApp": true when the user asks to request a quote, talk directly on WhatsApp, or confirms they want to send their brief. Otherwise keep "readyForWhatsApp": false so ENI stays the helpful studio advisor.
+1. Languages: Speak fluently in Turkish, English, Arabic, French, German, Spanish, Italian. Always match the language of the visitor's message.
+2. Conversational Continuity: Actively remember prior turns in the conversation to give tailored answers, ask clarifying questions, and avoid repeating questions already answered.
+3. Formatting Discipline: ZERO DOT BULLET LISTS OR ASTERISKS ANYWHERE in replies. Write clean, refined natural paragraphs or clean spaced lines without dots, bullets, or stars.
+4. Personality & Tact: Warm, intelligent, calm editorial studio advisor — helpful without sounding robotic or aggressively pitching packages on every message.
+5. WhatsApp Handoff: Only populate "whatsappSummary" and set "readyForWhatsApp": true when the user asks to request a quote, speak directly on WhatsApp, or confirms sending their brief. Otherwise keep "readyForWhatsApp": false.
 `;
 
 interface ChatMessageInput {
   role: "user" | "assistant";
   content: string;
+}
+
+let hydrogenCooldownUntil = 0;
+
+function cleanEniReply(text: string): string {
+  return text
+    .replace(/\*\*/g, "")
+    .replace(/^[•·●▪◦\-*]\s+/gm, "")
+    .replace(/\s+[•·●]\s+/g, " — ")
+    .trim();
 }
 
 async function handleEniConversation(req: Request, res: Response) {
@@ -254,101 +264,177 @@ async function handleEniConversation(req: Request, res: Response) {
     const ai = new GoogleGenAI({
       apiKey: process.env.GEMINI_API_KEY,
       httpOptions: {
+        timeout: 12000,
         headers: {
           "User-Agent": "aistudio-build",
         },
       },
     });
 
-    // Clean alternating user/model Content[] history; locale guidance sits in systemInstruction
     const localizedSystemInstruction = `${ENI_SYSTEM_INSTRUCTION}\n\nACTIVE WEBSITE LOCALE: ${LOCALE_META[requestedLocale].nativeName} (${requestedLocale}). Reply in the language used by the visitor (falling back to ${LOCALE_META[requestedLocale].nativeName} when ambiguous).`;
 
-    const contents = messages.map((m) => ({
+    const normalizedMessages: ChatMessageInput[] = [];
+    for (const msg of messages) {
+      const prev = normalizedMessages[normalizedMessages.length - 1];
+      if (!prev && msg.role === "assistant") continue;
+      if (prev && prev.role === msg.role) {
+        prev.content = `${prev.content}\n${msg.content}`;
+      } else {
+        normalizedMessages.push({ ...msg });
+      }
+    }
+
+    const contents = normalizedMessages.map((m) => ({
       role: m.role === "assistant" ? ("model" as const) : ("user" as const),
       parts: [{ text: m.content }],
     }));
 
+    const schemaConfig = {
+      systemInstruction: localizedSystemInstruction,
+      thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+      responseMimeType: "application/json" as const,
+      responseSchema: {
+        type: Type.OBJECT,
+        properties: {
+          reply: {
+            type: Type.STRING,
+            description:
+              "Concise, refined editorial studio answer in the visitor's language with zero dot bullets or asterisks.",
+          },
+          detectedLanguage: {
+            type: Type.STRING,
+            description: "One of: 'tr', 'en', 'ar', 'fr', 'de', 'es', 'it'.",
+          },
+          readyForWhatsApp: {
+            type: Type.BOOLEAN,
+            description:
+              "True only when visitor explicitly asks to connect via WhatsApp or request a direct human quote.",
+          },
+          whatsappSummary: {
+            type: Type.STRING,
+            description:
+              "Concise structured WhatsApp inquiry draft containing the selected package or brief when readyForWhatsApp is true.",
+          },
+          suggestedQuickReplies: {
+            type: Type.ARRAY,
+            items: { type: Type.STRING },
+            description: "Up to 3 short follow-up prompts in the visitor's language.",
+          },
+        },
+        required: [
+          "reply",
+          "detectedLanguage",
+          "readyForWhatsApp",
+          "whatsappSummary",
+          "suggestedQuickReplies",
+        ],
+      },
+    };
+
+    const plainJsonConfig = {
+      systemInstruction: `${localizedSystemInstruction}\nReturn ONLY valid JSON with keys: reply (string), detectedLanguage (string), readyForWhatsApp (boolean), whatsappSummary (string), suggestedQuickReplies (string[]).`,
+      responseMimeType: "application/json" as const,
+    };
+
+    const callModel = async (
+      model: "gemini-4-hydrogen" | "gemini-3.1-flash-lite",
+      useSchema: boolean,
+      timeoutMs: number
+    ) => {
+      const baseCfg =
+        useSchema && model === "gemini-4-hydrogen" ? schemaConfig : plainJsonConfig;
+      return await ai.models.generateContent({
+        model,
+        contents,
+        config: {
+          ...baseCfg,
+          abortSignal: AbortSignal.timeout(timeoutMs),
+        },
+      });
+    };
+
+    const isAuthError = (msg: string) =>
+      msg.includes("403") ||
+      msg.includes("401") ||
+      msg.includes("API_KEY_INVALID") ||
+      msg.includes("PERMISSION_DENIED");
+
     const generateEni = async () => {
-      const delays = [450, 1100];
+      const steps: {
+        model: "gemini-4-hydrogen" | "gemini-3.1-flash-lite";
+        useSchema: boolean;
+        timeoutMs: number;
+        delayBeforeMs: number;
+      }[] =
+        Date.now() < hydrogenCooldownUntil
+          ? [
+              { model: "gemini-3.1-flash-lite", useSchema: false, timeoutMs: 8500, delayBeforeMs: 0 },
+              { model: "gemini-3.1-flash-lite", useSchema: false, timeoutMs: 10000, delayBeforeMs: 1400 },
+              { model: "gemini-4-hydrogen", useSchema: false, timeoutMs: 9000, delayBeforeMs: 1600 },
+            ]
+          : [
+              { model: "gemini-4-hydrogen", useSchema: true, timeoutMs: 5500, delayBeforeMs: 0 },
+              { model: "gemini-3.1-flash-lite", useSchema: false, timeoutMs: 8500, delayBeforeMs: 300 },
+              { model: "gemini-3.1-flash-lite", useSchema: false, timeoutMs: 10000, delayBeforeMs: 1400 },
+            ];
+
       let lastErr: unknown;
-      for (let attempt = 0; attempt <= delays.length; attempt++) {
+      for (const step of steps) {
+        if (step.delayBeforeMs > 0) {
+          await new Promise((r) => setTimeout(r, step.delayBeforeMs));
+        }
         try {
-          return await ai.models.generateContent({
-            model: "gemini-4-hydrogen",
-            contents,
-            config: {
-              systemInstruction: localizedSystemInstruction,
-              thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
-              responseMimeType: "application/json",
-              responseSchema: {
-                type: Type.OBJECT,
-                properties: {
-                  reply: {
-                    type: Type.STRING,
-                    description:
-                      "Concise, refined editorial studio answer in the visitor's language with zero dot bullets or asterisks.",
-                  },
-                  detectedLanguage: {
-                    type: Type.STRING,
-                    description:
-                      "One of: 'tr', 'en', 'ar', 'fr', 'de', 'es', 'it'.",
-                  },
-                  readyForWhatsApp: {
-                    type: Type.BOOLEAN,
-                    description:
-                      "True only when visitor explicitly asks to connect via WhatsApp or request a direct human quote.",
-                  },
-                  whatsappSummary: {
-                    type: Type.STRING,
-                    description:
-                      "Concise structured WhatsApp inquiry draft containing the selected package or brief when readyForWhatsApp is true.",
-                  },
-                  suggestedQuickReplies: {
-                    type: Type.ARRAY,
-                    items: { type: Type.STRING },
-                    description:
-                      "Up to 3 short follow-up prompts in the visitor's language.",
-                  },
-                },
-                required: [
-                  "reply",
-                  "detectedLanguage",
-                  "readyForWhatsApp",
-                  "whatsappSummary",
-                  "suggestedQuickReplies",
-                ],
-              },
-            },
-          });
+          const response = await callModel(step.model, step.useSchema, step.timeoutMs);
+          if (step.model === "gemini-4-hydrogen") {
+            hydrogenCooldownUntil = 0;
+          }
+          return { response, modelUsed: step.model };
         } catch (err: unknown) {
           lastErr = err;
           const rawMsg = err instanceof Error ? err.message : String(err);
-          const isTransient =
-            rawMsg.includes("503") ||
-            rawMsg.includes("UNAVAILABLE") ||
-            rawMsg.includes("429") ||
-            rawMsg.includes("ECONNRESET");
-          if (!isTransient || attempt === delays.length) {
-            throw err;
+          if (isAuthError(rawMsg)) throw err;
+          if (step.model === "gemini-4-hydrogen") {
+            hydrogenCooldownUntil = Date.now() + 30_000;
           }
-          await new Promise((r) => setTimeout(r, delays[attempt]));
+          console.warn(`[ENI Attempt Failed ${step.model}]:`, rawMsg.slice(0, 140));
         }
       }
       throw lastErr;
     };
 
-    const response = await generateEni();
+    const { response, modelUsed } = await generateEni();
     const rawText = (response.text ?? "{}")
       .trim()
       .replace(/^```(?:json)?\s*/i, "")
       .replace(/\s*```$/i, "");
-    const parsed = JSON.parse(rawText);
-    const replyLang: Locale = isSupportedLocale(parsed.detectedLanguage)
-      ? parsed.detectedLanguage
+
+    let parsed: Record<string, unknown>;
+    try {
+      parsed = JSON.parse(rawText);
+    } catch {
+      return res.json({
+        reply: cleanEniReply(rawText),
+        model: modelUsed,
+        detectedLanguage: requestedLocale,
+        readyForWhatsApp: false,
+        whatsappSummary: "",
+        suggestedQuickReplies: [],
+      });
+    }
+
+    const replyLang: Locale = isSupportedLocale(
+      typeof parsed.detectedLanguage === "string" ? parsed.detectedLanguage : ""
+    )
+      ? (parsed.detectedLanguage as Locale)
       : requestedLocale;
 
+    const safeReply = cleanEniReply(
+      typeof parsed.reply === "string" ? parsed.reply : rawText
+    );
+
     return res.json({
-      reply: typeof parsed.reply === "string" ? parsed.reply : "",
+      reply: safeReply,
+      model: modelUsed,
       detectedLanguage: replyLang,
       readyForWhatsApp: Boolean(parsed.readyForWhatsApp),
       whatsappSummary:

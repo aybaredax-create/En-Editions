@@ -37,10 +37,10 @@ function VisualOpeningFrame({
 
   const fallbackGradient =
     site.backdropPalette === "calm-teal"
-      ? "linear-gradient(135deg, #24272B 0%, #171B27 58%, #13161F 100%)"
+      ? "linear-gradient(135deg, #1D1C2A 0%, #161621 58%, #10101A 100%)"
       : site.backdropPalette === "warm-sage"
-      ? "linear-gradient(135deg, #292929 0%, #24272B 60%, #1B1D20 100%)"
-      : "linear-gradient(135deg, #241C2B 0%, #1F1926 58%, #171B27 100%)";
+      ? "linear-gradient(135deg, #161621 0%, #1D1C2A 60%, #12121C 100%)"
+      : "linear-gradient(135deg, #1F1A2C 0%, #161621 58%, #10101A 100%)";
 
   return (
     <div
@@ -110,7 +110,7 @@ export function OurWorkSection({ t }: { t: StudioTranslations }) {
   return (
     <section
       id="websites"
-      className="bg-[#24272B] text-[#FAF6EE] py-16 lg:py-24 border-t border-white/10"
+      className="bg-[#161621] text-[#FAF6EE] py-16 lg:py-24 border-t border-white/10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-white/12">

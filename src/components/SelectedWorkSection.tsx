@@ -54,7 +54,7 @@ export function SelectedWorkSection({ t }: { t: StudioTranslations }) {
   return (
     <section
       id="selected-work"
-      className="bg-[#303030] text-[#FAF6EE] py-16 lg:py-24 border-t border-white/10"
+      className="bg-[#1D1C2A] text-[#FAF6EE] py-16 lg:py-24 border-t border-white/10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-white/15">
@@ -92,7 +92,7 @@ export function SelectedWorkSection({ t }: { t: StudioTranslations }) {
                   }}
                   className="group text-start w-full flex flex-col h-full cursor-pointer focus-visible:outline-2 focus-visible:outline-[#B81D2B]"
                 >
-                  <div className="w-full aspect-[4/5] bg-[#24272B] border border-white/12 overflow-hidden flex items-center justify-center">
+                  <div className="w-full aspect-[4/5] bg-[#161621] border border-white/12 overflow-hidden flex items-center justify-center">
                     <SafeImage
                       src={media.cover}
                       alt={item.title}
@@ -138,9 +138,9 @@ export function SelectedWorkSection({ t }: { t: StudioTranslations }) {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-5xl bg-[#24272B] text-[#FAF6EE] overflow-hidden my-auto border border-white/15"
+            className="w-full max-w-5xl bg-[#161621] text-[#FAF6EE] overflow-hidden my-auto border border-white/15"
           >
-            <div className="px-6 py-4 border-b border-white/12 flex items-center justify-between gap-4 bg-[#171B27]">
+            <div className="px-6 py-4 border-b border-white/12 flex items-center justify-between gap-4 bg-[#10101A]">
               <div>
                 <p className="text-[10px] tracking-[0.22em] uppercase text-[#C4B3D6] font-semibold">
                   {selectedCase.category}
@@ -190,18 +190,18 @@ export function SelectedWorkSection({ t }: { t: StudioTranslations }) {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-[#FAF6EE] text-[#171B27] text-xs tracking-[0.16em] uppercase font-semibold hover:bg-[#B81D2B] hover:text-white transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-[#FAF6EE] text-[#10101A] text-xs tracking-[0.16em] uppercase font-semibold hover:bg-[#B81D2B] hover:text-white transition-colors"
                 >
                   <span>{t.nav.startProject}</span>
                   <ArrowUpRight className="w-4 h-4 rtl:-scale-x-100" />
                 </a>
               </div>
 
-              <div className="lg:col-span-7 p-6 sm:p-8 bg-[#171B27] space-y-4 max-h-[72vh] overflow-y-auto">
+              <div className="lg:col-span-7 p-6 sm:p-8 bg-[#10101A] space-y-4 max-h-[72vh] overflow-y-auto">
                 {selectedMedia.gallery.map((imgSrc, i) => (
                   <div
                     key={imgSrc}
-                    className="overflow-hidden bg-[#24272B] border border-white/10"
+                    className="overflow-hidden bg-[#161621] border border-white/10"
                   >
                     <SafeImage
                       src={imgSrc}

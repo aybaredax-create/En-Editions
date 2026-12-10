@@ -84,10 +84,10 @@ export function VisualWorldAndContact({
 
   return (
     <>
-      {/* PROJE BAŞLAT / İLETİŞİM (Deep Anthracite Surface, Direct Working WhatsApp Flow) */}
+      {/* PROJE BAŞLAT / İLETİŞİM (Deep Midnight Backdrop, Direct Working WhatsApp Flow) */}
       <section
         id="contact"
-        className="bg-[#24272B] text-[#FAF6EE] py-16 lg:py-24 border-t border-white/10"
+        className="bg-[#1D1C2A] text-[#FAF6EE] py-16 lg:py-24 border-t border-white/10"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-5 flex flex-col justify-between space-y-10">
@@ -227,10 +227,10 @@ export function VisualWorldAndContact({
                     id="contact-type"
                     value={projectType}
                     onChange={(e) => setProjectType(e.target.value)}
-                    className="w-full px-0 py-2.5 bg-[#24272B] border-b border-white/20 text-sm text-[#FAF6EE] focus:outline-none focus:border-[#B81D2B]"
+                    className="w-full px-0 py-2.5 bg-[#1D1C2A] border-b border-white/20 text-sm text-[#FAF6EE] focus:outline-none focus:border-[#B81D2B]"
                   >
                     {t.contact.projectTypes.map((type) => (
-                      <option key={type} value={type} className="bg-[#171B27]">
+                      <option key={type} value={type} className="bg-[#10101A]">
                         {type}
                       </option>
                     ))}
@@ -248,13 +248,13 @@ export function VisualWorldAndContact({
                     id="contact-lang"
                     value={preferredLanguage}
                     onChange={(e) => setPreferredLanguage(e.target.value)}
-                    className="w-full px-0 py-2.5 bg-[#24272B] border-b border-white/20 text-sm text-[#FAF6EE] focus:outline-none focus:border-[#B81D2B]"
+                    className="w-full px-0 py-2.5 bg-[#1D1C2A] border-b border-white/20 text-sm text-[#FAF6EE] focus:outline-none focus:border-[#B81D2B]"
                   >
                     {SUPPORTED_LOCALES.map((loc) => (
                       <option
                         key={loc}
                         value={LOCALE_META[loc].nativeName}
-                        className="bg-[#171B27]"
+                        className="bg-[#10101A]"
                       >
                         {LOCALE_META[loc].nativeName}
                       </option>
@@ -303,8 +303,8 @@ export function VisualWorldAndContact({
         </div>
       </section>
 
-      {/* NIGHT NAVY LUXURY FOOTER — Exact Ref 1 EN EDITIONS wordmark, clean minimal bottom-right EN EDITIONS by Eda + short bio */}
-      <footer className="bg-[#171B27] text-[#FAF6EE] border-t border-white/10 pt-16 pb-12">
+      {/* DEEPEST MIDNIGHT FOOTER — Exact Ref 1 EN EDITIONS wordmark, clean minimal bottom-right EN EDITIONS by Eda + short bio */}
+      <footer className="bg-[#10101A] text-[#FAF6EE] border-t border-white/10 pt-16 pb-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-white/10 items-start">
             {/* Prominent Exact Reference 1 Typography Logo */}

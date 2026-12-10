@@ -51,12 +51,13 @@ export function ProjectStartModal({
     selectedCategories.length > 0 ? selectedCategories.join(", ") : "";
 
   const highlightsPreview = activeTier.highlights
-    .map((h) => `${h.num} ${h.label}`)
+    .slice(0, 3)
+    .map((h) => `${h.num} ${h.label}`.trim())
     .join(" / ");
 
   const selectionSummary = categoriesSummary
-    ? `${activeTier.editorialTitle} — ${activeTier.name} (${categoriesSummary})\n${highlightsPreview}`
-    : `${activeTier.editorialTitle} — ${activeTier.name}\n${highlightsPreview}`;
+    ? `${activeTier.indexLabel}. ${activeTier.name} — ${activeTier.editorialTitle} (${categoriesSummary})\n${highlightsPreview}`
+    : `${activeTier.indexLabel}. ${activeTier.name} — ${activeTier.editorialTitle}\n${highlightsPreview}`;
 
   const whatsappUrl = buildWhatsAppUrl(
     categoriesSummary
@@ -76,13 +77,13 @@ export function ProjectStartModal({
       aria-modal="true"
       aria-label={t.projectModal.title}
       onClick={onClose}
-      className="fixed inset-0 z-50 bg-[#171B27]/88 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-[#10101A]/90 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-4xl bg-[#24272B] text-[#FAF6EE] border border-white/15 my-auto overflow-hidden shadow-2xl"
+        className="relative w-full max-w-4xl bg-[#161621] text-[#FAF6EE] border border-white/15 my-auto overflow-hidden shadow-2xl"
       >
-        <div className="px-6 sm:px-10 py-6 border-b border-white/12 flex items-start justify-between gap-4 bg-[#171B27]">
+        <div className="px-6 sm:px-10 py-6 border-b border-white/12 flex items-start justify-between gap-4 bg-[#10101A]">
           <div>
             <p className="text-[10px] tracking-[0.28em] text-[#B81D2B] uppercase font-semibold">
               {t.projectModal.kicker}
@@ -148,13 +149,13 @@ export function ProjectStartModal({
                       idx % 3 !== 0 ? "lg:border-s" : ""
                     } ${idx % 2 !== 0 ? "sm:border-s lg:border-s-0" : ""} ${
                       selected
-                        ? "bg-[#241C2B] text-[#FAF6EE] border-t-2 border-t-[#B81D2B]"
+                        ? "bg-[#1F1A2C] text-[#FAF6EE] border-t-2 border-t-[#B81D2B]"
                         : "hover:bg-white/[0.04] text-[#E3D8E6]/85"
                     }`}
                   >
                     <div>
-                      <span className="block font-mono-code text-[10px] tracking-[0.16em] text-[#C4B3D6]">
-                        {tier.editorialTitle}
+                      <span className="block font-mono-code text-[10px] tracking-[0.18em] text-[#C4B3D6]">
+                        {tier.indexLabel} / {tier.editorialTitle}
                       </span>
                       <span className="block font-editorial text-xl font-normal text-[#FAF6EE] mt-1">
                         {tier.name}
@@ -164,7 +165,10 @@ export function ProjectStartModal({
                       </span>
                     </div>
                     <span className="text-[11px] text-[#C4B3D6]/75 leading-snug pt-2 border-t border-white/10">
-                      {tier.highlights.map((h) => `${h.num} ${h.label}`).join(" / ")}
+                      {tier.highlights
+                        .slice(0, 3)
+                        .map((h) => `${h.num} ${h.label}`.trim())
+                        .join(" / ")}
                     </span>
                   </button>
                 );

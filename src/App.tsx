@@ -38,7 +38,7 @@ class StudioErrorBoundary extends Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#292929] text-[#FAF6EE] flex flex-col items-center justify-center p-6 text-center space-y-4">
+        <div className="min-h-screen bg-[#161621] text-[#FAF6EE] flex flex-col items-center justify-center p-6 text-center space-y-4">
           <h1 className="font-editorial text-4xl">EN EDITIONS by Eda</h1>
           <p className="text-sm text-[#D4CFC6]/75">
             Sayfayı yenileyin veya WhatsApp üzerinden (+90 543 933 69 16) bize ulaşın.
@@ -163,7 +163,7 @@ export default function App() {
       <MotionConfig reducedMotion="user">
         <div
           dir={meta.dir}
-          className="min-h-screen flex flex-col bg-[#292929] text-[#FAF6EE]"
+          className="min-h-screen flex flex-col bg-[#161621] text-[#FAF6EE]"
         >
           <TopBar
             t={t}

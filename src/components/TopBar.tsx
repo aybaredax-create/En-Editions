@@ -62,8 +62,8 @@ export function TopBar({
 
   return (
     <header className="sticky top-0 z-40 w-full">
-      {/* 1. Signature Deep Plum & Smoked Violet Marquee Band — zero dot separators, thin vertical line only */}
-      <div className="w-full overflow-hidden bg-[#241C2B] text-[#FAF7F2] h-7 sm:h-8 flex items-center select-none border-b border-white/10">
+      {/* 1. Hero-Matched Midnight Indigo-Plum Marquee Band — zero dot separators, thin vertical line only */}
+      <div className="w-full overflow-hidden bg-[#10101A] text-[#FAF7F2] h-7 sm:h-8 flex items-center select-none border-b border-[#C4B3D6]/18">
         <div className="animate-marquee flex items-center whitespace-nowrap">
           {[0, 1].map((dup) => (
             <div
@@ -93,7 +93,7 @@ export function TopBar({
       </div>
 
       {/* 2. Off-White / Ivory Logo Header Strip with "by Eda" aligned cleanly to bottom-right of EN EDITIONS wordmark */}
-      <div className="bg-[#FAF7F2] text-[#171B27]">
+      <div className="bg-[#FAF7F2] text-[#161621]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 sm:h-[68px] grid grid-cols-3 items-center gap-2">
           {/* LEFT: Menu trigger + Reference 1 EN EDITIONS wordmark with bottom-right aligned "by Eda" */}
           <div className="flex items-center gap-2 sm:gap-3.5 justify-start min-w-0">
@@ -101,7 +101,7 @@ export function TopBar({
               type="button"
               onClick={() => setDrawerOpen((v) => !v)}
               aria-label={t.nav.menuLabel}
-              className="p-2 -ms-2 text-[#171B27]/80 hover:text-[#241C2B] transition-colors cursor-pointer shrink-0"
+              className="p-2 -ms-2 text-[#161621]/80 hover:text-[#1F1A2C] transition-colors cursor-pointer shrink-0"
             >
               {drawerOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
@@ -117,7 +117,7 @@ export function TopBar({
                 className="h-5 sm:h-6 md:h-7 w-auto"
                 alt="EN EDITIONS"
               />
-              <span className="mt-0.5 font-editorial italic text-[11px] sm:text-xs leading-none tracking-[0.04em] text-[#171B27]/80">
+              <span className="mt-0.5 font-editorial italic text-[11px] sm:text-xs leading-none tracking-[0.04em] text-[#161621]/80">
                 by Eda
               </span>
             </button>
@@ -142,12 +142,12 @@ export function TopBar({
               onClick={onToggleSound}
               aria-label={soundOn ? t.nav.soundOn : t.nav.soundOff}
               title={soundOn ? t.nav.soundOn : t.nav.soundOff}
-              className="p-2 text-[#171B27]/75 hover:text-[#241C2B] transition-colors cursor-pointer shrink-0"
+              className="p-2 text-[#161621]/75 hover:text-[#1F1A2C] transition-colors cursor-pointer shrink-0"
             >
               {soundOn ? (
                 <Volume2 className="w-4 h-4 text-[#B81D2B]" />
               ) : (
-                <VolumeX className="w-4 h-4 text-[#171B27]/55" />
+                <VolumeX className="w-4 h-4 text-[#161621]/55" />
               )}
             </button>
 
@@ -156,13 +156,13 @@ export function TopBar({
                 type="button"
                 onClick={() => setLangOpen((v) => !v)}
                 aria-label={LOCALE_META[locale].nativeName}
-                className="inline-flex items-center gap-1 py-1.5 text-[10px] font-semibold tracking-[0.18em] uppercase text-[#171B27]/80 hover:text-[#241C2B] cursor-pointer transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1 py-1.5 text-[10px] font-semibold tracking-[0.18em] uppercase text-[#161621]/80 hover:text-[#1F1A2C] cursor-pointer transition-colors whitespace-nowrap"
               >
                 <Globe className="w-3.5 h-3.5 opacity-75" />
                 <span>{LOCALE_META[locale].label}</span>
               </button>
               {langOpen && (
-                <div className="absolute end-0 mt-2 w-36 bg-[#FAF7F2] border border-[#171B27]/15 shadow-2xl py-1 z-50">
+                <div className="absolute end-0 mt-2 w-36 bg-[#FAF7F2] border border-[#161621]/15 shadow-2xl py-1 z-50">
                   {SUPPORTED_LOCALES.map((loc) => (
                     <button
                       key={loc}
@@ -173,8 +173,8 @@ export function TopBar({
                       }}
                       className={`w-full text-start px-3 py-1.5 text-[11px] flex items-center justify-between cursor-pointer transition-colors ${
                         loc === locale
-                          ? "bg-[#24272B] text-[#FAF7F2] font-medium"
-                          : "text-[#171B27]/85 hover:bg-[#171B27]/8 hover:text-[#171B27]"
+                          ? "bg-[#161621] text-[#FAF7F2] font-medium"
+                          : "text-[#161621]/85 hover:bg-[#161621]/8 hover:text-[#161621]"
                       }`}
                     >
                       <span>{LOCALE_META[loc].nativeName}</span>
@@ -190,7 +190,7 @@ export function TopBar({
             <button
               type="button"
               onClick={onOpenProjectStart}
-              className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#171B27] hover:text-[#B81D2B] border-b border-[#B81D2B] pb-0.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#161621] hover:text-[#B81D2B] border-b border-[#B81D2B] pb-0.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               {t.nav.startProject}
             </button>
@@ -206,7 +206,7 @@ export function TopBar({
       {drawerOpen && (
         <nav
           aria-label="Primary studio sections"
-          className="bg-[#171B27]/98 backdrop-blur-md border-b border-white/10"
+          className="bg-[#10101A]/98 backdrop-blur-md border-b border-white/10"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-4 flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2">

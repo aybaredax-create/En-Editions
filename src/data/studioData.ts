@@ -9,8 +9,9 @@ export function buildWhatsAppUrl(message: string): string {
 /**
  * STRICT IMAGE UNIQUENESS INVENTORY
  * Every editorial image slot maps to distinct, authentic assets with zero duplication:
- * - Hero centerpiece exclusively restores the original Frosted Glass & Travertine sculpture.
- * - Görsel Kimlik showcases the brand-new surrealist frosted-glass & travertine 3D artwork.
+ * - Hero centerpiece uses the isolated Frosted Glass & Travertine sculpture (cubes/pedestals removed).
+ * - ENI Studio Assistant displays her bespoke blonde pixel-art character avatar.
+ * - Görsel Kimlik showcases the surrealist frosted-glass & travertine 3D artwork.
  * - Marka Stratejisi showcases the minimalist smoked-glass prism & basalt equilibrium piece.
  * - Stop Motion replaces Stone/Vessel across both Selected Work and Disciplines.
  */
@@ -19,8 +20,11 @@ export const STUDIO_ASSETS = {
   wordmarkReference: "/assets/aistudio/IMG_7276_10b2a6be.jpeg",
   logoMonogramSource: "/assets/aistudio/IMG_7187_fa70e3ca.jpeg",
 
-  // Exclusive Hero Centerpiece: Original Frosted Glass & Travertine Sculpture
-  heroFrostedSculpture: "/src/assets/images/hero_sculpture_noscale_1796815031993.jpg",
+  // Exclusive Hero Centerpiece: Isolated Frosted Glass & Travertine Sculpture (zero cubes/pedestals)
+  heroFrostedSculpture: "/src/assets/images/hero_sculpture_isolated_1796822333933.jpg",
+
+  // ENI Studio Assistant Pixel-Art Blonde Girl Avatar
+  eniAvatar: "/src/assets/images/eni_pixel_avatar_1796822334143.jpg",
 
   // 01 Yaratıcı Yönetim
   creativeDirection: {
@@ -119,7 +123,7 @@ export const LIVE_WEBSITES: LiveWebsitePreview[] = [
   {
     id: "poimio",
     embedSource: "https://poimio-website.vercel.app/",
-    themeBg: "#24272B",
+    themeBg: "#161621",
     themeAccent: "#04B3BF",
     themeBorder: "rgba(255,255,255,0.14)",
     backdropPalette: "calm-teal",
@@ -127,7 +131,7 @@ export const LIVE_WEBSITES: LiveWebsitePreview[] = [
   {
     id: "yoga-mat-turkiye",
     embedSource: "https://yoga-mat-turkiye-byeda.vercel.app/",
-    themeBg: "#24272B",
+    themeBg: "#161621",
     themeAccent: "#7A9E86",
     themeBorder: "rgba(255,255,255,0.14)",
     backdropPalette: "warm-sage",
@@ -135,7 +139,7 @@ export const LIVE_WEBSITES: LiveWebsitePreview[] = [
   {
     id: "yapay-zeka-editorial",
     embedSource: "https://yapay-zek-n-n-i-ini-elinden-almak.ai.studio/",
-    themeBg: "#241C2B",
+    themeBg: "#1D1C2A",
     themeAccent: "#A98BC9",
     themeBorder: "rgba(255,255,255,0.14)",
     backdropPalette: "smoked-indigo",

@@ -101,7 +101,7 @@ const ARCHIVE_PHONES: PhoneItem[] = [
 
 function MaskedPhonePlate({ item }: { item: PhoneItem }) {
   return (
-    <div className="relative w-full aspect-[9/16] rounded-[2.1rem] overflow-hidden bg-[#171B27] shadow-[0_24px_48px_rgba(23,27,39,0.22)] border border-[#292929]/15">
+    <div className="relative w-full aspect-[9/16] rounded-[2.1rem] overflow-hidden bg-[#10101A] shadow-[0_24px_48px_rgba(16,16,26,0.22)] border border-[#161621]/15">
       <SafeImage
         src={item.image}
         alt={item.alt}
@@ -111,7 +111,7 @@ function MaskedPhonePlate({ item }: { item: PhoneItem }) {
         <div
           key={idx}
           aria-hidden="true"
-          className="absolute bg-[#171B27]/98 border border-white/10 pointer-events-none"
+          className="absolute bg-[#10101A]/98 border border-white/10 pointer-events-none"
           style={{
             top: zone.top,
             left: zone.left,
@@ -284,7 +284,7 @@ export function SignaturePhoneGallery({ t }: { t: StudioTranslations }) {
   return (
     <section
       id="social-archive"
-      className="bg-[#FAF6EE] text-[#292929] py-20 lg:py-28 border-t border-[#292929]/10 overflow-hidden"
+      className="bg-[#FAF6EE] text-[#161621] py-20 lg:py-28 border-t border-[#161621]/10 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pb-12">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -292,12 +292,12 @@ export function SignaturePhoneGallery({ t }: { t: StudioTranslations }) {
             <p className="text-[10px] tracking-[0.3em] text-[#B81D2B] uppercase font-semibold mb-2">
               {t.phoneGallery.kicker}
             </p>
-            <h2 className="font-editorial text-4xl sm:text-5xl font-normal tracking-tight text-[#292929]">
+            <h2 className="font-editorial text-4xl sm:text-5xl font-normal tracking-tight text-[#161621]">
               {t.phoneGallery.title}
             </h2>
           </div>
 
-          <span className="text-xs text-[#292929]/65">
+          <span className="text-xs text-[#161621]/65">
             {t.phoneGallery.dragHint}
           </span>
         </div>
@@ -309,7 +309,7 @@ export function SignaturePhoneGallery({ t }: { t: StudioTranslations }) {
         onPointerDown={handlePointerDown}
         onWheel={handleWheel}
         dir="ltr"
-        className={`relative border-y border-[#292929]/10 overflow-hidden select-none ${
+        className={`relative border-y border-[#161621]/10 overflow-hidden select-none ${
           isDragging ? "cursor-grabbing" : "cursor-grab"
         }`}
         style={{
@@ -354,7 +354,7 @@ export function SignaturePhoneGallery({ t }: { t: StudioTranslations }) {
           aria-modal="true"
           aria-label={enlarged.alt}
           onClick={() => setEnlarged(null)}
-          className="fixed inset-0 z-50 bg-[#171B27]/90 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
+          className="fixed inset-0 z-50 bg-[#10101A]/92 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
         >
           <div
             onClick={(e) => e.stopPropagation()}
@@ -364,7 +364,7 @@ export function SignaturePhoneGallery({ t }: { t: StudioTranslations }) {
               type="button"
               onClick={() => setEnlarged(null)}
               aria-label={t.phoneGallery.closeLabel}
-              className="absolute -top-11 right-0 w-9 h-9 bg-[#FAF6EE] text-[#171B27] border border-[#292929]/20 flex items-center justify-center hover:bg-[#B81D2B] hover:text-white transition-colors cursor-pointer"
+              className="absolute -top-11 right-0 w-9 h-9 bg-[#FAF6EE] text-[#10101A] border border-[#161621]/20 flex items-center justify-center hover:bg-[#B81D2B] hover:text-white transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
