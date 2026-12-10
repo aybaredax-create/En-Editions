@@ -1,9 +1,18 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, X } from "lucide-react";
 import { STUDIO_ASSETS, buildWhatsAppUrl } from "../data/studioData";
-import type { StudioTranslations } from "../i18n";
+import type { Locale, StudioTranslations } from "../i18n";
+import { buildLocalizedRoute } from "../seo/routes";
+import { SEO_UI_COPY } from "../seo/uiLabels";
 import { trackEvent } from "../utils/analytics";
 import { SafeImage } from "./SafeImage";
+
+const CASE_ID_TO_WORK_SLUG: Record<string, string> = {
+  "triko-winter": "triko-winter-study",
+  "parisian-concierge": "parisian-concierge",
+  "seaside-flacon": "seaside-flacon",
+  "stop-motion-production": "stop-motion-production",
+};
 
 interface CaseMedia {
   cover: string;
@@ -36,11 +45,26 @@ const CASE_MEDIA_MAP: Record<string, CaseMedia> = {
   },
 };
 
-export function SelectedWorkSection({ t }: { t: StudioTranslations }) {
+export function SelectedWorkSection({
+  t,
+  locale,
+  onNavigate,
+}: {
+  t: StudioTranslations;
+  locale: Locale;
+  onNavigate: (path: string) => void;
+}) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const selectedCase =
     t.selectedWork.cases.find((c) => c.id === selectedId) || null;
   const selectedMedia = selectedId ? CASE_MEDIA_MAP[selectedId] : null;
+  const ui = SEO_UI_COPY[locale];
+  const selectedCaseHref = selectedCase
+    ? buildLocalizedRoute(
+        locale,
+        `work/${CASE_ID_TO_WORK_SLUG[selectedCase.id] || selectedCase.id}/`
+      )
+    : buildLocalizedRoute(locale, "work/");
 
   useEffect(() => {
     if (!selectedId) return;
@@ -184,17 +208,31 @@ export function SelectedWorkSection({ t }: { t: StudioTranslations }) {
                   </p>
                 </div>
 
-                <a
-                  href={buildWhatsAppUrl(
-                    `Merhaba EN EDITIONS by Eda, "${selectedCase.title}" çalışması hakkında görüşmek istiyorum.`
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-[#FAF6EE] text-[#10101A] text-xs tracking-[0.16em] uppercase font-semibold hover:bg-[#B81D2B] hover:text-white transition-colors"
-                >
-                  <span>{t.nav.startProject}</span>
-                  <ArrowUpRight className="w-4 h-4 rtl:-scale-x-100" />
-                </a>
+                <div className="space-y-2.5">
+                  <a
+                    href={buildWhatsAppUrl(
+                      `Merhaba EN EDITIONS by Eda, "${selectedCase.title}" çalışması hakkında görüşmek istiyorum.`
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-[#FAF6EE] text-[#10101A] text-xs tracking-[0.16em] uppercase font-semibold hover:bg-[#B81D2B] hover:text-white transition-colors"
+                  >
+                    <span>{t.nav.startProject}</span>
+                    <ArrowUpRight className="w-4 h-4 rtl:-scale-x-100" />
+                  </a>
+                  <a
+                    href={selectedCaseHref}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setSelectedId(null);
+                      onNavigate(selectedCaseHref);
+                    }}
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 border border-white/20 text-xs tracking-[0.16em] uppercase text-[#FAF6EE]/85 hover:border-[#C4B3D6] hover:text-white transition-colors"
+                  >
+                    <span>{ui.exploreCase}</span>
+                    <ArrowRight className="w-3.5 h-3.5 rtl:-scale-x-100" />
+                  </a>
+                </div>
               </div>
 
               <div className="lg:col-span-7 p-6 sm:p-8 bg-[#10101A] space-y-4 max-h-[72vh] overflow-y-auto">

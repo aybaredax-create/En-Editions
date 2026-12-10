@@ -41,7 +41,6 @@ export const FR_TRANSLATIONS: StudioTranslations = {
     headline: "Nous créons au-delà du visible.",
     servicesLine:
       "Un studio créatif indépendant concevant stratégie, direction créative, identité visuelle, design digital et communication à 360°.",
-    sculptureHint: "Faites glisser doucement pour déplacer",
   },
   manifesto: {
     kicker: "MANIFESTE",
@@ -84,7 +83,7 @@ export const FR_TRANSLATIONS: StudioTranslations = {
       { id: "stop-motion-production", title: "Stop Motion", category: "Production Miniature", description: "Tournage réel sur table avec miniatures et éclairage studio image par image.", direction: "Précision artisanale et continuité optique.", services: ["Stop Motion", "Direction Artistique"] },
     ],
   },
-  phoneGallery: { kicker: "Archive Sociale", title: "Présentations Mobile", dragHint: "Glissez entre les cinq écrans", closeLabel: "Fermer" },
+  phoneGallery: { kicker: "Archive Sociale", title: "Présentations Mobile", dragHint: "Glissez entre les dix écrans", closeLabel: "Fermer" },
   liveWebsites: { kicker: "Sélection Digitale", title: "Site Web", dragHint: "Aperçus visuels d’accueil uniquement" },
   packages: {
     kicker: "Collaboration",
@@ -114,6 +113,7 @@ export const FR_TRANSLATIONS: StudioTranslations = {
       { id: "projects", prefix: "+", value: 300, suffix: "", label: "Projets Réalisés", editable: true },
       { id: "designs", prefix: "+", value: 10000, suffix: "", label: "Visuels & Designs", editable: true },
       { id: "service360", prefix: "", value: 360, suffix: "°", label: "Service Créatif", verified: true, editable: false },
+      { id: "satisfaction", prefix: "", value: null, suffix: "%", label: "Satisfaction Client", placeholderText: "Élevée", editable: true },
     ],
   },
   projectModal: {
@@ -149,7 +149,7 @@ export const DE_TRANSLATIONS: StudioTranslations = {
     { serviceId: "yapay-zeka-gorsel-uretim", label: "KI-Bildproduktion" },
   ],
   nav: { creativeWorld: "Leistungen", selectedWork: "Auswahl", socialArchive: "Social Media", liveProjects: "Website", packages: "Pakete", contact: "Kontakt", startProject: "Projekt Starten", soundOn: "Ton Aus", soundOff: "Ton An", menuLabel: "Menü" },
-  hero: { studioTagline: "EN EDITIONS by Eda / 360° Kreativstudio", headline: "Wir gestalten jenseits des Sichtbaren.", servicesLine: "Unabhängiges Kreativstudio für Markenstrategie, Artdirektion, visuelle Identität, digitales Design und 360°-Kommunikation.", sculptureHint: "Zum Bewegen sanft ziehen" },
+  hero: { studioTagline: "EN EDITIONS by Eda / 360° Kreativstudio", headline: "Wir gestalten jenseits des Sichtbaren.", servicesLine: "Unabhängiges Kreativstudio für Markenstrategie, Artdirektion, visuelle Identität, digitales Design und 360°-Kommunikation." },
   manifesto: { kicker: "MANIFEST", lead: "Marken bleiben nicht durch Lautstärke in Erinnerung, sondern durch eine eigene Art des Sehens.", body: "EN EDITIONS verbindet Strategie, Fotografie, Illustration, Animation, Stop Motion und Webdesign unter einem ruhigen redaktionellen Anspruch." },
   creativeWorld: {
     kicker: "360° Redaktionsblatt", title: "Leistungen", subtitle: "Zehn ergänzende Disziplinen im gemeinsamen Überblick.", inspectCta: "Öffnen", inquireService: "Anfragen", dragHint: "Horizontal ziehen", closeDetail: "Schließen",
@@ -175,7 +175,7 @@ export const DE_TRANSLATIONS: StudioTranslations = {
       { id: "stop-motion-production", title: "Stop Motion", category: "Miniaturproduktion", description: "Echtes Miniatur-Tischset mit Kameratechnik und Einzelbild-Beleuchtung.", direction: "Präzise Handarbeit vor echter Linse.", services: ["Stop Motion", "Art Direction"] },
     ],
   },
-  phoneGallery: { kicker: "Social Media Archiv", title: "Mobile Feeds", dragHint: "Horizontal zwischen fünf Ansichten ziehen", closeLabel: "Schließen" },
+  phoneGallery: { kicker: "Social Media Archiv", title: "Mobile Feeds", dragHint: "Horizontal zwischen zehn Ansichten ziehen", closeLabel: "Schließen" },
   liveWebsites: { kicker: "Digitale Auswahl", title: "Website", dragHint: "Reine Startseiten-Vorschau" },
   packages: {
     kicker: "Zusammenarbeit", title: "Arbeitspakete", note: "Alle Lieferumfänge bilden die Ausgangsbasis.", scopeDisclaimer: "Individuelle Angebotspreise je Projektumfang. Korrekturschleifen, Drehtage und Media-Budgets werden separat vereinbart.", requestQuote: "Angebot Anfordern", detailToggleOpen: "Details Anzeigen", detailToggleClose: "Details Ausblenden", compareToggleOpen: "Pakete Vergleichen", compareToggleClose: "Vergleich Schließen", compareTitle: "Paketvergleich", compareSubtitle: "Lieferumfänge übersichtlich nebeneinander.", tiers: PACKAGES_EN,
@@ -194,6 +194,7 @@ export const DE_TRANSLATIONS: StudioTranslations = {
       { id: "projects", prefix: "+", value: 300, suffix: "", label: "Projekte", editable: true },
       { id: "designs", prefix: "+", value: 10000, suffix: "", label: "Designs", editable: true },
       { id: "service360", prefix: "", value: 360, suffix: "°", label: "Kreativservice", verified: true, editable: false },
+      { id: "satisfaction", prefix: "", value: null, suffix: "%", label: "Kundenzufriedenheit", placeholderText: "Hoch", editable: true },
     ],
   },
   projectModal: { kicker: "Projekt Starten", title: "Umfang Wählen", subtitle: "Leistung oder Paket für ein individuelles Angebot wählen.", categoriesTitle: "Bereiche", packagesTitle: "Pakete", continueContact: "Zum Formular", continueWhatsApp: "Per WhatsApp Anfragen", close: "Schließen", categories: ["Creative Direction", "Art Direction", "Markenstrategie", "Visuelle Identität", "Digitales Design", "Social Media", "Animation", "Stop Motion", "Foto & Video", "KI-Bildproduktion"] },
@@ -219,7 +220,7 @@ export const ES_TRANSLATIONS: StudioTranslations = {
     { serviceId: "yapay-zeka-gorsel-uretim", label: "Producción Visual con IA" },
   ],
   nav: { creativeWorld: "Servicios", selectedWork: "Selección", socialArchive: "Redes Sociales", liveProjects: "Sitio Web", packages: "Paquetes", contact: "Contacto", startProject: "Iniciar Proyecto", soundOn: "Silenciar", soundOff: "Sonido", menuLabel: "Menú" },
-  hero: { studioTagline: "EN EDITIONS by Eda / Estudio Creativo 360°", headline: "Diseñamos más allá de lo visible.", servicesLine: "Estudio creativo independiente que diseña estrategia, dirección creativa, identidad visual, diseño digital y comunicación 360°.", sculptureHint: "Arrastra suavemente para mover" },
+  hero: { studioTagline: "EN EDITIONS by Eda / Estudio Creativo 360°", headline: "Diseñamos más allá de lo visible.", servicesLine: "Estudio creativo independiente que diseña estrategia, dirección creativa, identidad visual, diseño digital y comunicación 360°." },
   manifesto: { kicker: "MANIFIESTO", lead: "Las marcas perduran cuando construyen su propia manera de mirar.", body: "EN EDITIONS une estrategia e intuición editorial: fotografía, ilustración, animación, stop motion y diseño digital bajo un mismo estándar." },
   creativeWorld: {
     kicker: "Edición 360°", title: "Servicios", subtitle: "Diez disciplinas presentadas juntas en formato editorial.", inspectCta: "Ver", inquireService: "Consultar", dragHint: "Desliza horizontalmente", closeDetail: "Cerrar",
@@ -245,7 +246,7 @@ export const ES_TRANSLATIONS: StudioTranslations = {
       { id: "stop-motion-production", title: "Stop Motion", category: "Producción en Miniatura", description: "Set real en miniatura con iluminación y cámara cuadro por cuadro.", direction: "Artesanía tangible bajo luz de estudio.", services: ["Stop Motion", "Dirección de Arte"] },
     ],
   },
-  phoneGallery: { kicker: "Archivo Social", title: "Diseños Móviles", dragHint: "Desliza entre los cinco teléfonos", closeLabel: "Cerrar" },
+  phoneGallery: { kicker: "Archivo Social", title: "Diseños Móviles", dragHint: "Desliza entre los diez teléfonos", closeLabel: "Cerrar" },
   liveWebsites: { kicker: "Selección Digital", title: "Sitio Web", dragHint: "Vistas previas de pantalla inicial" },
   packages: {
     kicker: "Colaboración", title: "Paquetes de Trabajo", note: "Los entregables muestran el alcance inicial de cada modelo.", scopeDisclaimer: "Presupuestos a medida según alcance. Rondas de revisión y días de rodaje se definen aparte.", requestQuote: "Solicitar Presupuesto", detailToggleOpen: "Ver Detalle", detailToggleClose: "Ocultar", compareToggleOpen: "Comparar Paquetes", compareToggleClose: "Cerrar Comparativa", compareTitle: "Comparativa de Paquetes", compareSubtitle: "Entregables mensuales y únicos cara a cara.", tiers: PACKAGES_EN,
@@ -258,6 +259,7 @@ export const ES_TRANSLATIONS: StudioTranslations = {
       { id: "projects", prefix: "+", value: 300, suffix: "", label: "Proyectos", editable: true },
       { id: "designs", prefix: "+", value: 10000, suffix: "", label: "Diseños", editable: true },
       { id: "service360", prefix: "", value: 360, suffix: "°", label: "Servicio Creativo", verified: true, editable: false },
+      { id: "satisfaction", prefix: "", value: null, suffix: "%", label: "Satisfacción Cliente", placeholderText: "Alta", editable: true },
     ],
   },
   projectModal: { kicker: "Iniciar", title: "Seleccionar Alcance", subtitle: "Elige tus áreas o paquete para solicitar presupuesto.", categoriesTitle: "Áreas", packagesTitle: "Paquetes", continueContact: "Ir al Formulario", continueWhatsApp: "Solicitar por WhatsApp", close: "Cerrar", categories: ["Dirección Creativa", "Dirección de Arte", "Estrategia", "Identidad Visual", "Diseño Digital", "Redes Sociales", "Animación", "Stop Motion", "Foto y Vídeo", "Visual IA"] },
@@ -283,7 +285,7 @@ export const IT_TRANSLATIONS: StudioTranslations = {
     { serviceId: "yapay-zeka-gorsel-uretim", label: "Produzione Visiva AI" },
   ],
   nav: { creativeWorld: "Servizi", selectedWork: "Selezione", socialArchive: "Social Media", liveProjects: "Sito Web", packages: "Pacchetti", contact: "Contatti", startProject: "Avvia Progetto", soundOn: "Disattiva Audio", soundOff: "Attiva Audio", menuLabel: "Menu" },
-  hero: { studioTagline: "EN EDITIONS by Eda / Studio Creativo 360°", headline: "Progettiamo oltre ciò che appare.", servicesLine: "Studio creativo indipendente che sviluppa strategia, direzione creativa, identità visiva, design digitale e comunicazione 360°.", sculptureHint: "Trascina delicatamente per muovere" },
+  hero: { studioTagline: "EN EDITIONS by Eda / Studio Creativo 360°", headline: "Progettiamo oltre ciò che appare.", servicesLine: "Studio creativo indipendente che sviluppa strategia, direzione creativa, identità visiva, design digitale e comunicazione 360°." },
   manifesto: { kicker: "MANIFESTO", lead: "I brand durano quando costruiscono il proprio modo di guardare il mondo.", body: "EN EDITIONS fonde strategia e intuizione editoriale: fotografia, illustrazione, animazione, stop motion e design digitale in un’unica firma." },
   creativeWorld: {
     kicker: "Edizione 360°", title: "Servizi", subtitle: "Dieci discipline creative in un’unica visione editoriale.", inspectCta: "Esplora", inquireService: "Richiedi", dragHint: "Trascina orizzontalmente", closeDetail: "Chiudi",
@@ -309,7 +311,7 @@ export const IT_TRANSLATIONS: StudioTranslations = {
       { id: "stop-motion-production", title: "Stop Motion", category: "Produzione da Tavolo", description: "Set in miniatura con luci da studio e fotocamera fotogramma per fotogramma.", direction: "Precisione artigianale davanti all’ottica reale.", services: ["Stop Motion", "Art Direction"] },
     ],
   },
-  phoneGallery: { kicker: "Archivio Social", title: "Layout Mobile", dragHint: "Trascina tra i cinque dispositivi", closeLabel: "Chiudi" },
+  phoneGallery: { kicker: "Archivio Social", title: "Layout Mobile", dragHint: "Trascina tra i dieci dispositivi", closeLabel: "Chiudi" },
   liveWebsites: { kicker: "Selezione Digitale", title: "Sito Web", dragHint: "Anteprime visive della schermata iniziale" },
   packages: {
     kicker: "Collaborazione", title: "Pacchetti di Lavoro", note: "I volumi rappresentano la base iniziale per ogni modello.", scopeDisclaimer: "Preventivo su misura in fase di offerta. Revisioni, shooting e media sono valutati a parte.", requestQuote: "Richiedi Preventivo", detailToggleOpen: "Vedi Dettagli", detailToggleClose: "Nascondi", compareToggleOpen: "Confronta Pacchetti", compareToggleClose: "Chiudi Confronto", compareTitle: "Confronto Pacchetti", compareSubtitle: "Confronto chiaro tra pacchetti mensili e una tantum.", tiers: PACKAGES_EN,
@@ -322,6 +324,7 @@ export const IT_TRANSLATIONS: StudioTranslations = {
       { id: "projects", prefix: "+", value: 300, suffix: "", label: "Progetti", editable: true },
       { id: "designs", prefix: "+", value: 10000, suffix: "", label: "Archivio Design", editable: true },
       { id: "service360", prefix: "", value: 360, suffix: "°", label: "Servizio Creativo", verified: true, editable: false },
+      { id: "satisfaction", prefix: "", value: null, suffix: "%", label: "Soddisfazione Clienti", placeholderText: "Alta", editable: true },
     ],
   },
   projectModal: { kicker: "Avvia", title: "Ambito del Progetto", subtitle: "Seleziona servizi o un pacchetto per richiedere un preventivo.", categoriesTitle: "Aree", packagesTitle: "Pacchetti", continueContact: "Vai al Modulo", continueWhatsApp: "Richiedi su WhatsApp", close: "Chiudi", categories: ["Direzione Creativa", "Art Direction", "Strategia di Brand", "Identità Visiva", "Design Digitale", "Social Media", "Animazione", "Stop Motion", "Foto & Video", "Visual AI"] },

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { SlidersHorizontal } from "lucide-react";
 import type { StatMetricItem, StudioTranslations } from "../i18n";
 
-const METRICS_STORAGE_KEY = "en_editions_studio_metrics_v2";
+const METRICS_STORAGE_KEY = "en_editions_studio_metrics_v3";
 
 function loadCustomMetrics(): Record<string, number> {
   if (typeof window === "undefined") return {};
@@ -23,19 +23,21 @@ function loadCustomMetrics(): Record<string, number> {
   }
 }
 
-function AnimatedStatNumber({
+function AnimatedStatValue({
   item,
   targetValue,
   shouldStart,
+  fallbackText,
 }: {
   item: StatMetricItem;
-  targetValue: number;
+  targetValue: number | null;
   shouldStart: boolean;
+  fallbackText: string;
 }) {
   const [displayValue, setDisplayValue] = useState(0);
 
   useEffect(() => {
-    if (!shouldStart) return;
+    if (!shouldStart || targetValue === null) return;
 
     const prefersReduced =
       typeof window !== "undefined" &&
@@ -50,7 +52,7 @@ function AnimatedStatNumber({
     const startTime = performance.now();
     let rafId = 0;
 
-    // Strictly monotonic upward animation from 0 -> targetValue
+    // Strictly positive upward animation from 0 -> targetValue (zero minus/dash characters)
     const step = (now: number) => {
       const progress = Math.min((now - startTime) / duration, 1);
       const eased = 1 - Math.pow(1 - progress, 3);
@@ -64,13 +66,21 @@ function AnimatedStatNumber({
     return () => cancelAnimationFrame(rafId);
   }, [targetValue, shouldStart]);
 
+  if (targetValue === null) {
+    return (
+      <span className="font-editorial text-2xl sm:text-3xl lg:text-[34px] xl:text-[40px] leading-none font-normal tracking-tight text-[#FAF6EE] whitespace-nowrap">
+        {item.placeholderText || fallbackText}
+      </span>
+    );
+  }
+
   const formattedNum =
     targetValue >= 1000
       ? displayValue.toLocaleString("tr-TR")
       : String(displayValue);
 
   return (
-    <span className="font-editorial text-2xl sm:text-4xl lg:text-[48px] leading-none font-normal tracking-tight text-[#FAF6EE] tabular-nums whitespace-nowrap">
+    <span className="font-editorial text-2xl sm:text-3xl lg:text-[34px] xl:text-[42px] leading-none font-normal tracking-tight text-[#FAF6EE] tabular-nums whitespace-nowrap">
       {item.prefix}
       {formattedNum}
       {item.suffix}
@@ -105,18 +115,19 @@ export function StatsStripSection({ t }: { t: StudioTranslations }) {
     return () => observer.disconnect();
   }, [hasEntered]);
 
-  const getResolvedTarget = (item: StatMetricItem): number => {
+  const getResolvedTarget = (item: StatMetricItem): number | null => {
     if (Object.prototype.hasOwnProperty.call(savedOverrides, item.id)) {
       return savedOverrides[item.id];
     }
-    return typeof item.value === "number" && item.value >= 0 ? item.value : 0;
+    return typeof item.value === "number" && item.value >= 0 ? item.value : null;
   };
 
   const openEditor = () => {
     const nextDrafts: Record<string, string> = {};
     for (const item of t.statsStrip.items) {
       if (item.editable) {
-        nextDrafts[item.id] = String(getResolvedTarget(item));
+        const resolved = getResolvedTarget(item);
+        nextDrafts[item.id] = resolved === null ? "" : String(resolved);
       }
     }
     setDraftInputs(nextDrafts);
@@ -128,9 +139,18 @@ export function StatsStripSection({ t }: { t: StudioTranslations }) {
     for (const item of t.statsStrip.items) {
       if (!item.editable) continue;
       const raw = (draftInputs[item.id] || "").trim();
+      if (raw === "") {
+        if (item.value === null) {
+          delete next[item.id];
+        }
+        continue;
+      }
       const parsed = Number(raw);
-      if (raw !== "" && Number.isFinite(parsed) && parsed >= 0) {
-        next[item.id] = Math.floor(parsed);
+      if (Number.isFinite(parsed) && parsed >= 0) {
+        next[item.id] =
+          item.suffix === "%"
+            ? Math.min(100, Math.floor(parsed))
+            : Math.floor(parsed);
       }
     }
     setSavedOverrides(next);
@@ -174,22 +194,23 @@ export function StatsStripSection({ t }: { t: StudioTranslations }) {
           </button>
         </div>
 
-        {/* Single Horizontal Strip Across Mobile, Tablet, and Desktop (Zero Second-Row Wrapping) */}
+        {/* Single Horizontal Row Across Mobile, Tablet, and Desktop (6 items strictly side by side) */}
         <div
-          style={{ touchAction: "pan-y" }}
-          className="flex flex-nowrap lg:grid lg:grid-cols-5 items-start gap-6 sm:gap-8 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          style={{ WebkitOverflowScrolling: "touch" }}
+          className="flex flex-nowrap lg:grid lg:grid-cols-6 items-start gap-6 sm:gap-7 lg:gap-4 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {t.statsStrip.items.map((item) => {
             const targetValue = getResolvedTarget(item);
             return (
               <div
                 key={item.id}
-                className="shrink-0 min-w-[116px] sm:min-w-[140px] lg:min-w-0 border-t border-white/15 pt-4 space-y-2"
+                className="shrink-0 min-w-[122px] sm:min-w-[144px] lg:min-w-0 border-t border-white/15 pt-4 space-y-2"
               >
-                <AnimatedStatNumber
+                <AnimatedStatValue
                   item={item}
                   targetValue={targetValue}
                   shouldStart={hasEntered}
+                  fallbackText={t.statsStrip.unverifiedLabel}
                 />
                 <p className="text-[11px] sm:text-xs text-[#E3DFEC]/82 leading-snug">
                   {item.label}
@@ -205,7 +226,7 @@ export function StatsStripSection({ t }: { t: StudioTranslations }) {
               {t.statsStrip.editorHint}
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
               {t.statsStrip.items
                 .filter((item) => item.editable)
                 .map((item) => (
@@ -220,6 +241,8 @@ export function StatsStripSection({ t }: { t: StudioTranslations }) {
                       id={`metric-${item.id}`}
                       type="number"
                       min={0}
+                      max={item.suffix === "%" ? 100 : undefined}
+                      placeholder={item.placeholderText || ""}
                       value={draftInputs[item.id] ?? ""}
                       onChange={(e) =>
                         setDraftInputs((prev) => ({
@@ -227,7 +250,7 @@ export function StatsStripSection({ t }: { t: StudioTranslations }) {
                           [item.id]: e.target.value,
                         }))
                       }
-                      className="w-full px-3 py-2 bg-[#10101A] border border-white/18 text-sm text-[#FAF6EE] focus:outline-none focus:border-[#B81D2B]"
+                      className="w-full px-3 py-2 bg-[#10101A] border border-white/18 text-sm text-[#FAF6EE] placeholder:text-white/35 focus:outline-none focus:border-[#B81D2B]"
                     />
                   </div>
                 ))}

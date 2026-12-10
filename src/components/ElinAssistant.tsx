@@ -171,13 +171,18 @@ export function ElinAssistant({
         >
           {/* Chat Header with Pixel-Art ENI Profile Avatar */}
           <div className="px-4 py-3.5 border-b border-white/12 flex items-center justify-between bg-[#10101A]">
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 min-w-0">
               <EniPixelAvatar sizeClass="w-10 h-10 rounded-sm" />
-              <div>
-                <span className="font-editorial text-xl tracking-wide text-[#FAF6EE] leading-none block">
+              <div className="flex items-baseline gap-2 min-w-0 truncate">
+                <span className="font-editorial text-xl tracking-wide text-[#FAF6EE] leading-none shrink-0">
                   {t.elin.name}
                 </span>
-                <p className="text-[11px] text-[#C4B3D6]/80 mt-0.5">{t.elin.subtitle}</p>
+                <span aria-hidden="true" className="text-white/30 text-sm font-light">
+                  |
+                </span>
+                <p className="text-xs text-[#C4B3D6]/90 truncate">
+                  {t.elin.subtitle}
+                </p>
               </div>
             </div>
             <button
@@ -321,15 +326,18 @@ export function ElinAssistant({
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
-        aria-label={`${t.elin.name} — ${t.elin.subtitle}`}
+        aria-label={`${t.elin.name} | ${t.elin.subtitle}`}
         className="inline-flex items-center gap-3 pe-4 ps-2.5 py-2 bg-[#10101A] text-[#FAF6EE] border border-white/20 shadow-2xl hover:border-[#B81D2B] transition-colors cursor-pointer"
       >
         <EniPixelAvatar sizeClass="w-8 h-8 rounded-sm" />
-        <span className="text-start leading-tight">
-          <span className="block text-xs tracking-[0.18em] font-semibold">
+        <span className="inline-flex items-baseline gap-2 text-start leading-none">
+          <span className="text-xs tracking-[0.18em] font-semibold">
             {t.elin.name}
           </span>
-          <span className="hidden sm:block text-[10px] text-[#C4B3D6]/75">
+          <span className="hidden sm:inline text-white/35 text-xs font-light" aria-hidden="true">
+            |
+          </span>
+          <span className="hidden sm:inline text-[11px] text-[#C4B3D6]/85 font-normal">
             {t.elin.subtitle}
           </span>
         </span>

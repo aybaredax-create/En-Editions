@@ -31,6 +31,7 @@ export interface StatMetricItem {
   value: number | null;
   suffix: string;
   label: string;
+  placeholderText?: string;
   verified?: boolean;
   editable?: boolean;
 }
@@ -84,7 +85,6 @@ export interface StudioTranslations {
     studioTagline: string;
     headline: string;
     servicesLine: string;
-    sculptureHint: string;
   };
   manifesto: {
     kicker: string;

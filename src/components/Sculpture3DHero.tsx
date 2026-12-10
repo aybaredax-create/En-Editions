@@ -2,11 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { STUDIO_ASSETS } from "../data/studioData";
 
 /**
- * Interactive Hero Centerpiece: Isolated Frosted Glass & Travertine Sculpture
- * Displays ONLY the sculptural artwork isolated cleanly over the deep midnight backdrop (#161621)
- * with zero concrete cubes, pedestals, wires, or studio clutter.
- * Framed larger and closer without clipping any form contour, featuring calm ambient breathing
- * motion and silky damped pointer/touch drag interaction that settles gently on release.
+ * Interactive Hero Centerpiece: Frosted Glass & Travertine Sculpture
+ * Preserves the authentic deep midnight-navy atmospheric backdrop, textured studio light,
+ * depth, and tactile grain — zero mask fading, zero flat solid overlays, and zero pedestals/cubes.
+ * Retains calm ambient breathing motion and silky damped pointer/touch drag parallax.
  */
 export function Sculpture3DHero() {
   const stageRef = useRef<HTMLDivElement | null>(null);
@@ -35,11 +34,11 @@ export function Sculpture3DHero() {
       const m = motionState.current;
       const elapsed = (now - startTime) / 1000;
 
-      // Very subtle, poised autonomous float when visitor is not dragging
-      const breathX = prefersReduced ? 0 : Math.sin(elapsed * 0.45) * 6;
-      const breathY = prefersReduced ? 0 : Math.cos(elapsed * 0.36) * 5;
+      // Subtle, poised ambient float when idle
+      const breathX = prefersReduced ? 0 : Math.sin(elapsed * 0.42) * 5;
+      const breathY = prefersReduced ? 0 : Math.cos(elapsed * 0.34) * 4;
 
-      // Calm spring settle toward center when released
+      // Calm spring settle toward center on release
       if (!m.dragging) {
         m.targetX *= 0.935;
         m.targetY *= 0.935;
@@ -51,15 +50,15 @@ export function Sculpture3DHero() {
 
       const totalX = m.currentX + breathX;
       const totalY = m.currentY + breathY;
-      const rotY = totalX * 0.16;
-      const rotX = -totalY * 0.14;
+      const rotY = totalX * 0.12;
+      const rotX = -totalY * 0.1;
 
       if (mediaRef.current) {
         mediaRef.current.style.transform = `perspective(1200px) translate3d(${totalX.toFixed(
           2
         )}px, ${totalY.toFixed(2)}px, 0px) rotateX(${rotX.toFixed(
           2
-        )}deg) rotateY(${rotY.toFixed(2)}deg) scale(1.16)`;
+        )}deg) rotateY(${rotY.toFixed(2)}deg) scale(1.07)`;
       }
 
       m.rafId = requestAnimationFrame(tick);
@@ -75,8 +74,8 @@ export function Sculpture3DHero() {
       if (!m.dragging) return;
       const dx = e.clientX - m.startX;
       const dy = e.clientY - m.startY;
-      m.targetX = Math.max(-44, Math.min(44, dx * 0.32));
-      m.targetY = Math.max(-28, Math.min(28, dy * 0.24));
+      m.targetX = Math.max(-28, Math.min(28, dx * 0.24));
+      m.targetY = Math.max(-18, Math.min(18, dy * 0.18));
     };
 
     const onPointerUp = () => {
@@ -99,8 +98,8 @@ export function Sculpture3DHero() {
     if (e.button !== 0 && e.pointerType === "mouse") return;
     const m = motionState.current;
     m.dragging = true;
-    m.startX = e.clientX - m.targetX / 0.32;
-    m.startY = e.clientY - m.targetY / 0.24;
+    m.startX = e.clientX - m.targetX / 0.24;
+    m.startY = e.clientY - m.targetY / 0.18;
     setDragging(true);
   };
 
@@ -111,25 +110,15 @@ export function Sculpture3DHero() {
       role="img"
       aria-label="Buzlu cam dokulu heykelsi obje"
       style={{ touchAction: "pan-y" }}
-      className={`relative w-full h-full overflow-hidden bg-[#161621] flex items-center justify-center select-none ${
+      className={`relative w-full h-full overflow-hidden bg-[#12121D] flex items-center justify-center select-none ${
         dragging ? "cursor-grabbing" : "cursor-grab"
       }`}
     >
-      {/* Subtle violet optical aura glow behind sculpture without turning canvas bright purple */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(circle at 50% 48%, rgba(88, 56, 134, 0.22) 0%, rgba(36, 28, 56, 0.18) 38%, rgba(22, 22, 33, 0.98) 76%)",
-        }}
-      />
-
-      {/* Closer, larger uncropped isolated Frosted Glass & Travertine Sculpture */}
+      {/* Full-bleed atmospheric backdrop + prominent centered frosted glass sculpture */}
       <div
         ref={mediaRef}
-        className="relative w-full h-full max-w-[960px] max-h-[78vh] flex items-center justify-center will-change-transform"
-        style={{ transform: "scale(1.16)" }}
+        className="relative w-full h-full flex items-center justify-center will-change-transform"
+        style={{ transform: "scale(1.07)" }}
       >
         <img
           src={STUDIO_ASSETS.heroFrostedSculpture}
@@ -138,13 +127,7 @@ export function Sculpture3DHero() {
           loading="eager"
           decoding="async"
           referrerPolicy="no-referrer"
-          className="w-full h-full object-contain object-center select-none pointer-events-none"
-          style={{
-            maskImage:
-              "radial-gradient(ellipse 68% 72% at 50% 50%, rgba(0,0,0,1) 56%, rgba(0,0,0,0.8) 74%, rgba(0,0,0,0) 96%)",
-            WebkitMaskImage:
-              "radial-gradient(ellipse 68% 72% at 50% 50%, rgba(0,0,0,1) 56%, rgba(0,0,0,0.8) 74%, rgba(0,0,0,0) 96%)",
-          }}
+          className="w-full h-full object-cover object-center select-none pointer-events-none"
         />
       </div>
     </div>

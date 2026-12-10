@@ -11,9 +11,9 @@ interface HeroAndManifestoProps {
 export function HeroAndManifesto({ t }: HeroAndManifestoProps) {
   return (
     <section id="hero" className="bg-[#161621] text-[#F2EFE9]">
-      {/* Opening Hero Stage — Unified Deep Midnight-Navy/Plum #161621 backdrop with isolated Frosted Glass Sculpture */}
-      <div className="relative min-h-[78vh] sm:min-h-[86vh] w-full overflow-hidden flex items-center justify-center bg-[#161621]">
-        {/* Isolated Interactive Frosted Glass Sculpture */}
+      {/* Opening Hero Stage — Preserved Deep Midnight-Navy Atmospheric Sculpture Backdrop */}
+      <div className="relative min-h-[74vh] sm:min-h-[84vh] lg:min-h-[88vh] w-full overflow-hidden flex items-center justify-center bg-[#12121D]">
+        {/* Atmospheric Frosted Glass Sculpture Backdrop */}
         <div className="absolute inset-0 z-0">
           <Sculpture3DHero />
         </div>
@@ -21,27 +21,27 @@ export function HeroAndManifesto({ t }: HeroAndManifestoProps) {
         {/* Hero-Only Delicate Snowfall Effect (independent of audio & sculpture) */}
         <HeroSnowfall />
 
-        {/* Soft optical vignette keeping frosted glass & central typography crisp without washing out details */}
+        {/* Minimal readability scrim keeping the genuine textured atmosphere intact */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-15"
           style={{
             background:
-              "radial-gradient(circle at 50% 50%, rgba(22, 22, 33, 0.08) 0%, rgba(30, 24, 46, 0.34) 58%, rgba(22, 22, 33, 0.88) 100%)",
+              "radial-gradient(ellipse 80% 70% at 50% 50%, rgba(12, 12, 22, 0.22) 0%, rgba(16, 16, 28, 0.34) 68%, rgba(14, 14, 24, 0.56) 100%)",
           }}
         />
 
-        {/* Centered Editorial Typography Overlay — pointer-events-none so dragging sculpture works seamlessly */}
-        <div className="pointer-events-none relative z-20 max-w-4xl mx-auto px-6 sm:px-10 py-20 text-center flex flex-col items-center">
+        {/* Centered Editorial Typography Overlay — Crisp and Prominent Above the Sculpture */}
+        <div className="pointer-events-none relative z-20 max-w-5xl mx-auto px-5 sm:px-10 py-16 sm:py-24 text-center flex flex-col items-center">
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
-            className="mb-6"
+            className="mb-6 sm:mb-7"
           >
             <BrandWordmark
               tone="light"
-              className="h-7 sm:h-9 w-auto mx-auto"
+              className="h-7 sm:h-9 w-auto mx-auto drop-shadow-[0_2px_16px_rgba(8,8,16,0.7)]"
               alt="EN EDITIONS"
             />
           </motion.div>
@@ -50,7 +50,7 @@ export function HeroAndManifesto({ t }: HeroAndManifestoProps) {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1 }}
-            className="font-editorial text-4xl sm:text-6xl lg:text-[74px] leading-[1.04] font-normal tracking-[-0.01em] text-[#FAF6EE] [text-wrap:balance] drop-shadow-[0_4px_24px_rgba(10,10,20,0.65)]"
+            className="font-editorial text-4xl sm:text-6xl lg:text-[78px] leading-[1.03] font-normal tracking-[-0.015em] text-[#FFFFFF] [text-wrap:balance] drop-shadow-[0_6px_32px_rgba(6,6,14,0.85)]"
           >
             {t.hero.headline}
           </motion.h1>
@@ -59,18 +59,9 @@ export function HeroAndManifesto({ t }: HeroAndManifestoProps) {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="mt-6 max-w-2xl text-xs sm:text-sm leading-relaxed text-[#F2EFE9]/92 font-normal drop-shadow-[0_2px_12px_rgba(10,10,20,0.65)]"
+            className="mt-6 max-w-2xl text-sm sm:text-base leading-relaxed text-[#FAF6EE]/95 font-normal drop-shadow-[0_3px_18px_rgba(6,6,14,0.85)]"
           >
             {t.hero.servicesLine}
-          </motion.p>
-
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.9, delay: 0.35 }}
-            className="mt-10 text-[10px] tracking-[0.22em] uppercase text-[#F2EFE9]/55"
-          >
-            {t.hero.sculptureHint}
           </motion.p>
         </div>
       </div>

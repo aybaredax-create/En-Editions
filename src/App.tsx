@@ -1,12 +1,9 @@
 import { Component, useEffect, useState, type ReactNode } from "react";
 import { MotionConfig } from "motion/react";
-import {
-  LOCALE_META,
-  TRANSLATIONS,
-  getLocaleFromPathname,
-  type Locale,
-} from "./i18n";
-import { buildSchemaOrgGraph } from "./seo/structuredData";
+import { LOCALE_META, TRANSLATIONS, type Locale } from "./i18n";
+import { buildLocalizedRoute, parseStudioRoute } from "./seo/routes";
+import { buildSchemaOrgGraph, resolveRouteMetadata } from "./seo/structuredData";
+import type { ParsedStudioRoute } from "./seo/types";
 import { trackEvent } from "./utils/analytics";
 import { jazzAudio } from "./utils/jazzAudio";
 import { TopBar } from "./components/TopBar";
@@ -17,6 +14,12 @@ import { SignaturePhoneGallery } from "./components/SignaturePhoneGallery";
 import { OurWorkSection } from "./components/OurWorkSection";
 import { AboutPackagesSection } from "./components/AboutPackagesSection";
 import { StatsStripSection } from "./components/StatsStripSection";
+import { GlobalDiscoveryBand } from "./components/GlobalDiscoveryBand";
+import { ServiceDetailView } from "./components/ServiceDetailView";
+import { InsightsView } from "./components/InsightsView";
+import { WorkCaseView } from "./components/WorkCaseView";
+import { MarketPageView } from "./components/MarketPageView";
+import { LanguageSuggestionBanner } from "./components/LanguageSuggestionBanner";
 import { ProjectStartModal } from "./components/ProjectStartModal";
 import { ElinAssistant } from "./components/ElinAssistant";
 import { VisualWorldAndContact } from "./components/VisualWorldAndContact";
@@ -53,12 +56,9 @@ class StudioErrorBoundary extends Component<
 const SOUND_SESSION_KEY = "en_editions_sound_on";
 
 export default function App() {
-  const initialRoute = getLocaleFromPathname(
-    typeof window !== "undefined" ? window.location.pathname : "/tr/"
+  const [route, setRoute] = useState<ParsedStudioRoute>(() =>
+    parseStudioRoute(typeof window !== "undefined" ? window.location.pathname : "/tr/")
   );
-
-  const [locale, setLocale] = useState<Locale>(initialRoute.locale);
-  const [isNotFound, setIsNotFound] = useState<boolean>(!initialRoute.isKnownRoute);
   const [soundOn, setSoundOn] = useState<boolean>(false);
   const [projectModalOpen, setProjectModalOpen] = useState<boolean>(false);
   const [selectedPackageNote, setSelectedPackageNote] = useState<string | null>(
@@ -66,33 +66,36 @@ export default function App() {
   );
   const [activeServiceId, setActiveServiceId] = useState<string>("yaratici-yonetim");
 
+  const locale = route.locale;
   const t = TRANSLATIONS[locale];
   const meta = LOCALE_META[locale];
 
   useEffect(() => {
     const onPopState = () => {
-      const parsed = getLocaleFromPathname(window.location.pathname);
-      setLocale(parsed.locale);
-      setIsNotFound(!parsed.isKnownRoute);
+      setRoute(parseStudioRoute(window.location.pathname));
     };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
   }, []);
 
   useEffect(() => {
+    const origin = window.location.origin;
+    const routeMeta = resolveRouteMetadata(origin, route);
+
     document.documentElement.lang = meta.hreflang;
     document.documentElement.dir = meta.dir;
-    document.title = isNotFound ? t.seo.notFoundTitle : t.seo.title;
+    document.title = routeMeta.title;
 
     const descTag = document.querySelector('meta[name="description"]');
     if (descTag) {
-      descTag.setAttribute(
-        "content",
-        isNotFound ? t.seo.notFoundDescription : t.seo.description
-      );
+      descTag.setAttribute("content", routeMeta.description);
     }
 
-    const origin = window.location.origin;
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (canonicalEl) {
+      canonicalEl.setAttribute("href", routeMeta.canonicalUrl);
+    }
+
     const schemaScriptId = "en-editions-jsonld";
     let scriptEl = document.getElementById(schemaScriptId) as HTMLScriptElement | null;
     if (!scriptEl) {
@@ -101,8 +104,18 @@ export default function App() {
       scriptEl.type = "application/ld+json";
       document.head.appendChild(scriptEl);
     }
-    scriptEl.textContent = JSON.stringify(buildSchemaOrgGraph(origin, locale));
-  }, [locale, meta, t, isNotFound]);
+    scriptEl.textContent = JSON.stringify(buildSchemaOrgGraph(origin, locale, route));
+
+    if (route.kind === "service" && route.slug) {
+      trackEvent("service_page_view", { slug: route.slug, locale });
+    } else if (route.kind === "insight" && route.slug) {
+      trackEvent("insight_read", { slug: route.slug, locale });
+    } else if (route.kind === "work" && route.slug) {
+      trackEvent("work_case_view", { slug: route.slug, locale });
+    } else if (route.kind === "market" && route.slug) {
+      trackEvent("market_page_view", { slug: route.slug, locale });
+    }
+  }, [route, locale, meta]);
 
   useEffect(() => {
     return () => {
@@ -110,14 +123,30 @@ export default function App() {
     };
   }, []);
 
-  const handleSelectLocale = (next: Locale) => {
-    setLocale(next);
-    setIsNotFound(false);
-    trackEvent("language_select", { locale: next });
-    const targetPath = `/${next}/`;
-    if (window.location.pathname !== targetPath) {
-      window.history.pushState({}, "", targetPath);
+  const navigateToPath = (fullPathWithOptionalHash: string) => {
+    const [rawPath, hashPart] = fullPathWithOptionalHash.split("#");
+    const parsed = parseStudioRoute(rawPath || "/");
+    setRoute(parsed);
+
+    const targetUrl = hashPart ? `${rawPath}#${hashPart}` : rawPath;
+    if (window.location.pathname + window.location.hash !== targetUrl) {
+      window.history.pushState({}, "", targetUrl);
     }
+
+    if (hashPart) {
+      setTimeout(() => {
+        const el = document.getElementById(hashPart);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }, 60);
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  const handleSelectLocale = (next: Locale) => {
+    trackEvent("language_select", { locale: next, sub_path: route.subPath || "home" });
+    const targetPath = buildLocalizedRoute(next, route.subPath);
+    navigateToPath(targetPath);
   };
 
   const handleToggleSound = () => {
@@ -147,15 +176,165 @@ export default function App() {
     const contactEl = document.getElementById("contact");
     if (contactEl) {
       contactEl.scrollIntoView({ behavior: "smooth" });
+    } else {
+      navigateToPath(`${buildLocalizedRoute(locale)}#contact`);
     }
   };
 
   const handleSelectDisciplineFromMarquee = (serviceId: string) => {
     setActiveServiceId(serviceId);
+    if (route.kind !== "home") {
+      navigateToPath(`${buildLocalizedRoute(locale)}#creative-world`);
+      return;
+    }
     const section = document.getElementById("creative-world");
     if (section) {
       section.scrollIntoView({ behavior: "smooth" });
     }
+  };
+
+  const renderPrimaryView = () => {
+    if (!route.isKnownRoute || route.kind === "not-found") {
+      return (
+        <NotFoundView
+          t={t}
+          locale={locale}
+          onGoHome={() => navigateToPath(buildLocalizedRoute(locale))}
+        />
+      );
+    }
+
+    if (route.kind === "services-hub" || route.kind === "service") {
+      return (
+        <>
+          <ServiceDetailView
+            locale={locale}
+            t={t}
+            slug={route.slug}
+            onNavigate={navigateToPath}
+            onOpenInquiry={handleSelectPackageForContact}
+          />
+          <VisualWorldAndContact
+            t={t}
+            locale={locale}
+            currentSubPath={route.subPath}
+            onSelectLocale={handleSelectLocale}
+            onNavigate={navigateToPath}
+            soundOn={soundOn}
+            onToggleSound={handleToggleSound}
+            selectedPackageNote={selectedPackageNote}
+          />
+        </>
+      );
+    }
+
+    if (route.kind === "insights-hub" || route.kind === "insight") {
+      return (
+        <>
+          <InsightsView
+            locale={locale}
+            slug={route.slug}
+            onNavigate={navigateToPath}
+            onOpenInquiry={handleSelectPackageForContact}
+          />
+          <VisualWorldAndContact
+            t={t}
+            locale={locale}
+            currentSubPath={route.subPath}
+            onSelectLocale={handleSelectLocale}
+            onNavigate={navigateToPath}
+            soundOn={soundOn}
+            onToggleSound={handleToggleSound}
+            selectedPackageNote={selectedPackageNote}
+          />
+        </>
+      );
+    }
+
+    if (route.kind === "work-hub" || route.kind === "work") {
+      return (
+        <>
+          <WorkCaseView
+            locale={locale}
+            slug={route.slug}
+            onNavigate={navigateToPath}
+            onOpenInquiry={handleSelectPackageForContact}
+          />
+          <VisualWorldAndContact
+            t={t}
+            locale={locale}
+            currentSubPath={route.subPath}
+            onSelectLocale={handleSelectLocale}
+            onNavigate={navigateToPath}
+            soundOn={soundOn}
+            onToggleSound={handleToggleSound}
+            selectedPackageNote={selectedPackageNote}
+          />
+        </>
+      );
+    }
+
+    if (route.kind === "markets-hub" || route.kind === "market") {
+      return (
+        <>
+          <MarketPageView
+            locale={locale}
+            slug={route.slug}
+            onNavigate={navigateToPath}
+            onOpenInquiry={handleSelectPackageForContact}
+          />
+          <VisualWorldAndContact
+            t={t}
+            locale={locale}
+            currentSubPath={route.subPath}
+            onSelectLocale={handleSelectLocale}
+            onNavigate={navigateToPath}
+            soundOn={soundOn}
+            onToggleSound={handleToggleSound}
+            selectedPackageNote={selectedPackageNote}
+          />
+        </>
+      );
+    }
+
+    return (
+      <main className="flex-1">
+        <HeroAndManifesto t={t} />
+        <CreativeWorldSection
+          t={t}
+          locale={locale}
+          activeServiceId={activeServiceId}
+          onSelectService={setActiveServiceId}
+          onInquireDiscipline={(discipline) =>
+            handleSelectPackageForContact(discipline)
+          }
+          onNavigate={navigateToPath}
+        />
+        <SelectedWorkSection
+          t={t}
+          locale={locale}
+          onNavigate={navigateToPath}
+        />
+        <SignaturePhoneGallery t={t} />
+        <OurWorkSection t={t} />
+        <AboutPackagesSection
+          t={t}
+          onSelectForContact={handleSelectPackageForContact}
+        />
+        <StatsStripSection t={t} />
+        <GlobalDiscoveryBand locale={locale} onNavigate={navigateToPath} />
+        <VisualWorldAndContact
+          t={t}
+          locale={locale}
+          currentSubPath={route.subPath}
+          onSelectLocale={handleSelectLocale}
+          onNavigate={navigateToPath}
+          soundOn={soundOn}
+          onToggleSound={handleToggleSound}
+          selectedPackageNote={selectedPackageNote}
+        />
+      </main>
+    );
   };
 
   return (
@@ -168,54 +347,27 @@ export default function App() {
           <TopBar
             t={t}
             locale={locale}
+            currentSubPath={route.subPath}
             onSelectLocale={handleSelectLocale}
+            onNavigate={navigateToPath}
             soundOn={soundOn}
             onToggleSound={handleToggleSound}
             onOpenProjectStart={() => setProjectModalOpen(true)}
             onSelectDiscipline={handleSelectDisciplineFromMarquee}
           />
 
-          {isNotFound ? (
-            <NotFoundView
-              t={t}
-              locale={locale}
-              onGoHome={() => handleSelectLocale(locale)}
-            />
-          ) : (
-            <main className="flex-1">
-              <HeroAndManifesto t={t} />
-              <CreativeWorldSection
-                t={t}
-                activeServiceId={activeServiceId}
-                onSelectService={setActiveServiceId}
-                onInquireDiscipline={(discipline) =>
-                  handleSelectPackageForContact(discipline)
-                }
-              />
-              <SelectedWorkSection t={t} />
-              <SignaturePhoneGallery t={t} />
-              <OurWorkSection t={t} />
-              <AboutPackagesSection
-                t={t}
-                onSelectForContact={handleSelectPackageForContact}
-              />
-              <StatsStripSection t={t} />
-              <VisualWorldAndContact
-                t={t}
-                locale={locale}
-                onSelectLocale={handleSelectLocale}
-                soundOn={soundOn}
-                onToggleSound={handleToggleSound}
-                selectedPackageNote={selectedPackageNote}
-              />
-            </main>
-          )}
+          {renderPrimaryView()}
 
           <ProjectStartModal
             open={projectModalOpen}
             t={t}
             onClose={() => setProjectModalOpen(false)}
             onSelectForContact={handleSelectPackageForContact}
+          />
+
+          <LanguageSuggestionBanner
+            currentLocale={locale}
+            onAcceptLocale={handleSelectLocale}
           />
 
           <ElinAssistant t={t} locale={locale} />

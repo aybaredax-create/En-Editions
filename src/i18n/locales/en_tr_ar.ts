@@ -341,7 +341,6 @@ export const TR_TRANSLATIONS: StudioTranslations = {
     headline: "Görünenden fazlasını tasarlıyoruz.",
     servicesLine:
       "Markalar için strateji, yaratıcı yönetim, görsel kimlik, dijital tasarım ve 360° iletişim çözümleri üreten bağımsız yaratıcı stüdyo.",
-    sculptureHint: "Hafifçe hareket ettirmek için sürükleyin",
   },
   manifesto: {
     kicker: "MANİFESTO",
@@ -524,7 +523,7 @@ export const TR_TRANSLATIONS: StudioTranslations = {
   phoneGallery: {
     kicker: "Sosyal Medya Arşivi",
     title: "Mobil Feed Kurguları",
-    dragHint: "İstanbul Devran, Marlon Kuruçeşme, MNR Real Estate ve seçkin markalar için kurgulanan mobil akışları sürükleyerek inceleyin",
+    dragHint: "10 farklı marka için kurgulanan mobil akışları yatayda sürükleyerek inceleyin; büyütmek için dokunun",
     closeLabel: "Kapat",
   },
   liveWebsites: {
@@ -560,8 +559,9 @@ export const TR_TRANSLATIONS: StudioTranslations = {
       { id: "years", prefix: "+", value: 10, suffix: "", label: "Yıl Deneyim", verified: true, editable: true },
       { id: "brands", prefix: "+", value: 100, suffix: "", label: "Çalışılan Marka", editable: true },
       { id: "projects", prefix: "+", value: 300, suffix: "", label: "Tamamlanan Proje", editable: true },
-      { id: "designs", prefix: "+", value: 10000, suffix: "", label: "Üretilen Görsel ve Tasarım Arşivi", editable: true },
+      { id: "designs", prefix: "+", value: 10000, suffix: "", label: "Görsel ve Tasarım Arşivi", editable: true },
       { id: "service360", prefix: "", value: 360, suffix: "°", label: "Yaratıcı Hizmet", verified: true, editable: false },
+      { id: "satisfaction", prefix: "", value: null, suffix: "%", label: "Müşteri Memnuniyeti", placeholderText: "Yüksek", editable: true },
     ],
   },
   projectModal: {
@@ -698,7 +698,6 @@ export const EN_TRANSLATIONS: StudioTranslations = {
     headline: "We design beyond what is seen.",
     servicesLine:
       "An independent creative studio crafting strategy, creative direction, visual identity, digital design, and 360° communication solutions for brands.",
-    sculptureHint: "Drag gently to move",
   },
   manifesto: {
     kicker: "MANIFESTO",
@@ -853,7 +852,7 @@ export const EN_TRANSLATIONS: StudioTranslations = {
   phoneGallery: {
     kicker: "Social Media Archive",
     title: "Curated Feed Presentations",
-    dragHint: "Drag horizontally across mobile feed studies including İstanbul Devran, Marlon Kuruçeşme, and MNR Real Estate",
+    dragHint: "Swipe or drag across all 10 mobile feed productions; tap any frame to inspect full size",
     closeLabel: "Close",
   },
   liveWebsites: {
@@ -891,6 +890,7 @@ export const EN_TRANSLATIONS: StudioTranslations = {
       { id: "projects", prefix: "+", value: 300, suffix: "", label: "Completed Projects", editable: true },
       { id: "designs", prefix: "+", value: 10000, suffix: "", label: "Visuals & Design Archive", editable: true },
       { id: "service360", prefix: "", value: 360, suffix: "°", label: "Creative Service", verified: true, editable: false },
+      { id: "satisfaction", prefix: "", value: null, suffix: "%", label: "Client Satisfaction", placeholderText: "High", editable: true },
     ],
   },
   projectModal: {
@@ -1026,7 +1026,6 @@ export const AR_TRANSLATIONS: StudioTranslations = {
     headline: "نصمم أبعد مما يُرى.",
     servicesLine:
       "استوديو إبداعي مستقل يقدم الاستراتيجية والتوجيه الإبداعي والهوية البصرية والتصميم الرقمي وحلول التواصل 360°.",
-    sculptureHint: "اسحب برفق للتحريك",
   },
   manifesto: {
     kicker: "البيان",
@@ -1069,7 +1068,7 @@ export const AR_TRANSLATIONS: StudioTranslations = {
       { id: "stop-motion-production", title: "Stop Motion", category: "إنتاج مصغر", description: "طاولة تصوير مصغرة وكاميرا وإضاءة حية لإنتاج لقطات ستوب موشن إطاراً بإطار.", direction: "تكامل المجسمات المادية مع حركة الكاميرا الدقيقة.", services: ["Stop Motion", "التوجيه الفني"] },
     ],
   },
-  phoneGallery: { kicker: "أرشيف التواصل الاجتماعي", title: "نماذج الجوال", dragHint: "اسحب أفقياً بين الهواتف الخمسة أو اضغط للتكبير", closeLabel: "إغلاق" },
+  phoneGallery: { kicker: "أرشيف التواصل الاجتماعي", title: "نماذج الجوال", dragHint: "اسحب أفقياً بين الهواتف العشرة أو اضغط للتكبير", closeLabel: "إغلاق" },
   liveWebsites: { kicker: "مختارات رقمية", title: "تصميم الويب", dragHint: "معاينة بصرية لواجهة البداية فقط" },
   packages: {
     kicker: "نماذج العمل",
@@ -1099,6 +1098,7 @@ export const AR_TRANSLATIONS: StudioTranslations = {
       { id: "projects", prefix: "+", value: 300, suffix: "", label: "المشاريع المكتملة", editable: true },
       { id: "designs", prefix: "+", value: 10000, suffix: "", label: "التصاميم المنتجة", editable: true },
       { id: "service360", prefix: "", value: 360, suffix: "°", label: "خدمة إبداعية", verified: true, editable: false },
+      { id: "satisfaction", prefix: "", value: null, suffix: "%", label: "رضا العملاء", placeholderText: "مرتفع", editable: true },
     ],
   },
   projectModal: {

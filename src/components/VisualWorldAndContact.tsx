@@ -13,13 +13,17 @@ import {
   type Locale,
   type StudioTranslations,
 } from "../i18n";
+import { buildLocalizedRoute } from "../seo/routes";
+import { SEO_UI_COPY } from "../seo/uiLabels";
 import { trackEvent } from "../utils/analytics";
 import { BrandWordmark } from "./BrandMarks";
 
 interface VisualWorldAndContactProps {
   t: StudioTranslations;
   locale: Locale;
+  currentSubPath: string;
   onSelectLocale: (next: Locale) => void;
+  onNavigate: (path: string) => void;
   soundOn: boolean;
   onToggleSound: () => void;
   selectedPackageNote?: string | null;
@@ -28,11 +32,14 @@ interface VisualWorldAndContactProps {
 export function VisualWorldAndContact({
   t,
   locale,
+  currentSubPath,
   onSelectLocale,
+  onNavigate,
   soundOn,
   onToggleSound,
   selectedPackageNote,
 }: VisualWorldAndContactProps) {
+  const ui = SEO_UI_COPY[locale];
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [brand, setBrand] = useState("");
@@ -340,20 +347,57 @@ export function VisualWorldAndContact({
                 aria-label={t.footer.navigationLabel}
                 className="grid grid-cols-2 gap-y-2.5 gap-x-4 text-xs tracking-[0.08em]"
               >
-                <a href="#creative-world" className="text-[#D4CFC6]/75 hover:text-white">
+                <a
+                  href={`${buildLocalizedRoute(locale)}#creative-world`}
+                  onClick={(e) => {
+                    if (currentSubPath !== "") {
+                      e.preventDefault();
+                      onNavigate(`${buildLocalizedRoute(locale)}#creative-world`);
+                    }
+                  }}
+                  className="text-[#D4CFC6]/75 hover:text-white"
+                >
                   {t.nav.creativeWorld}
                 </a>
-                <a href="#selected-work" className="text-[#D4CFC6]/75 hover:text-white">
-                  {t.nav.selectedWork}
+                <a
+                  href={buildLocalizedRoute(locale, "services/")}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(buildLocalizedRoute(locale, "services/"));
+                  }}
+                  className="text-[#D4CFC6]/75 hover:text-white"
+                >
+                  {ui.servicesLabel}
                 </a>
-                <a href="#social-archive" className="text-[#D4CFC6]/75 hover:text-white">
-                  {t.nav.socialArchive}
+                <a
+                  href={buildLocalizedRoute(locale, "insights/")}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(buildLocalizedRoute(locale, "insights/"));
+                  }}
+                  className="text-[#D4CFC6]/75 hover:text-white"
+                >
+                  {ui.insightsLabel}
                 </a>
-                <a href="#websites" className="text-[#D4CFC6]/75 hover:text-white">
-                  {t.nav.liveProjects}
+                <a
+                  href={buildLocalizedRoute(locale, "work/")}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(buildLocalizedRoute(locale, "work/"));
+                  }}
+                  className="text-[#D4CFC6]/75 hover:text-white"
+                >
+                  {ui.workLabel}
                 </a>
-                <a href="#packages" className="text-[#D4CFC6]/75 hover:text-white">
-                  {t.nav.packages}
+                <a
+                  href={buildLocalizedRoute(locale, "markets/")}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(buildLocalizedRoute(locale, "markets/"));
+                  }}
+                  className="text-[#D4CFC6]/75 hover:text-white"
+                >
+                  {ui.marketsLabel}
                 </a>
                 <a href="#contact" className="text-[#D4CFC6]/75 hover:text-white">
                   {t.nav.contact}
@@ -370,7 +414,7 @@ export function VisualWorldAndContact({
                 {SUPPORTED_LOCALES.map((loc) => (
                   <a
                     key={loc}
-                    href={`/${loc}/`}
+                    href={buildLocalizedRoute(loc, currentSubPath)}
                     onClick={(e) => {
                       e.preventDefault();
                       onSelectLocale(loc);

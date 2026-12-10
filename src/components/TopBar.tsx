@@ -6,12 +6,16 @@ import {
   type Locale,
   type StudioTranslations,
 } from "../i18n";
+import { buildLocalizedRoute } from "../seo/routes";
+import { SEO_UI_COPY } from "../seo/uiLabels";
 import { BrandMonogram, BrandWordmark } from "./BrandMarks";
 
 interface TopBarProps {
   t: StudioTranslations;
   locale: Locale;
+  currentSubPath: string;
   onSelectLocale: (locale: Locale) => void;
+  onNavigate: (path: string) => void;
   soundOn: boolean;
   onToggleSound: () => void;
   onOpenProjectStart: () => void;
@@ -21,7 +25,9 @@ interface TopBarProps {
 export function TopBar({
   t,
   locale,
+  currentSubPath,
   onSelectLocale,
+  onNavigate,
   soundOn,
   onToggleSound,
   onOpenProjectStart,
@@ -30,6 +36,7 @@ export function TopBar({
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const langRef = useRef<HTMLDivElement>(null);
+  const ui = SEO_UI_COPY[locale];
 
   useEffect(() => {
     const onDown = (e: MouseEvent) => {
@@ -41,28 +48,51 @@ export function TopBar({
     return () => window.removeEventListener("mousedown", onDown);
   }, []);
 
-  const navLinks = [
-    { href: "#creative-world", label: t.nav.creativeWorld },
-    { href: "#selected-work", label: t.nav.selectedWork },
-    { href: "#social-archive", label: t.nav.socialArchive },
-    { href: "#websites", label: t.nav.liveProjects },
-    { href: "#packages", label: t.nav.packages },
-    { href: "#contact", label: t.nav.contact },
+  const homeUrl = buildLocalizedRoute(locale);
+  const sectionLinks = [
+    { hash: "#creative-world", label: t.nav.creativeWorld },
+    { hash: "#selected-work", label: t.nav.selectedWork },
+    { hash: "#social-archive", label: t.nav.socialArchive },
+    { hash: "#websites", label: t.nav.liveProjects },
+    { hash: "#packages", label: t.nav.packages },
+    { hash: "#contact", label: t.nav.contact },
   ];
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  const directoryLinks = [
+    { path: buildLocalizedRoute(locale, "services/"), label: ui.servicesLabel },
+    { path: buildLocalizedRoute(locale, "insights/"), label: ui.insightsLabel },
+    { path: buildLocalizedRoute(locale, "work/"), label: ui.workLabel },
+    { path: buildLocalizedRoute(locale, "markets/"), label: ui.marketsLabel },
+  ];
+
+  const handleGoHomeTop = () => {
     setDrawerOpen(false);
+    if (currentSubPath !== "") {
+      onNavigate(homeUrl);
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  const handleSectionAnchor = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    hash: string
+  ) => {
+    setDrawerOpen(false);
+    if (currentSubPath !== "") {
+      e.preventDefault();
+      onNavigate(`${homeUrl}${hash}`);
+    }
   };
 
   const handleMarqueeClick = (serviceId: string) => {
-    onSelectDiscipline(serviceId);
     setDrawerOpen(false);
+    onSelectDiscipline(serviceId);
   };
 
   return (
     <header className="sticky top-0 z-40 w-full">
-      {/* 1. Hero-Matched Midnight Indigo-Plum Marquee Band — zero dot separators, thin vertical line only */}
+      {/* 1. Hero-Matched Midnight Indigo-Plum Marquee Band */}
       <div className="w-full overflow-hidden bg-[#10101A] text-[#FAF7F2] h-7 sm:h-8 flex items-center select-none border-b border-[#C4B3D6]/18">
         <div className="animate-marquee flex items-center whitespace-nowrap">
           {[0, 1].map((dup) => (
@@ -92,10 +122,10 @@ export function TopBar({
         </div>
       </div>
 
-      {/* 2. Off-White / Ivory Logo Header Strip with "by Eda" aligned cleanly to bottom-right of EN EDITIONS wordmark */}
+      {/* 2. Off-White / Ivory Logo Header Strip */}
       <div className="bg-[#FAF7F2] text-[#161621]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 sm:h-[68px] grid grid-cols-3 items-center gap-2">
-          {/* LEFT: Menu trigger + Reference 1 EN EDITIONS wordmark with bottom-right aligned "by Eda" */}
+          {/* LEFT: Menu trigger + Reference 1 EN EDITIONS wordmark */}
           <div className="flex items-center gap-2 sm:gap-3.5 justify-start min-w-0">
             <button
               type="button"
@@ -106,9 +136,12 @@ export function TopBar({
               {drawerOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
 
-            <button
-              type="button"
-              onClick={scrollToTop}
+            <a
+              href={homeUrl}
+              onClick={(e) => {
+                e.preventDefault();
+                handleGoHomeTop();
+              }}
               aria-label="EN EDITIONS by Eda"
               className="text-start cursor-pointer focus:outline-none inline-flex flex-col items-end shrink-0"
             >
@@ -120,19 +153,22 @@ export function TopBar({
               <span className="mt-0.5 font-editorial italic text-[11px] sm:text-xs leading-none tracking-[0.04em] text-[#161621]/80">
                 by Eda
               </span>
-            </button>
+            </a>
           </div>
 
           {/* CENTER: Unmodified Reference 2 official embossed monogram */}
           <div className="flex items-center justify-center">
-            <button
-              type="button"
-              onClick={scrollToTop}
+            <a
+              href={homeUrl}
+              onClick={(e) => {
+                e.preventDefault();
+                handleGoHomeTop();
+              }}
               aria-label="EN EDITIONS Official Monogram"
               className="cursor-pointer focus:outline-none flex items-center justify-center"
             >
               <BrandMonogram className="h-9 sm:h-11 w-auto" />
-            </button>
+            </a>
           </div>
 
           {/* RIGHT: Sound toggle, Language selector, and Proje Başlat CTA */}
@@ -164,10 +200,11 @@ export function TopBar({
               {langOpen && (
                 <div className="absolute end-0 mt-2 w-36 bg-[#FAF7F2] border border-[#161621]/15 shadow-2xl py-1 z-50">
                   {SUPPORTED_LOCALES.map((loc) => (
-                    <button
+                    <a
                       key={loc}
-                      type="button"
-                      onClick={() => {
+                      href={buildLocalizedRoute(loc, currentSubPath)}
+                      onClick={(e) => {
+                        e.preventDefault();
                         onSelectLocale(loc);
                         setLangOpen(false);
                       }}
@@ -181,7 +218,7 @@ export function TopBar({
                       <span className="text-[9px] tracking-[0.14em] opacity-70">
                         {LOCALE_META[loc].label}
                       </span>
-                    </button>
+                    </a>
                   ))}
                 </div>
               )}
@@ -197,33 +234,52 @@ export function TopBar({
           </div>
         </div>
 
-        {/* Crisp signature red & pure white horizontal lines directly below header */}
+        {/* Crisp signature red & pure white horizontal lines */}
         <div className="w-full h-[2px] bg-[#B81D2B]" />
         <div className="w-full h-[2px] bg-white" />
       </div>
 
-      {/* Expandable minimal navigation bar */}
+      {/* Expandable minimal navigation bar with sections + dedicated SEO index routes */}
       {drawerOpen && (
         <nav
           aria-label="Primary studio sections"
           className="bg-[#10101A]/98 backdrop-blur-md border-b border-white/10"
         >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-4 flex flex-wrap items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-              {navLinks.map((link) => (
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-4 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+                {sectionLinks.map((link) => (
+                  <a
+                    key={link.hash}
+                    href={`${homeUrl}${link.hash}`}
+                    onClick={(e) => handleSectionAnchor(e, link.hash)}
+                    className="text-[11px] tracking-[0.2em] uppercase text-[#FAF7F2]/80 hover:text-white transition-colors py-1 whitespace-nowrap"
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </div>
+              <span className="text-[10px] tracking-[0.22em] uppercase text-[#FAF7F2]/50">
+                {t.hero.studioTagline}
+              </span>
+            </div>
+
+            <div className="pt-2.5 border-t border-white/10 flex flex-wrap items-center gap-x-6 gap-y-2">
+              {directoryLinks.map((item) => (
                 <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setDrawerOpen(false)}
-                  className="text-[11px] tracking-[0.2em] uppercase text-[#FAF7F2]/80 hover:text-white transition-colors py-1 whitespace-nowrap"
+                  key={item.path}
+                  href={item.path}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setDrawerOpen(false);
+                    onNavigate(item.path);
+                  }}
+                  className="text-[10px] tracking-[0.22em] uppercase text-[#C4B3D6] hover:text-white transition-colors py-0.5 whitespace-nowrap"
                 >
-                  {link.label}
+                  {item.label}
                 </a>
               ))}
             </div>
-            <span className="text-[10px] tracking-[0.22em] uppercase text-[#FAF7F2]/50">
-              {t.hero.studioTagline}
-            </span>
           </div>
         </nav>
       )}

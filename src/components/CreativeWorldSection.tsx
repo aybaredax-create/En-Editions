@@ -1,15 +1,32 @@
 import { useRef } from "react";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
-import type { StudioTranslations } from "../i18n";
+import type { Locale, StudioTranslations } from "../i18n";
+import { buildLocalizedRoute } from "../seo/routes";
+import { SEO_UI_COPY } from "../seo/uiLabels";
 import { STUDIO_ASSETS } from "../data/studioData";
 import { SafeImage } from "./SafeImage";
 
+const DISCIPLINE_TO_SERVICE_SLUG: Record<string, string> = {
+  "yaratici-yonetim": "creative-direction",
+  "sanat-yonetimi": "art-direction",
+  "marka-stratejisi": "brand-strategy",
+  "gorsel-kimlik": "branding-visual-identity",
+  "dijital-tasarim": "digital-design",
+  "sosyal-medya-yonetimi": "social-media-management",
+  animasyon: "animation-motion-design",
+  "stop-motion": "stop-motion-production",
+  "fotograf-video-produksiyonu": "photography-video-production",
+  "yapay-zeka-gorsel-uretim": "ai-visual-production",
+};
+
 interface CreativeWorldSectionProps {
   t: StudioTranslations;
+  locale: Locale;
   activeServiceId: string;
   onSelectService: (serviceId: string) => void;
   onInquireDiscipline: (disciplineTitle: string) => void;
+  onNavigate: (path: string) => void;
 }
 
 interface PlateMedia {
@@ -238,14 +255,21 @@ function HorizontalDragTrack({ items }: { items: PlateMedia[] }) {
 
 export function CreativeWorldSection({
   t,
+  locale,
   activeServiceId,
   onSelectService,
   onInquireDiscipline,
+  onNavigate,
 }: CreativeWorldSectionProps) {
   const activeService =
     t.creativeWorld.services.find((s) => s.id === activeServiceId) ||
     t.creativeWorld.services[0];
   const activePlates = SERVICE_GALLERIES[activeService.id] || [];
+  const activeSeoSlug = DISCIPLINE_TO_SERVICE_SLUG[activeService.id];
+  const activeSeoHref = activeSeoSlug
+    ? buildLocalizedRoute(locale, `services/${activeSeoSlug}/`)
+    : buildLocalizedRoute(locale, "services/");
+  const ui = SEO_UI_COPY[locale];
 
   return (
     <section
@@ -370,6 +394,17 @@ export function CreativeWorldSection({
                     <span>{t.creativeWorld.inquireService}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
+                  <a
+                    href={activeSeoHref}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(activeSeoHref);
+                    }}
+                    className="inline-flex items-center gap-1.5 px-4 py-3 border border-[#15161B]/25 text-[#15161B] text-[10px] tracking-[0.2em] uppercase hover:border-[#B81D2B] hover:text-[#B81D2B] transition-colors"
+                  >
+                    <span>{ui.exploreService}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 rtl:-scale-x-100" />
+                  </a>
                   <span className="text-[11px] text-[#15161B]/60">
                     {t.creativeWorld.dragHint}
                   </span>

@@ -20,8 +20,8 @@ export const STUDIO_ASSETS = {
   wordmarkReference: "/assets/aistudio/IMG_7276_10b2a6be.jpeg",
   logoMonogramSource: "/assets/aistudio/IMG_7187_fa70e3ca.jpeg",
 
-  // Exclusive Hero Centerpiece: Isolated Frosted Glass & Travertine Sculpture (zero cubes/pedestals)
-  heroFrostedSculpture: "/src/assets/images/hero_sculpture_isolated_1796822333933.jpg",
+  // Exclusive Hero Centerpiece: Frosted Glass & Travertine Sculpture with Authentic Deep Midnight-Navy Backdrop
+  heroFrostedSculpture: "/src/assets/images/hero_sculpture_atmosphere_1796928890542.jpg",
 
   // ENI Studio Assistant Pixel-Art Blonde Girl Avatar
   eniAvatar: "/src/assets/images/eni_pixel_avatar_1796822334143.jpg",
@@ -99,13 +99,18 @@ export const STUDIO_ASSETS = {
     stopMotionSurrealCraft: "/src/assets/images/hero_surreal_stopmotion_1796747992997.jpg",
   },
 
-  // Sosyal Medya Arşivi — 5 Privacy-Masked Phone Feeds (İstanbul Devran, Marlon Kuruçeşme, MNR Real Estate preserved safely)
+  // Sosyal Medya Arşivi — 10 Yeni Yüklenen Privacy-Redacted Mobil Akış Tasarımı
   phones: {
-    realEstateGrid: "/assets/aistudio/IMG_7329_98c1ecbd.jpeg",
-    vinylClubGrid: "/assets/aistudio/IMG_7345_e151a4c3.jpeg",
-    businessPlatformGrid: "/assets/aistudio/IMG_7321_f48951ae.jpeg",
-    aviationFlightGrid: "/assets/aistudio/IMG_7400_824192c6.jpeg",
-    wellnessMatGrid: "/assets/aistudio/IMG_7370_7fe25af4.jpeg",
+    trattoria: "/assets/aistudio/IMG_7467_0ccab557.jpeg",
+    architecturalGlass: "/assets/aistudio/IMG_7468_6b9d2c90.jpeg",
+    beachClub: "/assets/aistudio/IMG_7466_b8968030.jpeg",
+    grandHotel: "/assets/aistudio/IMG_7465_0e8ebfbd.jpeg",
+    cocktailLounge: "/assets/aistudio/IMG_7462_b6e20309.jpeg",
+    colorStudio: "/assets/aistudio/IMG_7464_060cf8f5.jpeg",
+    yogaMat: "/assets/aistudio/IMG_7469_6eb281a0.jpeg",
+    avantGardeFashion: "/assets/aistudio/IMG_7461_5b85dc4f.jpeg",
+    selfCareHome: "/assets/aistudio/IMG_7460_48deb20f.jpeg",
+    flightTest: "/assets/aistudio/IMG_7472_4de9e5dd.jpeg",
   },
 } as const;
 
