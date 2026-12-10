@@ -1,6 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { STUDIO_ASSETS } from "../data/studioData";
 
+const wordmarkCache: Record<"light" | "dark", string | null> = {
+  light: null,
+  dark: null,
+};
+let monogramCache: string | null = null;
+
 /**
  * Exact Reference 1 Typography: EN EDITIONS
  * Extracted directly pixel-for-pixel from the user's Reference 1 wordmark asset
@@ -17,10 +23,15 @@ export function BrandWordmark({
   className?: string;
   alt?: string;
 }) {
-  const [dataUrl, setDataUrl] = useState<string | null>(null);
+  const [dataUrl, setDataUrl] = useState<string | null>(() => wordmarkCache[tone]);
   const mountedRef = useRef(true);
 
   useEffect(() => {
+    if (wordmarkCache[tone]) {
+      setDataUrl(wordmarkCache[tone]);
+      return;
+    }
+
     mountedRef.current = true;
     const img = new Image();
     img.crossOrigin = "anonymous";
@@ -72,15 +83,12 @@ export function BrandWordmark({
           }
 
           if (tone === "light") {
-            // Preserve the distinctive violet accents inside E and under O while
-            // lifting the deep ink navy glyphs crisply into warm alabaster for dark smoked grounds
             const isVioletFlourish = b - r > 32 && chroma > 38 && luma > 55;
             if (isVioletFlourish) {
               data[i] = Math.min(255, Math.round(r * 1.15 + 42));
               data[i + 1] = Math.min(255, Math.round(g * 1.12 + 34));
               data[i + 2] = Math.min(255, Math.round(b * 1.08 + 26));
             } else {
-              // Dark ink stroke -> warm alabaster (#F2EFE9), maintaining smooth anti-aliased edge intensity
               const inkStrength = Math.max(0, Math.min(1, (220 - luma) / 170));
               data[i] = 242;
               data[i + 1] = 239;
@@ -93,9 +101,11 @@ export function BrandWordmark({
         }
 
         ctx.putImageData(frame, 0, 0);
-        setDataUrl(canvas.toDataURL("image/png"));
+        const encoded = canvas.toDataURL("image/png");
+        wordmarkCache[tone] = encoded;
+        setDataUrl(encoded);
       } catch {
-        // Ignore canvas errors if blocked; fallback image renders gracefully
+        // Ignore canvas errors if blocked
       }
     };
 
@@ -108,7 +118,7 @@ export function BrandWordmark({
     return (
       <span
         aria-label={alt}
-        className={`inline-block opacity-0 select-none ${className}`}
+        className={`inline-block aspect-[3.8/1] opacity-0 select-none ${className}`}
       />
     );
   }
@@ -136,10 +146,15 @@ export function BrandMonogram({
   className?: string;
   alt?: string;
 }) {
-  const [dataUrl, setDataUrl] = useState<string | null>(null);
+  const [dataUrl, setDataUrl] = useState<string | null>(() => monogramCache);
   const mountedRef = useRef(true);
 
   useEffect(() => {
+    if (monogramCache) {
+      setDataUrl(monogramCache);
+      return;
+    }
+
     mountedRef.current = true;
     const img = new Image();
     img.crossOrigin = "anonymous";
@@ -198,7 +213,9 @@ export function BrandMonogram({
         }
 
         ctx.putImageData(frame, 0, 0);
-        setDataUrl(canvas.toDataURL("image/png"));
+        const encoded = canvas.toDataURL("image/png");
+        monogramCache = encoded;
+        setDataUrl(encoded);
       } catch {
         // Fallback below if canvas read fails
       }

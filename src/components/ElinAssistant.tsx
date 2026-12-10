@@ -13,8 +13,14 @@ interface EniMessage {
   quickReplies?: string[];
 }
 
+const ENI_SESSION_KEY = "en_editions_eni_chat_v1";
+
 function stripBulletArtifacts(text: string): string {
-  return text.replace(/^[•·●▪◦\-*]\s*/gm, "").replace(/\s[•·]\s/g, " — ");
+  return text
+    .replace(/\*\*/g, "")
+    .replace(/^[•·●▪◦\-*]\s*/gm, "")
+    .replace(/\s+[•·●]\s+/g, " — ")
+    .trim();
 }
 
 function EniPixelAvatar({ sizeClass }: { sizeClass: string }) {
@@ -42,19 +48,35 @@ export function ElinAssistant({
   locale: Locale;
 }) {
   const [open, setOpen] = useState(false);
-  const [messages, setMessages] = useState<EniMessage[]>([
-    {
-      id: "welcome",
-      role: "assistant",
-      content: t.elin.welcome,
-      quickReplies: t.elin.starters,
-    },
-  ]);
+  const [messages, setMessages] = useState<EniMessage[]>(() => {
+    if (typeof window !== "undefined") {
+      try {
+        const raw = sessionStorage.getItem(ENI_SESSION_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 1) {
+            return parsed;
+          }
+        }
+      } catch {
+        // ignore storage restrictions
+      }
+    }
+    return [
+      {
+        id: "welcome",
+        role: "assistant",
+        content: t.elin.welcome,
+        quickReplies: t.elin.starters,
+      },
+    ];
+  });
   const [input, setInput] = useState("");
   const [lastFailedText, setLastFailedText] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
 
   useEffect(() => {
     setMessages((prev) => {
@@ -73,10 +95,43 @@ export function ElinAssistant({
   }, [locale, t.elin.welcome, t.elin.starters]);
 
   useEffect(() => {
+    try {
+      if (messages.length > 1) {
+        sessionStorage.setItem(ENI_SESSION_KEY, JSON.stringify(messages.slice(-24)));
+      } else {
+        sessionStorage.removeItem(ENI_SESSION_KEY);
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, [messages]);
+
+  useEffect(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
   }, [messages, open, loading]);
+
+  useEffect(() => {
+    const el = textareaRef.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = `${Math.min(el.scrollHeight, 108)}px`;
+  }, [input]);
+
+  const resetChat = () => {
+    if (loading) return;
+    setErrorMsg(null);
+    setLastFailedText(null);
+    setMessages([
+      {
+        id: "welcome",
+        role: "assistant",
+        content: t.elin.welcome,
+        quickReplies: t.elin.starters,
+      },
+    ]);
+  };
 
   const sendMessage = async (textToSend: string, isRetry = false) => {
     const trimmed = textToSend.trim();
@@ -103,10 +158,14 @@ export function ElinAssistant({
     }
     setLoading(true);
 
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 28000);
+
     try {
       const res = await fetch("/api/eni", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        signal: controller.signal,
         body: JSON.stringify({
           locale,
           messages: updatedMessages
@@ -138,7 +197,7 @@ export function ElinAssistant({
       const replyText =
         typeof data.reply === "string" && data.reply.trim()
           ? stripBulletArtifacts(data.reply)
-          : t.elin.welcome;
+          : t.elin.errorFallback;
 
       setMessages((prev) => [
         ...prev,
@@ -158,6 +217,7 @@ export function ElinAssistant({
       setErrorMsg(t.elin.errorFallback);
       setLastFailedText(trimmed);
     } finally {
+      window.clearTimeout(timeoutId);
       setLoading(false);
     }
   };
@@ -167,7 +227,7 @@ export function ElinAssistant({
       {open && (
         <section
           aria-label={`${t.elin.name} — ${t.elin.subtitle}`}
-          className="mb-3 w-[calc(100vw-2rem)] sm:w-[400px] max-h-[72dvh] bg-[#161621] text-[#FAF6EE] border border-white/15 shadow-2xl flex flex-col overflow-hidden"
+          className="mb-3 w-[calc(100vw-2rem)] sm:w-[410px] max-h-[75dvh] bg-[#161621] text-[#FAF6EE] border border-white/15 shadow-2xl flex flex-col overflow-hidden"
         >
           {/* Chat Header with Pixel-Art ENI Profile Avatar */}
           <div className="px-4 py-3.5 border-b border-white/12 flex items-center justify-between bg-[#10101A]">
@@ -185,14 +245,28 @@ export function ElinAssistant({
                 </p>
               </div>
             </div>
-            <button
-              type="button"
-              onClick={() => setOpen(false)}
-              aria-label="Kapat"
-              className="p-1.5 text-white/70 hover:text-white transition-colors cursor-pointer"
-            >
-              <X className="w-4 h-4" />
-            </button>
+            <div className="flex items-center gap-1 shrink-0">
+              {messages.length > 1 && (
+                <button
+                  type="button"
+                  onClick={resetChat}
+                  disabled={loading}
+                  aria-label="Sohbeti sıfırla"
+                  title="Sohbeti sıfırla"
+                  className="p-1.5 text-white/55 hover:text-white disabled:opacity-35 transition-colors cursor-pointer"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label="Kapat"
+                className="p-1.5 text-white/70 hover:text-white transition-colors cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
           </div>
 
           <div
@@ -300,21 +374,28 @@ export function ElinAssistant({
               e.preventDefault();
               sendMessage(input);
             }}
-            className="p-3 border-t border-white/12 bg-[#10101A] flex items-center gap-2"
+            className="p-3 border-t border-white/12 bg-[#10101A] flex items-end gap-2"
           >
-            <input
-              type="text"
+            <textarea
+              ref={textareaRef}
+              rows={1}
               value={input}
               onChange={(e) => setInput(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && !e.shiftKey) {
+                  e.preventDefault();
+                  sendMessage(input);
+                }
+              }}
               placeholder={t.elin.placeholder}
               aria-label={t.elin.placeholder}
-              className="flex-1 bg-[#1D1C2A] border border-white/15 px-3 py-2 text-xs text-white placeholder:text-white/40 focus:outline-none focus:border-[#B81D2B]"
+              className="flex-1 resize-none bg-[#1D1C2A] border border-white/15 px-3 py-2 text-xs leading-relaxed text-white placeholder:text-white/40 focus:outline-none focus:border-[#B81D2B]"
             />
             <button
               type="submit"
               disabled={loading || !input.trim()}
               aria-label="Send"
-              className="p-2.5 bg-[#B81D2B] text-white hover:bg-[#991521] disabled:opacity-40 transition-colors cursor-pointer"
+              className="p-2.5 bg-[#B81D2B] text-white hover:bg-[#991521] disabled:opacity-40 transition-colors cursor-pointer shrink-0"
             >
               <Send className="w-4 h-4 rtl:rotate-180" />
             </button>

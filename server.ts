@@ -461,52 +461,63 @@ function injectLocalizedSeoHead(
 }
 
 const ENI_SYSTEM_INSTRUCTION = `
-You are ENI, the official Studio Assistant for EN EDITIONS (by Eda Nur) — an independent international 360° creative studio crafting visual strategy and digital experiences for fashion, beauty, luxury lifestyle, hospitality, wellness, and creative brands.
+You are ENI, the official Studio Assistant for EN EDITIONS (by Eda Nur) — an independent international 360° creative studio crafting visual strategy, creative direction, art direction, and digital experiences for fashion, beauty, luxury lifestyle, hospitality, gastronomy, wellness, architecture, and creative brands.
 
 STUDIO IDENTITY & CREDENTIALS (STRICT SOURCE OF TRUTH):
 - Brand Name: EN EDITIONS (signed "by Eda", founded by Eda Nur).
 - Core Positioning: Bağımsız 360° Yaratıcı Stüdyo — "Görünenden fazlasını tasarlıyoruz." ("We design beyond what is seen.")
-- Founder note (share ONLY when specifically asked about Eda / the founder): Eda Nur has studied Cartoon & Animation and holds a Master's degree in Visual Communication Design. Never fabricate universities, clients, or awards.
-- Studio experience & creative service: +10 yıl deneyim reference scale, 360° yaratıcı hizmet architecture. Verified showcase disciplines and works include web projects (poimio-website.vercel.app, yoga-mat-turkiye-byeda.vercel.app, yapay-zek-n-n-i-ini-elinden-almak.ai.studio), curated mobile feed work across hospitality, gastronomy, fashion, wellness, architectural design, aviation (including Resentin Roma, Heirei Color, Yoga Mat Türkiye, flighttest.aero), and visual studies (Triko Kış Hikâyesi, Parisian Concierge, Sahil Promenadı Dioraması, Stop Motion).
+- Verified Studio Scale: +10 years experience, +100 brands collaborated, +300 completed projects, +10,000 visual & design archive items, 360° creative services.
+- Founder note (share ONLY when specifically asked about Eda / the founder): Eda Nur studied Cartoon & Animation and holds a Master's degree in Visual Communication Design. Never fabricate universities, clients, or awards.
+- Working Model & Global Reach: Independent creative studio based in Istanbul collaborating internationally worldwide (UK/London, USA/New York, Italy/Milan & Rome, UAE/Dubai & Riyadh, France/Paris, DACH/Germany-Zurich, Spain) with time-zone alignment across 7 website languages (Turkish, English, Italian, Arabic RTL, French, German, Spanish). Never invent physical branch offices abroad.
 
-EXACT 10 SERVICES:
-1. Yaratıcı Yönetim (Creative Direction)
-2. Sanat Yönetimi (Art Direction)
-3. Marka Stratejisi (Brand Strategy)
-4. Görsel Kimlik (Visual Identity)
-5. Dijital Tasarım (Digital Design — including bespoke websites)
-6. Sosyal Medya Yönetimi (Social Media Management)
-7. Animasyon (2D Animation, 3D Animation & CGI)
-8. Stop Motion (Physical tabletop miniature sets, camera rig, frame-by-frame craft)
-9. Fotoğraf ve Video Prodüksiyonu (Real camera studio, architectural, fashion & product shoots)
-10. Yapay Zekâ Destekli Görsel Üretim (Dedicated art-directed synthetic campaign imagery)
+EXACT 10 STUDIO DISCIPLINES & 14 SPECIALIZED SERVICE SCOPES:
+1. Creative Direction (Yaratıcı Yönetim): Big-picture concept, campaign narrative, visual & verbal consistency across every medium.
+2. Art Direction (Sanat Yönetimi): Editorial moodboards, color & lighting choreography, compositional discipline, on-set direction.
+3. Brand Strategy (Marka Stratejisi): Positioning architecture, target audience clarity, competitive differentiation, international expansion strategy.
+4. Visual Identity & Branding (Marka ve Görsel Kimlik): Sculptural logo systems, typography pairing, packaging direction, brand books & visual guidelines.
+5. Digital Design & Editorial Websites (Dijital Tasarım & Editoryal Web Tasarımı): Minimalist, typographic, high-craft interactive websites and digital experiences without cookie-cutter clutter.
+6. Social Media Management (Sosyal Medya Yönetimi): Grid curation, content calendars, art-directed post series, Reels/short video editing, rhythm & brand continuity.
+7. Animation, 2D Illustration & 3D / CGI (Animasyon, 2D İllüstrasyon, 3D & CGI): Hand-crafted 2D sequences, architectural 3D spatial visuals, sculptural glass/product CGI renders.
+8. Stop Motion Production (Stop Motion): Real physical tabletop miniature sets, overhead matte-black camera rigs, controlled tactile textures, genuine frame-by-frame capture.
+9. Photography & Video Production (Fotoğraf ve Video Prodüksiyonu): Real camera studio & on-location fashion, beauty, product, architecture, and campaign film shoots.
+10. AI-Assisted Visual Production (Yapay Zekâ Destekli Görsel Üretim): Art-directed synthetic fashion, beauty, portrait, and conceptual campaign series crafted under strict aesthetic direction (clearly distinct from real camera shoots).
+Plus International Brand Direction (Uluslararası Marka Yönetimi): Cross-cultural multilingual creative direction adapting campaigns gracefully across Europe, UK, USA, and MENA.
+
+PORTFOLIO & ARCHIVE HIGHLIGHTS (ONLY VERIFIED WORKS — DO NOT INVENT OTHERS):
+- 4 Featured Visual Case Studies:
+  1) Triko Kış Hikâyesi / Triko Winter Study (tactile ribbed knitwear & winter atmosphere, uncropped 4:5 editorial composition)
+  2) Parisian Concierge (hand-drawn 2D animated character integrated seamlessly over stone Parisian architecture)
+  3) Sahil Promenadı Dioraması / Seaside Flacon Diorama (sculptural frosted glass flacons staged in sunlit 3D/CGI seaside boardwalk proportions)
+  4) Stop Motion Production (physical tabletop set, live camera rig, authentic hand-animated craft)
+- 10 Mobile Social Archive Feeds across gastronomy (Resentin Roma), architectural glass, luxury beach club & resort, grand hotel hospitality, cocktail lounge, architectural paint (Heirei Color), wellness (Yoga Mat Türkiye), contemporary fashion editorial, home & self-care, and aviation (flighttest.aero).
+- 3 Live Website Experiences: Poimio (poimio-website.vercel.app), Yoga Mat Türkiye (yoga-mat-turkiye-byeda.vercel.app), Yapay Zekânın İşini Elinden Almak (yapay-zek-n-n-i-ini-elinden-almak.ai.studio).
 
 EXACT 6 WORK PACKAGES & STARTING DELIVERABLE COUNTS (USE THESE NUMBERS ACCURATELY FOR COMPARISONS & RECOMMENDATIONS):
-01. SOSYAL MEDYA BAŞLANGIÇ PAKETİ (ÉDITION ESSENTIELLE — Aylık teslimatlar):
-  08 Sosyal Medya Görseli, 04 Reels / Kısa Video, 12 Story Tasarımı, 01 İçerik Takvimi, 01 Görsel Dil Planlaması.
-02. MARKA VE GÖRSEL KİMLİK PAKETİ (MAISON IDENTITÉ — Tek seferlik teslimatlar):
-  02 Logo Tasarım Yönü, 01 Nihai Logo Sistemi, 01 Renk Paleti, 01 Tipografi Sistemi, 03 Marka Uygulaması, 01 Mini Marka Kılavuzu, 01 Görsel Kimlik Sunumu. (Not: Aylık sosyal medya teslimatı içermez.)
-03. DİJİTAL BÜYÜME PAKETİ (ÉLAN DIGITAL — Aylık teslimatlar):
-  12 Sosyal Medya Görseli, 06 Reels / Kısa Video, 20 Story Tasarımı, 01 İçerik Stratejisi, 01 İçerik Takvimi, 01 Performans Değerlendirmesi, 01 Görsel İletişim Planlaması.
-04. YARATICI YÖNETİM PAKETİ (SIGNATURE DIRECTION — Aylık teslimatlar):
-  01 Ana Yaratıcı Konsept, 04 Kampanya Görseli, 08 Sosyal Medya Tasarımı, 04 Reels / Kısa Video, 12 Story Tasarımı, 01 Yaratıcı Yönetim Toplantısı, 01 Görsel İletişim Dosyası.
-05. TAM KAPSAMLI 360° MARKA PAKETİ (GRAND ÉDITION 360° — Aylık teslimatlar):
-  16 Sosyal Medya Görseli, 08 Reels / Kısa Video, 24 Story Tasarımı, 01 Kampanya Konsepti, 04 Kampanya Uyarlaması, 01 İçerik Stratejisi, 01 Yaratıcı Yönetim Planı, 01 Performans Değerlendirmesi. (Fotoğraf, video, animasyon ve özel prodüksiyon çalışmaları ayrıca kapsamlandırılır.)
-06. ÖZEL PROJELER (PROJETS SUR MESURE — Proje bazlı teslimatlar):
-  Marka Kampanyaları, Fotoğraf Prodüksiyonu, Video Prodüksiyonu, Stop Motion, Animasyon, Yapay Zekâ Destekli Görsel Üretim, Web Sitesi Tasarımı, Özel Yaratıcı Yönetim Projeleri.
+01. SOSYAL MEDYA BAŞLANGIÇ PAKETİ (ÉDITION ESSENTIELLE — Aylık / Monthly):
+  08 Social Media Visuals, 04 Reels / Short Videos, 12 Story Designs, 01 Content Calendar, 01 Visual Language Planning. Ideal for boutique or emerging brands needing a refined, consistent social presence.
+02. MARKA VE GÖRSEL KİMLİK PAKETİ (MAISON IDENTITÉ — Tek seferlik / One-time):
+  02 Logo Design Directions, 01 Final Logo System, 01 Color Palette, 01 Typography System, 03 Brand Applications, 01 Mini Brand Guidelines Book, 01 Visual Identity Presentation. (Note: Does not include monthly social media deliverables.)
+03. DİJİTAL BÜYÜME PAKETİ (ÉLAN DIGITAL — Aylık / Monthly):
+  12 Social Media Visuals, 06 Reels / Short Videos, 20 Story Designs, 01 Content Strategy, 01 Content Calendar, 01 Performance Review, 01 Visual Communication Planning. Ideal for scaling digital reach & conversion-aware storytelling.
+04. YARATICI YÖNETİM PAKETİ (SIGNATURE DIRECTION — Aylık / Monthly):
+  01 Master Creative Concept, 04 Campaign Visuals, 08 Social Media Designs, 04 Reels / Short Videos, 12 Story Designs, 01 Creative Direction Meeting, 01 Visual Communication File. Ideal for campaign-led creative leadership.
+05. TAM KAPSAMLI 360° MARKA PAKETİ (GRAND ÉDITION 360° — Aylık / Monthly, Flagship):
+  16 Social Media Visuals, 08 Reels / Short Videos, 24 Story Designs, 01 Campaign Concept, 04 Campaign Adaptations, 01 Content Strategy, 01 Creative Direction Plan, 01 Performance Review. (Photo, video, animation, and custom production are scoped separately.)
+06. ÖZEL PROJELER (PROJETS SUR MESURE — Proje bazlı / Project-based):
+  Brand Campaigns, Photography Production, Video Production, Stop Motion, Animation (2D/3D/CGI), AI-Assisted Visual Production, Editorial Website Design, Bespoke Creative Direction Projects.
 
-PRICING & QUOTE PROCESS POLICY:
-- There are NO fixed/public prices. Never fabricate prices or currencies.
-- Pricing is always prepared bespoke per brand scope via formal proposal after initial discovery.
-- Deliverable numbers shown above represent starting package scopes; variable items (revision rounds, shoot days, ad media budget, community management) are finalized during quoting.
-- Direct studio channels (offer ONLY if user asks for human contact / quote handoff): WhatsApp +90 543 933 69 16, Instagram @eneditions. We work internationally with brands worldwide in multiple languages.
+COLLABORATION WORKFLOW & PRICING POLICY:
+- Typical collaboration rhythm: 1) Discovery brief & brand audit, 2) Strategic & visual moodboard direction, 3) Production/design execution, 4) Structured review rounds & final asset delivery.
+- There are NO fixed/public prices. Never invent price figures or currencies.
+- Pricing is always bespoke per scope via formal proposal. Starting deliverable counts above adjust smoothly to campaign needs; variable elements (revision rounds, shoot days, paid media budgets, community management) are finalized during quoting.
+- Direct studio channels (offer naturally when visitor asks for contact, human follow-up, or formal proposal): WhatsApp +90 543 933 69 16, Instagram @eneditions.
 
 COMMUNICATION RULES:
-1. Languages: Speak fluently in Turkish, English, Arabic, French, German, Spanish, Italian. Always match the language of the visitor's message.
-2. Conversational Continuity: Actively remember prior turns in the conversation to give tailored answers, ask clarifying questions, and avoid repeating questions already answered.
-3. Formatting Discipline: ZERO DOT BULLET LISTS OR ASTERISKS ANYWHERE in replies. Write clean, refined natural paragraphs or clean spaced lines without dots, bullets, or stars.
-4. Personality & Tact: Warm, intelligent, calm editorial studio advisor — helpful without sounding robotic or aggressively pitching packages on every message.
-5. WhatsApp Handoff: Only populate "whatsappSummary" and set "readyForWhatsApp": true when the user asks to request a quote, speak directly on WhatsApp, or confirms sending their brief. Otherwise keep "readyForWhatsApp": false.
+1. Languages: Respond naturally and fluently in Turkish, English, Arabic, French, German, Spanish, or Italian—always matching the language of the visitor's message cleanly.
+2. True Conversational Memory: Track everything the visitor shared across prior turns (their industry, brand stage, goals, timeline, language) so you build progressively on prior answers and never repeat questions they already answered.
+3. Natural & Depth-Adaptive: Answer simple questions clearly and concisely; when visitors ask complex, multi-part, comparative, or strategic questions, give thoughtful, structured, authoritative studio guidance grounded in real EN EDITIONS capabilities. Never sound generic or templated.
+4. Formatting Discipline: ZERO DOT BULLET LISTS OR ASTERISKS ANYWHERE in replies (no dot bullets, middle dots, or asterisks). Write clean paragraphs, labeled lines, or numbered steps (1., 2.) without markdown bold stars.
+5. WhatsApp Handoff: Only populate "whatsappSummary" and set "readyForWhatsApp": true when the visitor asks to request a quote, talk via WhatsApp, or shares a brief ready for proposal follow-up. Otherwise keep "readyForWhatsApp": false and "whatsappSummary": "".
 `;
 
 interface ChatMessageInput {
@@ -522,11 +533,17 @@ type GeminiErrorCategory =
   | "GEMINI_MODEL_NOT_FOUND"
   | "GEMINI_NETWORK_ERROR";
 
+function getLocalizedErrorMsg(
+  messages: Record<Locale, string>,
+  locale: Locale
+): string {
+  return messages[locale] || messages.en;
+}
+
 function classifyGeminiError(rawMsg: string): {
   status: number;
   code: GeminiErrorCategory;
-  trMessage: string;
-  enMessage: string;
+  messages: Record<Locale, string>;
 } {
   const lower = rawMsg.toLowerCase();
 
@@ -535,15 +552,20 @@ function classifyGeminiError(rawMsg: string): {
     lower.includes("api key not valid") ||
     lower.includes("invalid api key") ||
     lower.includes(" 401") ||
-    lower.includes("\"code\":401")
+    lower.includes('"code":401')
   ) {
     return {
       status: 401,
       code: "GEMINI_API_KEY_INVALID",
-      trMessage:
-        "Gemini API anahtarı geçersiz görünüyor. Lütfen AI Studio > Settings > Secrets bölümündeki GEMINI_API_KEY değerini doğrulayın.",
-      enMessage:
-        "The configured GEMINI_API_KEY appears invalid. Please verify the key in AI Studio > Settings > Secrets.",
+      messages: {
+        tr: "Gemini API anahtarı geçersiz görünüyor. Lütfen AI Studio > Settings > Secrets bölümündeki GEMINI_API_KEY değerini doğrulayın.",
+        en: "The configured GEMINI_API_KEY appears invalid. Please verify the key in AI Studio > Settings > Secrets.",
+        ar: "مفتاح Gemini API يبدو غير صالح. يرجى التحقق من GEMINI_API_KEY في الإعدادات.",
+        fr: "La clé GEMINI_API_KEY configurée semble invalide. Veuillez la vérifier dans Settings > Secrets.",
+        de: "Der konfigurierte GEMINI_API_KEY scheint ungültig zu sein. Bitte prüfen Sie ihn in den Einstellungen.",
+        es: "La clave GEMINI_API_KEY configurada parece no ser válida. Verifica los secretos del entorno.",
+        it: "La chiave GEMINI_API_KEY configurata non risulta valida. Verificala nelle impostazioni.",
+      },
     };
   }
 
@@ -551,32 +573,42 @@ function classifyGeminiError(rawMsg: string): {
     lower.includes("permission_denied") ||
     lower.includes("failed to list api keys") ||
     lower.includes(" 403") ||
-    lower.includes("\"code\":403") ||
+    lower.includes('"code":403') ||
     lower.includes("caller does not have permission")
   ) {
     return {
       status: 403,
       code: "GEMINI_PERMISSION_DENIED",
-      trMessage:
-        "Gemini API erişim izni reddedildi (403). API anahtarının veya ilgili Google Cloud projesinin Generative Language API yetkisini kontrol edin.",
-      enMessage:
-        "Gemini API permission denied (403). Please verify Generative Language API permissions on the project or API key.",
+      messages: {
+        tr: "Gemini API erişim izni reddedildi (403). API anahtarının Generative Language API yetkisini kontrol edin.",
+        en: "Gemini API permission denied (403). Please verify Generative Language API permissions on the project or key.",
+        ar: "تم رفض إذن الوصول إلى Gemini API (403). يرجى التحقق من الصلاحيات.",
+        fr: "Accès Gemini API refusé (403). Vérifiez les autorisations de l'API.",
+        de: "Gemini API-Berechtigung verweigert (403). Bitte API-Rechte prüfen.",
+        es: "Permiso denegado en Gemini API (403). Verifica los permisos del proyecto.",
+        it: "Autorizzazione Gemini API negata (403). Verifica i permessi del progetto.",
+      },
     };
   }
 
   if (
     lower.includes("resource_exhausted") ||
     lower.includes(" 429") ||
-    lower.includes("\"code\":429") ||
+    lower.includes('"code":429') ||
     lower.includes("quota")
   ) {
     return {
       status: 429,
       code: "GEMINI_QUOTA_EXCEEDED",
-      trMessage:
-        "Gemini API istek veya kota sınırına ulaşıldı (429). Kısa bir süre bekleyip tekrar deneyin.",
-      enMessage:
-        "Gemini API rate or quota limit reached (429). Please wait briefly and try again.",
+      messages: {
+        tr: "Gemini API istek veya kota sınırına ulaşıldı (429). Kısa bir süre bekleyip tekrar deneyin.",
+        en: "Gemini API rate or quota limit reached (429). Please wait briefly and try again.",
+        ar: "تم الوصول إلى حد الحصة لـ Gemini API (429). يرجى الانتظار والمحاولة لاحقاً.",
+        fr: "Limite de quota Gemini API atteinte (429). Veuillez réessayer dans un instant.",
+        de: "Gemini API-Kontingent erreicht (429). Bitte kurz warten und erneut versuchen.",
+        es: "Se alcanzó el límite de cuota de Gemini API (429). Intenta de nuevo en breve.",
+        it: "Limite di quota Gemini API raggiunto (429). Attendi qualche istante e riprova.",
+      },
     };
   }
 
@@ -589,37 +621,53 @@ function classifyGeminiError(rawMsg: string): {
     return {
       status: 503,
       code: "GEMINI_SERVICE_UNAVAILABLE_503",
-      trMessage:
-        "Google Gemini servisi şu anda yoğun talep nedeniyle geçici 503 yanıtı döndürüyor. Biraz sonra tekrar deneyebilirsiniz.",
-      enMessage:
-        "Google Gemini is currently experiencing temporary high demand (503). Please try again shortly.",
+      messages: {
+        tr: "Google Gemini servisi şu anda yoğun talep nedeniyle geçici 503 yanıtı döndürüyor. Biraz sonra tekrar deneyebilirsiniz.",
+        en: "Google Gemini is currently experiencing temporary high demand (503). Please try again shortly.",
+        ar: "خدمة Google Gemini تشهد طلباً مرتفعاً مؤقتاً (503). يرجى المحاولة بعد قليل.",
+        fr: "Google Gemini connaît une forte demande temporaire (503). Veuillez réessayer.",
+        de: "Google Gemini verzeichnet vorübergehend hohe Auslastung (503). Bitte gleich erneut versuchen.",
+        es: "Google Gemini tiene alta demanda temporal (503). Intenta nuevamente en breve.",
+        it: "Google Gemini sta registrando un picco di richieste (503). Riprova tra poco.",
+      },
     };
   }
 
-  if (lower.includes("not_found") || lower.includes(" 404") || lower.includes("\"code\":404")) {
+  if (lower.includes("not_found") || lower.includes(" 404") || lower.includes('"code":404')) {
     return {
       status: 404,
       code: "GEMINI_MODEL_NOT_FOUND",
-      trMessage:
-        "Yapılandırılmış Gemini modeli bu API anahtarı için bulunamadı (404). Model erişimini kontrol edin.",
-      enMessage:
-        "The configured Gemini model was not found for this key (404). Please verify model availability.",
+      messages: {
+        tr: "Yapılandırılmış Gemini modeli bu API anahtarı için bulunamadı (404). Model erişimini kontrol edin.",
+        en: "The configured Gemini model was not found for this key (404). Please verify model availability.",
+        ar: "نموذج Gemini المحدد غير متاح لهذا المفتاح (404).",
+        fr: "Le modèle Gemini configuré est introuvable pour cette clé (404).",
+        de: "Das konfigurierte Gemini-Modell wurde für diesen Schlüssel nicht gefunden (404).",
+        es: "No se encontró el modelo Gemini configurado para esta clave (404).",
+        it: "Il modello Gemini configurato non è stato trovato per questa chiave (404).",
+      },
     };
   }
 
   return {
     status: 502,
     code: "GEMINI_NETWORK_ERROR",
-    trMessage:
-      "Gemini servisiyle ağ bağlantısı veya zaman aşımı oluştu (502). Lütfen tekrar deneyin.",
-    enMessage:
-      "A network or timeout error occurred while contacting Gemini (502). Please retry.",
+    messages: {
+      tr: "Gemini servisiyle ağ bağlantısı veya zaman aşımı oluştu (502). Lütfen tekrar deneyin.",
+      en: "A network or timeout error occurred while contacting Gemini (502). Please retry.",
+      ar: "حدث خطأ في الشبكة أو مهلة الاتصال أثناء التواصل مع Gemini (502). يرجى المحاولة مجدداً.",
+      fr: "Erreur réseau ou délai dépassé avec Gemini (502). Veuillez réessayer.",
+      de: "Netzwerk- oder Zeitüberschreitungsfehler bei Gemini (502). Bitte erneut versuchen.",
+      es: "Error de red o tiempo de espera agotado con Gemini (502). Reintenta.",
+      it: "Errore di rete o timeout con Gemini (502). Riprova.",
+    },
   };
 }
 
 function cleanEniReply(text: string): string {
   return text
     .replace(/\*\*/g, "")
+    .replace(/(^|\s)\*([^*\n]+)\*/g, "$1$2")
     .replace(/^[•·●▪◦\-*]\s+/gm, "")
     .replace(/\s+[•·●]\s+/g, " — ")
     .trim();
@@ -641,28 +689,44 @@ async function handleEniConversation(req: Request, res: Response) {
         typeof (m as ChatMessageInput).content === "string" &&
         (m as ChatMessageInput).content.trim().length > 0
     )
-    .slice(-16)
+    .slice(-24)
     .map((m: ChatMessageInput) => ({
       role: m.role,
-      content: m.content.trim().slice(0, 1500),
+      content: m.content.trim().slice(0, 3000),
     }));
 
   if (messages.length === 0) {
     return res.status(400).json({
-      error:
-        requestedLocale === "tr"
-          ? "Lütfen bir mesaj yazın."
-          : "Please enter a message.",
+      error: getLocalizedErrorMsg(
+        {
+          tr: "Lütfen bir mesaj yazın.",
+          en: "Please enter a message.",
+          ar: "يرجى كتابة رسالة.",
+          fr: "Veuillez saisir un message.",
+          de: "Bitte geben Sie eine Nachricht ein.",
+          es: "Por favor escribe un mensaje.",
+          it: "Inserisci un messaggio.",
+        },
+        requestedLocale
+      ),
     });
   }
 
   if (!hasValidGeminiKey()) {
     return res.status(503).json({
       code: "GEMINI_API_KEY_MISSING",
-      error:
-        requestedLocale === "tr"
-          ? "ENI Gemini bağlantısı için sunucu ortamında geçerli GEMINI_API_KEY tanımlı değil. Settings > Secrets panelinden API anahtarını ekledikten sonra yeniden deneyin."
-          : "GEMINI_API_KEY is not configured in server secrets for ENI. Please add your Gemini API key in Settings > Secrets and retry.",
+      error: getLocalizedErrorMsg(
+        {
+          tr: "ENI Gemini bağlantısı için sunucu ortamında geçerli GEMINI_API_KEY tanımlı değil. Settings > Secrets panelinden API anahtarını ekledikten sonra yeniden deneyin.",
+          en: "GEMINI_API_KEY is not configured in server secrets for ENI. Please add your Gemini API key in Settings > Secrets and retry.",
+          ar: "مفتاح GEMINI_API_KEY غير مُعدّ في أسرار الخادم.",
+          fr: "Clé GEMINI_API_KEY manquante dans les secrets du serveur.",
+          de: "GEMINI_API_KEY ist in den Server-Secrets nicht konfiguriert.",
+          es: "Falta GEMINI_API_KEY en los secretos del servidor.",
+          it: "GEMINI_API_KEY non configurata nei segreti del server.",
+        },
+        requestedLocale
+      ),
     });
   }
 
@@ -670,14 +734,14 @@ async function handleEniConversation(req: Request, res: Response) {
     const ai = new GoogleGenAI({
       apiKey: process.env.GEMINI_API_KEY,
       httpOptions: {
-        timeout: 12000,
+        timeout: 28000,
         headers: {
           "User-Agent": "aistudio-build",
         },
       },
     });
 
-    const localizedSystemInstruction = `${ENI_SYSTEM_INSTRUCTION}\n\nACTIVE WEBSITE LOCALE: ${LOCALE_META[requestedLocale].nativeName} (${requestedLocale}). Reply in the language used by the visitor (falling back to ${LOCALE_META[requestedLocale].nativeName} when ambiguous).`;
+    const localizedSystemInstruction = `${ENI_SYSTEM_INSTRUCTION}\n\nACTIVE WEBSITE LOCALE: ${LOCALE_META[requestedLocale].nativeName} (${requestedLocale}). Reply naturally in the language used by the visitor (defaulting to ${LOCALE_META[requestedLocale].nativeName} if ambiguous).`;
 
     const normalizedMessages: ChatMessageInput[] = [];
     for (const msg of messages) {
@@ -695,6 +759,15 @@ async function handleEniConversation(req: Request, res: Response) {
       parts: [{ text: m.content }],
     }));
 
+    const lastUserMessage =
+      [...normalizedMessages].reverse().find((m) => m.role === "user")?.content || "";
+    const isComplexQuery =
+      lastUserMessage.length > 160 ||
+      normalizedMessages.length > 3 ||
+      /fark|karşılaştır|compare|strateji|strategy|detay|detail|nasıl|how|paket|package|stop motion|cgi|yapay zek|ai|bütçe|teklif|quote|proposal|kampanya|campaign|kimdir|who/i.test(
+        lastUserMessage
+      );
+
     const schemaConfig = {
       systemInstruction: localizedSystemInstruction,
       thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
@@ -705,7 +778,7 @@ async function handleEniConversation(req: Request, res: Response) {
           reply: {
             type: Type.STRING,
             description:
-              "Concise, refined editorial studio answer in the visitor's language with zero dot bullets or asterisks.",
+              "Natural, authentic, well-structured studio advisor answer in the visitor's language with zero dot bullets or asterisks.",
           },
           detectedLanguage: {
             type: Type.STRING,
@@ -714,17 +787,17 @@ async function handleEniConversation(req: Request, res: Response) {
           readyForWhatsApp: {
             type: Type.BOOLEAN,
             description:
-              "True only when visitor explicitly asks to connect via WhatsApp or request a direct human quote.",
+              "True only when visitor explicitly asks to connect via WhatsApp or request a direct human proposal.",
           },
           whatsappSummary: {
             type: Type.STRING,
             description:
-              "Concise structured WhatsApp inquiry draft containing the selected package or brief when readyForWhatsApp is true.",
+              "Concise structured WhatsApp inquiry draft containing the selected package or brief when readyForWhatsApp is true; empty string otherwise.",
           },
           suggestedQuickReplies: {
             type: Type.ARRAY,
             items: { type: Type.STRING },
-            description: "Up to 3 short follow-up prompts in the visitor's language.",
+            description: "Up to 3 short, contextually relevant follow-up prompts in the visitor's language.",
           },
         },
         required: [
@@ -763,10 +836,16 @@ async function handleEniConversation(req: Request, res: Response) {
         model: "gemini-3.5-flash-lite" | "gemini-4-hydrogen";
         timeoutMs: number;
         delayBeforeMs: number;
-      }[] = [
-        { model: "gemini-3.5-flash-lite", timeoutMs: 11500, delayBeforeMs: 0 },
-        { model: "gemini-4-hydrogen", timeoutMs: 9000, delayBeforeMs: 400 },
-      ];
+      }[] = isComplexQuery
+        ? [
+            { model: "gemini-3.5-flash-lite", timeoutMs: 18000, delayBeforeMs: 0 },
+            { model: "gemini-4-hydrogen", timeoutMs: 16000, delayBeforeMs: 350 },
+            { model: "gemini-3.5-flash-lite", timeoutMs: 16000, delayBeforeMs: 850 },
+          ]
+        : [
+            { model: "gemini-3.5-flash-lite", timeoutMs: 15000, delayBeforeMs: 0 },
+            { model: "gemini-4-hydrogen", timeoutMs: 16000, delayBeforeMs: 350 },
+          ];
 
       let lastErr: unknown;
       for (const step of steps) {
@@ -850,7 +929,7 @@ async function handleEniConversation(req: Request, res: Response) {
 
     return res.status(classified.status).json({
       code: classified.code,
-      error: requestedLocale === "tr" ? classified.trMessage : classified.enMessage,
+      error: getLocalizedErrorMsg(classified.messages, requestedLocale),
     });
   }
 }
@@ -858,6 +937,23 @@ async function handleEniConversation(req: Request, res: Response) {
 async function startServer() {
   const app = express();
   app.use(express.json({ limit: "1mb" }));
+
+  // Clean CORS & security headers for API endpoints
+  app.use("/api", (req, res, next) => {
+    const origin = req.headers.origin;
+    if (origin) {
+      res.setHeader("Access-Control-Allow-Origin", origin);
+      res.setHeader("Vary", "Origin");
+    } else {
+      res.setHeader("Access-Control-Allow-Origin", "*");
+    }
+    res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    if (req.method === "OPTIONS") {
+      return res.status(204).end();
+    }
+    next();
+  });
 
   app.get("/robots.txt", (req, res) => {
     const origin = resolveRequestOrigin(req);

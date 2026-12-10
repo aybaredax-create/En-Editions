@@ -125,6 +125,7 @@ export function Sculpture3DHero() {
           alt="EN EDITIONS buzlu cam heykelsi obje"
           draggable={false}
           loading="eager"
+          fetchPriority="high"
           decoding="async"
           referrerPolicy="no-referrer"
           className="w-full h-full object-cover object-center select-none pointer-events-none"

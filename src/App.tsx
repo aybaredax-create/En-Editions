@@ -321,7 +321,7 @@ export default function App() {
           t={t}
           onSelectForContact={handleSelectPackageForContact}
         />
-        <StatsStripSection t={t} />
+        <StatsStripSection t={t} locale={locale} />
         <GlobalDiscoveryBand locale={locale} onNavigate={navigateToPath} />
         <VisualWorldAndContact
           t={t}
@@ -342,7 +342,7 @@ export default function App() {
       <MotionConfig reducedMotion="user">
         <div
           dir={meta.dir}
-          className="min-h-screen flex flex-col bg-[#161621] text-[#FAF6EE]"
+          className="min-h-screen flex flex-col bg-[#161621] text-[#FAF6EE] overflow-x-clip"
         >
           <TopBar
             t={t}

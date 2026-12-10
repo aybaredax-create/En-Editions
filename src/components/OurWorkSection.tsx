@@ -87,7 +87,7 @@ function VisualOpeningFrame({
       <iframe
         src={site.embedSource}
         title={`Web Sitesi 0${frameIndex + 1}`}
-        loading="eager"
+        loading="lazy"
         tabIndex={-1}
         aria-hidden="true"
         onLoad={() => setLoaded(true)}

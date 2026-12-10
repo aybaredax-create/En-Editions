@@ -102,7 +102,7 @@ export function LanguageSuggestionBanner({
   return (
     <aside
       aria-label={bannerCopy.languageBannerTitle}
-      className="fixed bottom-4 start-4 z-40 max-w-sm bg-[#10101A]/95 backdrop-blur-md border border-white/18 text-[#FAF6EE] p-4 shadow-2xl"
+      className="fixed bottom-20 sm:bottom-4 start-4 end-4 sm:end-auto z-40 sm:max-w-sm bg-[#10101A]/95 backdrop-blur-md border border-white/18 text-[#FAF6EE] p-4 shadow-2xl"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-2.5">

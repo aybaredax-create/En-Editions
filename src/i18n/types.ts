@@ -28,12 +28,9 @@ export const LOCALE_META: Record<
 export interface StatMetricItem {
   id: string;
   prefix: string;
-  value: number | null;
+  value: number;
   suffix: string;
   label: string;
-  placeholderText?: string;
-  verified?: boolean;
-  editable?: boolean;
 }
 
 export interface PackageHighlight {
@@ -153,12 +150,6 @@ export interface StudioTranslations {
   };
   statsStrip: {
     kicker: string;
-    editButtonLabel: string;
-    saveButtonLabel: string;
-    cancelButtonLabel: string;
-    resetButtonLabel: string;
-    unverifiedLabel: string;
-    editorHint: string;
     items: StatMetricItem[];
   };
   projectModal: {
