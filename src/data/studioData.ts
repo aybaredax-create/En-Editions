@@ -1,6 +1,8 @@
 export const WHATSAPP_NUMBER_DISPLAY = "+90 543 933 69 16";
 export const WHATSAPP_BASE_URL = "https://wa.me/905439336916";
 export const INSTAGRAM_URL = "https://www.instagram.com/eneditions/";
+export const STUDIO_EMAIL = "en360editions@gmail.com";
+export const STUDIO_EMAIL_HREF = `mailto:${STUDIO_EMAIL}`;
 
 export function buildWhatsAppUrl(message: string): string {
   return `${WHATSAPP_BASE_URL}?text=${encodeURIComponent(message)}`;

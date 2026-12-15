@@ -2,11 +2,17 @@ import { useEffect, useState } from "react";
 import {
   ArrowUpRight,
   Instagram,
+  Mail,
   MessageCircle,
   Volume2,
   VolumeX,
 } from "lucide-react";
-import { INSTAGRAM_URL, buildWhatsAppUrl } from "../data/studioData";
+import {
+  INSTAGRAM_URL,
+  STUDIO_EMAIL,
+  STUDIO_EMAIL_HREF,
+  buildWhatsAppUrl,
+} from "../data/studioData";
 import {
   LOCALE_META,
   SUPPORTED_LOCALES,
@@ -157,6 +163,20 @@ export function VisualWorldAndContact({
                   >
                     <Instagram className="w-4 h-4" />
                     <span>@eneditions</span>
+                  </a>
+                </div>
+
+                <div className="sm:col-span-2">
+                  <p className="text-[10px] tracking-[0.2em] text-[#D4CFC6]/50 uppercase">
+                    {t.contact.emailLabel.replace(/\s*\*$/, "")}
+                  </p>
+                  <a
+                    href={STUDIO_EMAIL_HREF}
+                    dir="ltr"
+                    className="mt-1.5 inline-flex items-center gap-2 text-base font-medium text-[#F2EFE9] hover:text-[#B81D2B] transition-colors break-all"
+                  >
+                    <Mail className="w-4 h-4 shrink-0" />
+                    <span>{STUDIO_EMAIL}</span>
                   </a>
                 </div>
               </div>
@@ -459,6 +479,14 @@ export function VisualWorldAndContact({
                 >
                   <span>+90 543 933 69 16</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+                <a
+                  href={STUDIO_EMAIL_HREF}
+                  dir="ltr"
+                  className="inline-flex items-center gap-2 text-[#D4CFC6]/80 hover:text-white transition-colors break-all"
+                >
+                  <span>{STUDIO_EMAIL}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
                 </a>
               </div>
             </div>

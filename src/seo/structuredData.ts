@@ -1,5 +1,5 @@
 import { LOCALE_META, SUPPORTED_LOCALES, TRANSLATIONS, type Locale } from "../i18n";
-import { LIVE_WEBSITES } from "../data/studioData";
+import { LIVE_WEBSITES, STUDIO_EMAIL } from "../data/studioData";
 import { findInsightBySlug } from "./data/insightsData";
 import { findServiceBySlug, SEO_SERVICES } from "./data/servicesData";
 import { findMarketBySlug, findWorkBySlug } from "./data/workAndMarketsData";
@@ -174,9 +174,11 @@ export function buildSchemaOrgGraph(
       description: t.footer.shortBio,
     },
     sameAs: ["https://www.instagram.com/eneditions/"],
+    email: STUDIO_EMAIL,
     contactPoint: {
       "@type": "ContactPoint",
       telephone: "+905439336916",
+      email: STUDIO_EMAIL,
       contactType: "customer service",
       availableLanguage: [
         "Turkish",

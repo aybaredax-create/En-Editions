@@ -510,7 +510,7 @@ COLLABORATION WORKFLOW & PRICING POLICY:
 - Typical collaboration rhythm: 1) Discovery brief & brand audit, 2) Strategic & visual moodboard direction, 3) Production/design execution, 4) Structured review rounds & final asset delivery.
 - There are NO fixed/public prices. Never invent price figures or currencies.
 - Pricing is always bespoke per scope via formal proposal. Starting deliverable counts above adjust smoothly to campaign needs; variable elements (revision rounds, shoot days, paid media budgets, community management) are finalized during quoting.
-- Direct studio channels (offer naturally when visitor asks for contact, human follow-up, or formal proposal): WhatsApp +90 543 933 69 16, Instagram @eneditions.
+- Direct studio channels (offer naturally when visitor asks for contact, human follow-up, or formal proposal): WhatsApp +90 543 933 69 16, Email en360editions@gmail.com, Instagram @eneditions.
 
 COMMUNICATION RULES:
 1. Languages: Respond naturally and fluently in Turkish, English, Arabic, French, German, Spanish, or Italian—always matching the language of the visitor's message cleanly.
@@ -1030,6 +1030,7 @@ async function startServer() {
       `Website: ${origin}/tr/`,
       `Global English: ${origin}/en/`,
       "WhatsApp: https://wa.me/905439336916 (+90 543 933 69 16)",
+      "Email: en360editions@gmail.com (mailto:en360editions@gmail.com)",
       "Instagram: https://www.instagram.com/eneditions/ (@eneditions)",
       "",
     ];
@@ -1072,6 +1073,7 @@ async function startServer() {
       "",
       "## DIRECT CONTACT",
       "WhatsApp: https://wa.me/905439336916 (+90 543 933 69 16)",
+      "Email: en360editions@gmail.com (mailto:en360editions@gmail.com)",
       "Instagram: https://www.instagram.com/eneditions/",
       "Pricing Policy: Custom proposals scoped per brief; no fixed public prices.",
       "",
