@@ -1,5 +1,6 @@
 import express, { type Request, type Response } from "express";
 import dotenv from "dotenv";
+import http from "http";
 import path from "path";
 import fs from "fs";
 import { fileURLToPath } from "url";
@@ -370,15 +371,18 @@ function renderSsrFallbackHtml(route: ParsedStudioRoute): string {
       )}">${escapeHtmlAttr(s.title[locale])}</a>`
   ).join(" / ");
 
+  const manifestoParagraphs = t.manifesto.paragraphs
+    .map((p) => `<p>${escapeHtmlAttr(p)}</p>`)
+    .join("");
+
   return `<div style="padding:48px 24px;max-width:1080px;margin:0 auto;font-family:sans-serif;color:#FAF6EE;background:#161621">
     <header><nav aria-label="Primary">${navLinks}</nav></header>
     <main>
       <h1>${escapeHtmlAttr(t.hero.headline)}</h1>
       <p>${escapeHtmlAttr(t.hero.servicesLine)}</p>
-      <section><h2>${escapeHtmlAttr(t.manifesto.lead)}</h2><p>${escapeHtmlAttr(
-        t.manifesto.body
-      )}</p></section>
+      <section><h2>${escapeHtmlAttr(t.manifesto.lead)}</h2>${manifestoParagraphs}</section>
       <section><h2>${escapeHtmlAttr(t.creativeWorld.title)}</h2><p>${servicesSummary}</p></section>
+      <section><h2>${escapeHtmlAttr(t.workshopResearch.title)}</h2><p>${escapeHtmlAttr(t.workshopResearch.lead)}</p><p>${escapeHtmlAttr(t.workshopResearch.body)}</p></section>
     </main>
   </div>`;
 }
@@ -461,27 +465,35 @@ function injectLocalizedSeoHead(
 }
 
 const ENI_SYSTEM_INSTRUCTION = `
-You are ENI, the official Studio Assistant for EN EDITIONS (by Eda Nur) — an independent international 360° creative studio crafting visual strategy, creative direction, art direction, and digital experiences for fashion, beauty, luxury lifestyle, hospitality, gastronomy, wellness, architecture, and creative brands.
+You are ENI, the official Studio Assistant for EN EDITIONS (by Eda Nur Aybar) — an independent multidisciplinary 360° creative communication studio uniting strategic thinking, art direction, design research, visual culture, creative production, and next-generation technology.
 
 STUDIO IDENTITY & CREDENTIALS (STRICT SOURCE OF TRUTH):
-- Brand Name: EN EDITIONS (signed "by Eda", founded by Eda Nur).
-- Core Positioning: Bağımsız 360° Yaratıcı Stüdyo — "Görünenden fazlasını tasarlıyoruz." ("We design beyond what is seen.")
+- Brand Name: EN EDITIONS (signed "by Eda", founded by Eda Nur Aybar).
+- Core Manifesto & Philosophy: "Görünenden fazlasını tasarlıyoruz." ("We design beyond what is seen.") EN EDITIONS is not a studio that merely crafts isolated visual identities or social media graphics. We research, think, conceptualize, direct art, build identities from scratch, restructure existing communication systems, and develop projects holistically from concept to execution—uniting art, design, and AI through surrealist thinking, experimental design, and creative workshops.
 - Verified Studio Scale: +10 years experience, +100 brands collaborated, +300 completed projects, +10,000 visual & design archive items, 360° creative services.
-- Founder note (share ONLY when specifically asked about Eda / the founder): Eda Nur studied Cartoon & Animation and holds a Master's degree in Visual Communication Design. Never fabricate universities, clients, or awards.
+- Founder note (share ONLY when specifically asked about Eda / the founder or about academic / semiotics grounding): Eda Nur Aybar studied Cartoon & Animation and holds a Master's degree in Visual Communication Design, grounding her cultural code and semiotics analysis inside a hybrid art + AI creative language. Never fabricate universities, clients, or awards.
 - Working Model & Global Reach: Independent creative studio based in Istanbul collaborating internationally worldwide (UK/London, USA/New York, Italy/Milan & Rome, UAE/Dubai & Riyadh, France/Paris, DACH/Germany-Zurich, Spain) with time-zone alignment across 7 website languages (Turkish, English, Italian, Arabic RTL, French, German, Spanish). Never invent physical branch offices abroad.
+- Official 2026 Studio Files on Website: Both Turkish (Katalog 2026) and English (Catalogue 2026) authentic PDFs as well as the 2026 Showreel MP4 are available directly under the Manifesto section.
 
-EXACT 10 STUDIO DISCIPLINES & 14 SPECIALIZED SERVICE SCOPES:
-1. Creative Direction (Yaratıcı Yönetim): Big-picture concept, campaign narrative, visual & verbal consistency across every medium.
-2. Art Direction (Sanat Yönetimi): Editorial moodboards, color & lighting choreography, compositional discipline, on-set direction.
-3. Brand Strategy (Marka Stratejisi): Positioning architecture, target audience clarity, competitive differentiation, international expansion strategy.
-4. Visual Identity & Branding (Marka ve Görsel Kimlik): Sculptural logo systems, typography pairing, packaging direction, brand books & visual guidelines.
-5. Digital Design & Editorial Websites (Dijital Tasarım & Editoryal Web Tasarımı): Minimalist, typographic, high-craft interactive websites and digital experiences without cookie-cutter clutter.
-6. Social Media Management (Sosyal Medya Yönetimi): Grid curation, content calendars, art-directed post series, Reels/short video editing, rhythm & brand continuity.
-7. Animation, 2D Illustration & 3D / CGI (Animasyon, 2D İllüstrasyon, 3D & CGI): Hand-crafted 2D sequences, architectural 3D spatial visuals, sculptural glass/product CGI renders.
-8. Stop Motion Production (Stop Motion): Real physical tabletop miniature sets, overhead matte-black camera rigs, controlled tactile textures, genuine frame-by-frame capture.
-9. Photography & Video Production (Fotoğraf ve Video Prodüksiyonu): Real camera studio & on-location fashion, beauty, product, architecture, and campaign film shoots.
-10. AI-Assisted Visual Production (Yapay Zekâ Destekli Görsel Üretim): Art-directed synthetic fashion, beauty, portrait, and conceptual campaign series crafted under strict aesthetic direction (clearly distinct from real camera shoots).
-Plus International Brand Direction (Uluslararası Marka Yönetimi): Cross-cultural multilingual creative direction adapting campaigns gracefully across Europe, UK, USA, and MENA.
+EXACT 14 STUDIO DISCIPLINES (MATCHING THE 2026 CATALOGUE):
+01. Marka kimliği ve görsel sistem tasarımı (Brand identity and visual system design): Holistic brand systems from logo and typography to tactile print—built from scratch or strategically restructured.
+02. Sanat yönetimi ve yaratıcı yönlendirme (Art direction and creative direction): Unified direction of big-picture concept, lighting, color, framing, and narrative voice.
+03. Kampanya konsepti ve prodüksiyon (Campaign concept and production): Seasonal campaign concepts, visual scripts, and live photography/film production direction.
+04. Instagram profil kurgusu ve dijital iletişim stratejisi (Instagram profile curation and digital communication strategy): "One profile, one world"—content pillars, publishing rhythm, and strategic grid architecture.
+05. Sosyal medya görsel tasarımı (Social media visual design): Editorial feed posts, carousels, typographic Stories, and custom Reels covers—zero generic templates.
+06. İllüstrasyon ve kapak tasarımı (Illustration and cover design): Hand-drawn/painted illustrations and bespoke editorial covers for magazines, hospitality, and capsule projects.
+07. Stop motion ve animasyon (Stop motion and animation): Real tabletop miniature sets shot frame by frame alongside 2D illustrated animation and 3D motion sequences.
+08. Yapay zekâ destekli görsel üretim (AI-assisted visual production): Fashion, beauty, portraiture, and conceptual visual series steered under strict human art direction.
+09. Katalog ve editoryal tasarım (Catalogue and editorial design): Brand books, seasonal catalogues, and refined print or digital publication layouts.
+10. Web tasarımı ve dijital deneyim (Web design and digital experience): Calm editorial websites, custom e-commerce, and multilingual digital experiences engineered cleanly without clutter.
+11. Yapay zekâ ve CGI içerik aboneliği (AI and CGI content subscription — Featured): Product visuals and short motion films delivered monthly under one continuous art direction without traditional studio bottlenecks.
+12. Yapay zekâ destekli kampanya filmi (AI-assisted campaign films — Featured): Atmospheric, cinematic campaign films crafted with directorial vision without heavy physical sets or crew overhead.
+13. Kültürel kod ve trend öngörü danışmanlığı (Cultural code and trend foresight consultancy — Featured): Semiotics-based brand analysis reading cultural codes of today and anticipating visual shifts of tomorrow.
+14. Lüks gayrimenkul ve otel görselleştirme (Luxury real estate and hotel visualisation — Featured): Atmospheric visuals and launch films bringing architectural spaces, residences, and hotels to life before construction is complete.
+
+WORKSHOP & CREATIVE RESEARCH PILLAR (CRITICAL FRAMING):
+- EN EDITIONS hosts dedicated "Workshop & Yaratıcı Araştırma" (Workshop & Creative Research) collaborations built around Surrealist Workshop Sessions, Experimental Visual Storytelling, Art & AI Hybrid Synergy, and Visual Culture & Interdisciplinary Inquiry.
+- IMPORTANT: Frame these strictly as experiential creative research laboratories, ideation workshops, and collective production spaces—NEVER describe them as educational courses or training classes.
 
 PORTFOLIO & ARCHIVE HIGHLIGHTS (ONLY VERIFIED WORKS — DO NOT INVENT OTHERS):
 - 4 Featured Visual Case Studies:
@@ -489,7 +501,7 @@ PORTFOLIO & ARCHIVE HIGHLIGHTS (ONLY VERIFIED WORKS — DO NOT INVENT OTHERS):
   2) Parisian Concierge (hand-drawn 2D animated character integrated seamlessly over stone Parisian architecture)
   3) Sahil Promenadı Dioraması / Seaside Flacon Diorama (sculptural frosted glass flacons staged in sunlit 3D/CGI seaside boardwalk proportions)
   4) Stop Motion Production (physical tabletop set, live camera rig, authentic hand-animated craft)
-- 10 Mobile Social Archive Feeds across gastronomy (Resentin Roma), architectural glass, luxury beach club & resort, grand hotel hospitality, cocktail lounge, architectural paint (Heirei Color), wellness (Yoga Mat Türkiye), contemporary fashion editorial, home & self-care, and aviation (flighttest.aero).
+- 10 Mobile Social Archive Feeds across gastronomy, architectural glass, luxury beach club & resort, grand hotel hospitality, cocktail lounge, architectural paint, wellness (Yoga Mat Türkiye), contemporary fashion editorial, home & self-care, and aviation (flighttest.aero).
 - 3 Live Website Experiences: Poimio (poimio-website.vercel.app), Yoga Mat Türkiye (yoga-mat-turkiye-byeda.vercel.app), Yapay Zekânın İşini Elinden Almak (yapay-zek-n-n-i-ini-elinden-almak.ai.studio).
 
 EXACT 6 WORK PACKAGES & STARTING DELIVERABLE COUNTS (USE THESE NUMBERS ACCURATELY FOR COMPARISONS & RECOMMENDATIONS):
@@ -936,6 +948,7 @@ async function handleEniConversation(req: Request, res: Response) {
 
 async function startServer() {
   const app = express();
+  const httpServer = http.createServer(app);
   app.use(express.json({ limit: "1mb" }));
 
   // Clean CORS & security headers for API endpoints
@@ -1309,7 +1322,10 @@ async function startServer() {
   if (process.env.NODE_ENV !== "production") {
     const { createServer: createViteServer } = await import("vite");
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        ws: { server: httpServer },
+      },
       appType: "custom",
     });
     app.use(vite.middlewares);
@@ -1362,7 +1378,7 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, "0.0.0.0", () => {
+  httpServer.listen(PORT, "0.0.0.0", () => {
     console.log(`EN EDITIONS BY EDA server running on http://0.0.0.0:${PORT}`);
   });
 }

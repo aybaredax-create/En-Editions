@@ -380,6 +380,30 @@ export function VisualWorldAndContact({
                   {t.nav.creativeWorld}
                 </a>
                 <a
+                  href={`${buildLocalizedRoute(locale)}#workshop-research`}
+                  onClick={(e) => {
+                    if (currentSubPath !== "") {
+                      e.preventDefault();
+                      onNavigate(`${buildLocalizedRoute(locale)}#workshop-research`);
+                    }
+                  }}
+                  className="text-[#D4CFC6]/75 hover:text-white"
+                >
+                  {t.nav.workshop}
+                </a>
+                <a
+                  href={`${buildLocalizedRoute(locale)}#workshop-research`}
+                  onClick={(e) => {
+                    if (currentSubPath !== "") {
+                      e.preventDefault();
+                      onNavigate(`${buildLocalizedRoute(locale)}#workshop-research`);
+                    }
+                  }}
+                  className="text-[#D4CFC6]/75 hover:text-white"
+                >
+                  {t.nav.workshop}
+                </a>
+                <a
                   href={buildLocalizedRoute(locale, "services/")}
                   onClick={(e) => {
                     e.preventDefault();

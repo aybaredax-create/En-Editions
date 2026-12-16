@@ -91,6 +91,33 @@ export const STUDIO_ASSETS = {
     crimsonWideBeauty: "/assets/aistudio/IMG_7351_0d2dc038.jpeg",
   },
 
+  // 09 & 11-14 Specialized 2026 Catalogue Visuals
+  editorialDesign: {
+    hardcoverSpread: "/src/assets/images/brand_identity_concept_1796815034796.jpg",
+    catalogueCoverTr: "/assets/media/katalog_2026_tr_cover.jpg",
+    catalogueCoverEn: "/assets/media/catalogue_2026_en_cover.jpg",
+  },
+  aiSubscription: {
+    stonewareVessels: "/assets/aistudio/IMG_7308_0bd2a3c6.jpeg",
+  },
+  aiCampaignFilm: {
+    showreelStill: "/assets/media/showreel_2026_cover.jpg",
+  },
+  culturalCodes: {
+    pearlRibbonSculpture: "/src/assets/images/brand_identity_pearl_sculpture_1796819106517.jpg",
+  },
+  luxuryRealEstate: {
+    fairmontResidence: "/assets/aistudio/IMG_7329_98c1ecbd.jpeg",
+  },
+
+  // Workshop & Yaratıcı Araştırma
+  workshopResearch: {
+    experimentalSet: "/src/assets/images/hero_sculpture_noscale_1796815031993.jpg",
+    surrealTabletop: "/src/assets/images/hero_surreal_stopmotion_1796747992997.jpg",
+    tactileProcess: "/src/assets/images/stopmotion_tabletop_set_1796817003992.jpg",
+    pearlSymbol: "/src/assets/images/brand_identity_pearl_sculpture_1796819106517.jpg",
+  },
+
   // Seçili İşler (4 Exclusive Visual Studies — Stop Motion replaces Stone/Vessel)
   selectedWork: {
     trikoAlpine: "/assets/aistudio/d6f97a19-1350-4632-99dc-ee47997aaa48_43e350bc.png",
@@ -152,3 +179,22 @@ export const LIVE_WEBSITES: LiveWebsitePreview[] = [
     backdropPalette: "smoked-indigo",
   },
 ];
+
+export const MANIFESTO_MEDIA_ASSETS = {
+  catalogue: {
+    tr: {
+      pdfUrl: "/assets/aistudio/EN_EDITIONS_Katalog_2026_TR_5e08df01.pdf",
+      coverUrl: "/assets/media/katalog_2026_tr_cover.jpg",
+      downloadName: "EN_EDITIONS_Katalog_2026_TR.pdf",
+    },
+    en: {
+      pdfUrl: "/assets/aistudio/EN_EDITIONS_Catalogue_2026_EN_9e51aba4.pdf",
+      coverUrl: "/assets/media/catalogue_2026_en_cover.jpg",
+      downloadName: "EN_EDITIONS_Catalogue_2026_EN.pdf",
+    },
+  },
+  showreel: {
+    videoUrl: "/assets/aistudio/EN_EDITIONS_showreel_d4610270.mp4",
+    coverUrl: "/assets/media/showreel_2026_cover.jpg",
+  },
+} as const;

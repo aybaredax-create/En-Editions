@@ -54,7 +54,7 @@ export const SEO_UI_COPY: Record<Locale, SeoUiCopy> = {
     directoryTitle: "Uzmanlık Sayfaları, Editoryal Yayınlar ve Küresel Pazarlar",
     directorySubtitle:
       "Hizmet kapsamlarımızı, editoryal analizlerimizi, seçili vaka çalışmalarımızı ve uluslararası iş birliği yaklaşımımızı doğrudan inceleyin.",
-    servicesLabel: "14 Uzmanlık Alanı",
+    servicesLabel: "Uzmanlık Sayfaları",
     insightsLabel: "Editorial Journal",
     workLabel: "Vaka Çalışmaları",
     marketsLabel: "Global Pazarlar",
@@ -84,7 +84,7 @@ export const SEO_UI_COPY: Record<Locale, SeoUiCopy> = {
     languageBannerTitle: "Bu sayfayı kendi dilinizde görüntülemek ister misiniz?",
     languageBannerSwitch: "Dile Geç",
     languageBannerDismiss: "Mevcut Dilde Kal",
-    servicesHubTitle: "360° Yaratıcı Hizmetler ve Uzmanlık Alanları",
+    servicesHubTitle: "Specialized 360° Creative Services",
     servicesHubSubtitle:
       "Moda, güzellik, lüks yaşam ve yaratıcı markalar için strateji, sanat yönetimi, dijital tasarım, animasyon ve prodüksiyon çözümlerimizin her biri için ayrıntılı kapsam sayfaları.",
     insightsHubTitle: "Editorial Journal — Marka, Sanat Yönetimi ve Prodüksiyon",
@@ -106,7 +106,7 @@ export const SEO_UI_COPY: Record<Locale, SeoUiCopy> = {
     directoryTitle: "Dedicated Services, Insights, Case Studies & Global Markets",
     directorySubtitle:
       "Explore specialized creative service blueprints, editorial essays, selected work studies, and international collaboration hubs in one click.",
-    servicesLabel: "14 Service Pages",
+    servicesLabel: "Service Pages",
     insightsLabel: "Editorial Journal",
     workLabel: "Case Studies",
     marketsLabel: "Global Markets",
@@ -136,7 +136,7 @@ export const SEO_UI_COPY: Record<Locale, SeoUiCopy> = {
     languageBannerTitle: "Would you prefer viewing EN EDITIONS in your language?",
     languageBannerSwitch: "Switch Language",
     languageBannerDismiss: "Stay Here",
-    servicesHubTitle: "14 Specialized 360° Creative Services",
+    servicesHubTitle: "Specialized 360° Creative Services",
     servicesHubSubtitle:
       "Deep-dive service pages covering brand strategy, luxury social media direction, visual identity, animation, tabletop stop motion, web engineering, and AI visual production.",
     insightsHubTitle: "Editorial Journal — Creative Direction, Luxury & Craft",
@@ -158,7 +158,7 @@ export const SEO_UI_COPY: Record<Locale, SeoUiCopy> = {
     directoryTitle: "Servizi Specializzati, Journal, Casi Studio e Mercati",
     directorySubtitle:
       "Approfondisci le discipline creative, i saggi editoriali, i progetti selezionati e le collaborazioni internazionali.",
-    servicesLabel: "14 Pagine Servizi",
+    servicesLabel: "Pagine Servizi",
     insightsLabel: "Editorial Journal",
     workLabel: "Casi Studio",
     marketsLabel: "Mercati Globali",
@@ -188,7 +188,7 @@ export const SEO_UI_COPY: Record<Locale, SeoUiCopy> = {
     languageBannerTitle: "Desideri visualizzare EN EDITIONS nella tua lingua?",
     languageBannerSwitch: "Cambia Lingua",
     languageBannerDismiss: "Resta Qui",
-    servicesHubTitle: "14 Servizi Creativi 360° Specializzati",
+    servicesHubTitle: "Servizi Creativi 360° Specializzati",
     servicesHubSubtitle:
       "Pagine dedicate a strategia di marca, direzione artistica, social media, animazione, stop motion e design digitale.",
     insightsHubTitle: "Editorial Journal — Direzione Artistica e Lusso",
@@ -210,7 +210,7 @@ export const SEO_UI_COPY: Record<Locale, SeoUiCopy> = {
     directoryTitle: "صفحات الخدمات والمقالات ودراسات الأعمال والأسواق الدولية",
     directorySubtitle:
       "استكشف تفاصيل تخصصاتنا الإبداعية، والمقالات التحريرية، ودراسات المشاريع، ونموذج التعاون الدولي عبر اللغات السبع.",
-    servicesLabel: "14 خدمة متخصصة",
+    servicesLabel: "صفحات الخدمات",
     insightsLabel: "المجلة التحريرية",
     workLabel: "دراسات الأعمال",
     marketsLabel: "الأسواق الدولية",
@@ -240,7 +240,7 @@ export const SEO_UI_COPY: Record<Locale, SeoUiCopy> = {
     languageBannerTitle: "هل تفضل تصفح الموقع بلغتك؟",
     languageBannerSwitch: "تبديل اللغة",
     languageBannerDismiss: "البقاء هنا",
-    servicesHubTitle: "14 خدمة إبداعية شاملة 360°",
+    servicesHubTitle: "الخدمات الإبداعية الشاملة 360°",
     servicesHubSubtitle:
       "صفحات تفصيلية للاستراتيجية، الهوية البصرية، إدارة التواصل الاجتماعي، التصميم الرقمي، الرسوم المتحركة والـStop Motion.",
     insightsHubTitle: "المجلة التحريرية — الإبداع والفخامة",
@@ -262,7 +262,7 @@ export const SEO_UI_COPY: Record<Locale, SeoUiCopy> = {
     directoryTitle: "Services Spécialisés, Journal, Études de Cas & Marchés",
     directorySubtitle:
       "Explorez nos expertises détaillées, analyses créatives, études de cas et pages dédiées aux marchés internationaux.",
-    servicesLabel: "14 Services",
+    servicesLabel: "Services",
     insightsLabel: "Editorial Journal",
     workLabel: "Études de Cas",
     marketsLabel: "Marchés Mondiaux",
@@ -292,7 +292,7 @@ export const SEO_UI_COPY: Record<Locale, SeoUiCopy> = {
     languageBannerTitle: "Souhaitez-vous consulter EN EDITIONS dans votre langue ?",
     languageBannerSwitch: "Changer de Langue",
     languageBannerDismiss: "Rester Ici",
-    servicesHubTitle: "14 Expertises Créatives 360°",
+    servicesHubTitle: "Expertises Créatives 360°",
     servicesHubSubtitle:
       "Stratégie de marque, identité visuelle, direction artistique, réseaux sociaux, animation, stop motion et web.",
     insightsHubTitle: "Editorial Journal — Direction Artistique & Luxe",
@@ -314,7 +314,7 @@ export const SEO_UI_COPY: Record<Locale, SeoUiCopy> = {
     directoryTitle: "Spezialisierte Services, Insights, Case Studies & Märkte",
     directorySubtitle:
       "Entdecken Sie detaillierte Leistungsprofile, redaktionelle Essays, ausgewählte Case Studies und internationale Marktseiten.",
-    servicesLabel: "14 Leistungen",
+    servicesLabel: "Leistungen",
     insightsLabel: "Editorial Journal",
     workLabel: "Case Studies",
     marketsLabel: "Internationale Märkte",
@@ -344,7 +344,7 @@ export const SEO_UI_COPY: Record<Locale, SeoUiCopy> = {
     languageBannerTitle: "Möchten Sie EN EDITIONS in Ihrer Sprache lesen?",
     languageBannerSwitch: "Sprache Wechseln",
     languageBannerDismiss: "Hier Bleiben",
-    servicesHubTitle: "14 Spezialisierte 360°-Kreativleistungen",
+    servicesHubTitle: "Spezialisierte 360°-Kreativleistungen",
     servicesHubSubtitle:
       "Detailseiten zu Markenstrategie, visueller Identität, Art Direction, Social Media, Animation, Stop Motion und Webdesign.",
     insightsHubTitle: "Editorial Journal — Art Direction & Markenführung",
@@ -366,7 +366,7 @@ export const SEO_UI_COPY: Record<Locale, SeoUiCopy> = {
     directoryTitle: "Servicios Especializados, Artículos, Casos y Mercados",
     directorySubtitle:
       "Explora nuestras páginas de servicio detalladas, ensayos editoriales, casos de estudio y mercados internacionales.",
-    servicesLabel: "14 Servicios",
+    servicesLabel: "Servicios",
     insightsLabel: "Editorial Journal",
     workLabel: "Casos de Estudio",
     marketsLabel: "Mercados Globales",
@@ -396,7 +396,7 @@ export const SEO_UI_COPY: Record<Locale, SeoUiCopy> = {
     languageBannerTitle: "¿Prefieres ver EN EDITIONS en tu idioma?",
     languageBannerSwitch: "Cambiar Idioma",
     languageBannerDismiss: "Seguir Aquí",
-    servicesHubTitle: "14 Servicios Creativos 360° Especializados",
+    servicesHubTitle: "Servicios Creativos 360° Especializados",
     servicesHubSubtitle:
       "Estrategia de marca, identidad visual, redes sociales, dirección artística, animación, stop motion y diseño web.",
     insightsHubTitle: "Editorial Journal — Dirección Creativa y Lujo",

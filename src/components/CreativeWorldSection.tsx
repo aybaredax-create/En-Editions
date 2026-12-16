@@ -8,16 +8,20 @@ import { STUDIO_ASSETS } from "../data/studioData";
 import { SafeImage } from "./SafeImage";
 
 const DISCIPLINE_TO_SERVICE_SLUG: Record<string, string> = {
-  "yaratici-yonetim": "creative-direction",
-  "sanat-yonetimi": "art-direction",
-  "marka-stratejisi": "brand-strategy",
-  "gorsel-kimlik": "branding-visual-identity",
-  "dijital-tasarim": "digital-design",
-  "sosyal-medya-yonetimi": "social-media-management",
-  animasyon: "animation-motion-design",
-  "stop-motion": "stop-motion-production",
-  "fotograf-video-produksiyonu": "photography-video-production",
+  "marka-kimligi-gorsel-sistem": "branding-visual-identity",
+  "sanat-yonetimi-yaratici-yonlendirme": "art-direction",
+  "kampanya-konsepti-produksiyon": "advertising-campaigns",
+  "instagram-profil-kurgusu": "social-media-management",
+  "sosyal-medya-gorsel-tasarimi": "social-media-design",
+  "illustrasyon-kapak-tasarimi": "creative-direction",
+  "stop-motion-animasyon": "stop-motion-production",
   "yapay-zeka-gorsel-uretim": "ai-visual-production",
+  "katalog-editoryal-tasarim": "catalogue-editorial-design",
+  "web-tasarimi-dijital-deneyim": "website-design",
+  "yapay-zeka-cgi-icerik-aboneligi": "ai-cgi-content-subscription",
+  "yapay-zeka-kampanya-filmi": "ai-assisted-campaign-film",
+  "kulturel-kod-trend-ongoru": "cultural-code-trend-foresight",
+  "luks-gayrimenkul-otel-gorsellestirme": "luxury-real-estate-hotel-visualisation",
 };
 
 interface CreativeWorldSectionProps {
@@ -35,101 +39,86 @@ interface PlateMedia {
   contain?: boolean;
 }
 
-// Strict 1-to-1 unique image mapping across all 10 Turkish Disciplines — zero repeats
+// 1-to-1 curated editorial plates across all 14 disciplines matching the 2026 Catalogue
 const SERVICE_GALLERIES: Record<string, PlateMedia[]> = {
-  "yaratici-yonetim": [
+  "marka-kimligi-gorsel-sistem": [
     {
-      src: STUDIO_ASSETS.creativeDirection.storyboard,
-      alt: "Yaratıcı Konsept Storyboard ve Kadraj",
+      src: STUDIO_ASSETS.brandIdentity.frostedSculpture,
+      alt: "Marka Kimliği ve Heykelsi Görsel Sistem",
     },
     {
-      src: STUDIO_ASSETS.creativeDirection.conceptStaging,
-      alt: "Mekânsal Konsept Kompozisyonu",
+      src: STUDIO_ASSETS.brandStrategy.prismEquilibrium,
+      alt: "Logo, Monogram ve Görsel Sistem Yapılandırması",
     },
   ],
-  "sanat-yonetimi": [
+  "sanat-yonetimi-yaratici-yonlendirme": [
     {
       src: STUDIO_ASSETS.artDirection.coutureTableau,
-      alt: "Sanat Yönetimi — Işık ve Kumaş Kompozisyonu",
+      alt: "Sanat Yönetimi — Işık ve Kompozisyon",
       contain: true,
     },
     {
       src: STUDIO_ASSETS.artDirection.moodboard,
-      alt: "Editoryal Sanat Yönetimi Moodboard Çalışması",
+      alt: "Editoryal Sanat Yönetimi ve Yaratıcı Yönlendirme",
     },
   ],
-  "marka-stratejisi": [
+  "kampanya-konsepti-produksiyon": [
     {
-      src: STUDIO_ASSETS.brandStrategy.prismEquilibrium,
-      alt: "Buzlu Füme Cam Prizma ve Bazalt Denge — Marka Stratejisi",
+      src: STUDIO_ASSETS.photoVideoProduction.cinemaSet,
+      alt: "Kampanya Konsepti ve Prodüksiyon Seti",
     },
-  ],
-  "gorsel-kimlik": [
     {
-      src: STUDIO_ASSETS.brandIdentity.frostedSculpture,
-      alt: "Sürrealist Buzlu Cam ve Traverten Heykelsi Marka Kimliği",
+      src: STUDIO_ASSETS.photoVideoProduction.cameraPhotographer,
+      alt: "Gerçek Kamera Stüdyo ve Lokasyon Çekimi",
     },
-  ],
-  "dijital-tasarim": [
     {
-      src: STUDIO_ASSETS.digitalDesign.darkShowcaseMonitor,
-      alt: "Minimalist Dijital Tasarım ve Web Mimarisi",
+      src: STUDIO_ASSETS.creativeDirection.storyboard,
+      alt: "Kampanya Konsepti ve Storyboard Kurgusu",
     },
   ],
-  "sosyal-medya-yonetimi": [
+  "instagram-profil-kurgusu": [
     {
       src: STUDIO_ASSETS.socialManagement.strategyFlatlay,
-      alt: "Editoryal Sosyal Medya Planlaması ve Grid Kurgusu",
+      alt: "Instagram Profil Kurgusu ve Dijital İletişim Stratejisi",
     },
   ],
-  animasyon: [
+  "sosyal-medya-gorsel-tasarimi": [
     {
-      src: STUDIO_ASSETS.animationCgi.cgiPerfumeWaves,
-      alt: "CGI Mineral Dalgalar Üzerinde Ürün Sahneleme",
+      src: STUDIO_ASSETS.creativeDirection.conceptStaging,
+      alt: "Özgün Sosyal Medya Görsel Tasarımı",
+    },
+  ],
+  "illustrasyon-kapak-tasarimi": [
+    {
+      src: STUDIO_ASSETS.selectedWork.parisianConcierge,
+      alt: "Özel İllüstrasyon ve Editoryal Kapak Tasarımı",
+      contain: true,
     },
     {
       src: STUDIO_ASSETS.animationCgi.streetTrolley2D,
-      alt: "2D İllüstratif Hareket Sekansı",
-      contain: true,
-    },
-    {
-      src: STUDIO_ASSETS.animationCgi.cabrio2D,
-      alt: "2D Editoryal Animasyon Sahnesi",
+      alt: "El Çizimi Karakter ve Sahne İllüstrasyonu",
       contain: true,
     },
   ],
-  "stop-motion": [
+  "stop-motion-animasyon": [
     {
       src: STUDIO_ASSETS.stopMotion.behindScenesRig,
-      alt: "Stop Motion Kamera Rig Kurulumu ve Masaüstü Kadraj",
+      alt: "Stop Motion Kamera Rig Kurulumu ve Masaüstü Set",
     },
     {
       src: STUDIO_ASSETS.stopMotion.frameMotionStudy,
-      alt: "Kare Kare Fiziksel Animasyon Çekim Etüdü",
-    },
-  ],
-  "fotograf-video-produksiyonu": [
-    {
-      src: STUDIO_ASSETS.photoVideoProduction.cameraPhotographer,
-      alt: "Gerçek Kamera Stüdyo Çekimi ve Doğal Işık",
+      alt: "Kare Kare Fiziksel Stop Motion Çekimi",
     },
     {
-      src: STUDIO_ASSETS.photoVideoProduction.architecture,
-      alt: "Mimari Gün Işığı Fotoğrafçılığı",
-    },
-    {
-      src: STUDIO_ASSETS.photoVideoProduction.cinemaSet,
-      alt: "Sinematik Video Prodüksiyon Seti",
-    },
-    {
-      src: STUDIO_ASSETS.photoVideoProduction.cinemaFrame,
-      alt: "Video Prodüksiyon Editoryal Kare",
+      src: STUDIO_ASSETS.animationCgi.cabrio2D,
+      alt: "2D Hareketli Animasyon Sahnesi",
+      contain: true,
     },
   ],
   "yapay-zeka-gorsel-uretim": [
     {
       src: STUDIO_ASSETS.aiModels.emeraldWindowPortrait,
-      alt: "Yapay Zekâ Moda Portre — Pencere Işığı",
+      alt: "Yapay Zekâ Moda Portre — Sanat Yönetimi",
       contain: true,
     },
     {
@@ -139,7 +128,7 @@ const SERVICE_GALLERIES: Record<string, PlateMedia[]> = {
     },
     {
       src: STUDIO_ASSETS.aiModels.monochromeBoucleEditorial,
-      alt: "Yapay Zekâ Moda Lookbook — Buklet Palto",
+      alt: "Yapay Zekâ Moda Lookbook Çalışması",
       contain: true,
     },
     {
@@ -147,15 +136,58 @@ const SERVICE_GALLERIES: Record<string, PlateMedia[]> = {
       alt: "Yapay Zekâ Kampanya Portresi",
       contain: true,
     },
+  ],
+  "katalog-editoryal-tasarim": [
     {
-      src: STUDIO_ASSETS.aiModels.monochromeSeatedCoat,
-      alt: "Yapay Zekâ Editoryal Kare",
-      contain: true,
+      src: STUDIO_ASSETS.editorialDesign.hardcoverSpread,
+      alt: "Katalog, Marka Kitabı ve Editoryal Baskı Tasarımı",
     },
     {
-      src: STUDIO_ASSETS.aiModels.crimsonWideBeauty,
-      alt: "Yapay Zekâ Kampanya Profili",
+      src: STUDIO_ASSETS.editorialDesign.catalogueCoverTr,
+      alt: "EN EDITIONS Katalog 2026 Editoryal Tasarım",
       contain: true,
+    },
+  ],
+  "web-tasarimi-dijital-deneyim": [
+    {
+      src: STUDIO_ASSETS.digitalDesign.darkShowcaseMonitor,
+      alt: "Minimalist Web Tasarımı ve Dijital Deneyim",
+    },
+  ],
+  "yapay-zeka-cgi-icerik-aboneligi": [
+    {
+      src: STUDIO_ASSETS.animationCgi.cgiPerfumeWaves,
+      alt: "Aylık Yapay Zekâ ve CGI Ürün Görselleri",
+    },
+    {
+      src: STUDIO_ASSETS.aiSubscription.stonewareVessels,
+      alt: "Süreklilik Taşıyan CGI ve Ürün İçerik Aboneliği",
+    },
+  ],
+  "yapay-zeka-kampanya-filmi": [
+    {
+      src: STUDIO_ASSETS.aiCampaignFilm.showreelStill,
+      alt: "Yapay Zekâ Destekli Sinematik Kampanya Filmi",
+    },
+    {
+      src: STUDIO_ASSETS.photoVideoProduction.cinemaFrame,
+      alt: "Hibrit Kampanya Filmi Sahne Kurgusu",
+    },
+  ],
+  "kulturel-kod-trend-ongoru": [
+    {
+      src: STUDIO_ASSETS.culturalCodes.pearlRibbonSculpture,
+      alt: "Göstergebilim Temelli Kültürel Kod ve Sembol Analizi",
+    },
+  ],
+  "luks-gayrimenkul-otel-gorsellestirme": [
+    {
+      src: STUDIO_ASSETS.luxuryRealEstate.fairmontResidence,
+      alt: "Lüks Gayrimenkul ve Otel Lansman Görselleştirme",
+    },
+    {
+      src: STUDIO_ASSETS.photoVideoProduction.architecture,
+      alt: "Mekân Atmosferi ve Mimari Işık Etüdü",
     },
   ],
 };
@@ -292,7 +324,7 @@ export function CreativeWorldSection({
           </p>
         </div>
 
-        {/* All 10 Creative Disciplines in crisp 2-column broadsheet rhythm (zero dot bullets) */}
+        {/* All 14 Creative Disciplines in crisp 7x2 broadsheet rhythm (zero dot bullets) */}
         <div className="grid grid-cols-1 md:grid-cols-2 border-t border-[#15161B]/20">
           {t.creativeWorld.services.map((service, idx) => {
             const plates = SERVICE_GALLERIES[service.id] || [];
@@ -305,6 +337,8 @@ export function CreativeWorldSection({
                 onClick={() => onSelectService(service.id)}
                 className={`group cursor-pointer p-6 sm:p-8 border-b border-[#15161B]/20 transition-colors ${
                   idx % 2 === 1 ? "md:border-s md:border-[#15161B]/20" : ""
+                } ${
+                  service.featured ? "border-s-2 border-s-[#B81D2B]" : ""
                 } ${isSelected ? "bg-[#C2BBB0]" : "hover:bg-[#C6C0B4]"}`}
               >
                 <div className="flex items-start gap-5">
@@ -322,11 +356,18 @@ export function CreativeWorldSection({
 
                   <div className="flex-1 min-w-0 space-y-2">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono-code text-[10px] font-medium text-[#B81D2B]">
-                        {service.index}
-                      </span>
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span className="font-mono-code text-[10px] font-medium text-[#B81D2B] shrink-0">
+                          {service.index}
+                        </span>
+                        {service.featured && (
+                          <span className="text-[9px] tracking-[0.16em] uppercase font-medium text-[#B81D2B] truncate">
+                            {service.editionColumn}
+                          </span>
+                        )}
+                      </div>
                       <span
-                        className={`text-[9px] tracking-[0.2em] uppercase px-2 py-0.5 ${
+                        className={`text-[9px] tracking-[0.2em] uppercase px-2 py-0.5 shrink-0 ${
                           isSelected
                             ? "bg-[#15161B] text-[#F2EFE9]"
                             : "text-[#15161B]/60 group-hover:text-[#15161B]"

@@ -68,6 +68,7 @@ export interface StudioTranslations {
   }[];
   nav: {
     creativeWorld: string;
+    workshop: string;
     selectedWork: string;
     socialArchive: string;
     liveProjects: string;
@@ -87,6 +88,27 @@ export interface StudioTranslations {
     kicker: string;
     lead: string;
     body: string;
+    paragraphs: string[];
+  };
+  manifestoMedia: {
+    sectionKicker: string;
+    catalogueLabel: string;
+    showreelLabel: string;
+    trEdition: string;
+    enEdition: string;
+    openCatalogueAria: string;
+    openShowreelAria: string;
+    openNewTab: string;
+    downloadPdf: string;
+    close: string;
+    pageLabel: string;
+    loadingPdf: string;
+    pdfFallbackNote: string;
+    playVideo: string;
+    pauseVideo: string;
+    muteVideo: string;
+    unmuteVideo: string;
+    fullscreenVideo: string;
   };
   creativeWorld: {
     kicker: string;
@@ -101,9 +123,23 @@ export interface StudioTranslations {
       index: string;
       title: string;
       editionColumn: string;
+      featured?: boolean;
       summary: string;
       detailText: string;
       tags: string[];
+    }[];
+  };
+  workshopResearch: {
+    kicker: string;
+    title: string;
+    lead: string;
+    body: string;
+    ctaLabel: string;
+    whatsappMessage: string;
+    pillars: {
+      index: string;
+      title: string;
+      description: string;
     }[];
   };
   selectedWork: {

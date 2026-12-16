@@ -8,7 +8,9 @@ import { trackEvent } from "./utils/analytics";
 import { jazzAudio } from "./utils/jazzAudio";
 import { TopBar } from "./components/TopBar";
 import { HeroAndManifesto } from "./components/HeroAndManifesto";
+import { ManifestoMediaStrip } from "./components/ManifestoMediaStrip";
 import { CreativeWorldSection } from "./components/CreativeWorldSection";
+import { WorkshopResearchSection } from "./components/WorkshopResearchSection";
 import { SelectedWorkSection } from "./components/SelectedWorkSection";
 import { SignaturePhoneGallery } from "./components/SignaturePhoneGallery";
 import { OurWorkSection } from "./components/OurWorkSection";
@@ -64,7 +66,9 @@ export default function App() {
   const [selectedPackageNote, setSelectedPackageNote] = useState<string | null>(
     null
   );
-  const [activeServiceId, setActiveServiceId] = useState<string>("yaratici-yonetim");
+  const [activeServiceId, setActiveServiceId] = useState<string>(
+    "marka-kimligi-gorsel-sistem"
+  );
 
   const locale = route.locale;
   const t = TRANSLATIONS[locale];
@@ -300,6 +304,16 @@ export default function App() {
     return (
       <main className="flex-1">
         <HeroAndManifesto t={t} />
+        <ManifestoMediaStrip
+          t={t}
+          locale={locale}
+          onPauseAmbientSound={() => {
+            if (soundOn) {
+              jazzAudio.stop();
+              setSoundOn(false);
+            }
+          }}
+        />
         <CreativeWorldSection
           t={t}
           locale={locale}
@@ -309,6 +323,10 @@ export default function App() {
             handleSelectPackageForContact(discipline)
           }
           onNavigate={navigateToPath}
+        />
+        <WorkshopResearchSection
+          t={t}
+          onInquire={(topic) => handleSelectPackageForContact(topic)}
         />
         <SelectedWorkSection
           t={t}

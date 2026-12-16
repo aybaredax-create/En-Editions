@@ -66,7 +66,7 @@ export function HeroAndManifesto({ t }: HeroAndManifestoProps) {
         </div>
       </div>
 
-      {/* MANİFESTO — Preserved editorial statement in secondary midnight dark tone (#1D1C2A) */}
+      {/* MANİFESTO — Multidisciplinary Thought, Strategic Art Direction & Research Positioning */}
       <div
         id="manifesto"
         className="border-t border-white/10 bg-[#1D1C2A] text-[#F2EFE9]"
@@ -75,23 +75,34 @@ export function HeroAndManifesto({ t }: HeroAndManifestoProps) {
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
+            viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.6 }}
             className="grid lg:grid-cols-12 gap-8 lg:gap-14 items-start"
           >
-            <div className="lg:col-span-4">
+            <div className="lg:col-span-4 space-y-3">
               <h2 className="text-[11px] tracking-[0.34em] uppercase text-[#B81D2B] font-semibold">
                 {t.manifesto.kicker}
               </h2>
+              <p className="text-xs tracking-[0.18em] uppercase text-[#C4B3D6]/65 font-normal">
+                {t.hero.studioTagline}
+              </p>
             </div>
 
-            <div className="lg:col-span-8 space-y-6">
-              <p className="font-editorial text-2xl sm:text-4xl leading-[1.24] text-[#FAF6EE]">
+            <div className="lg:col-span-8 space-y-8">
+              <p className="font-editorial text-2xl sm:text-4xl leading-[1.24] text-[#FAF6EE] [text-wrap:pretty]">
                 {t.manifesto.lead}
               </p>
-              <p className="text-sm sm:text-base leading-relaxed text-[#E3DFEC]/80 max-w-2xl">
-                {t.manifesto.body}
-              </p>
+
+              <div className="grid sm:grid-cols-1 gap-5 border-t border-white/10 pt-7">
+                {t.manifesto.paragraphs.map((para, idx) => (
+                  <p
+                    key={idx}
+                    className="text-sm sm:text-base leading-[1.78] text-[#E3DFEC]/82 max-w-3xl"
+                  >
+                    {para}
+                  </p>
+                ))}
+              </div>
             </div>
           </motion.div>
         </div>

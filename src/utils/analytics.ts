@@ -21,7 +21,9 @@ export type AnalyticsEventName =
   | "insight_read"
   | "work_case_view"
   | "market_page_view"
-  | "directory_navigation";
+  | "directory_navigation"
+  | "catalogue_open"
+  | "showreel_open";
 
 export function trackEvent(
   eventName: AnalyticsEventName,

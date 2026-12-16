@@ -51,6 +51,7 @@ export function TopBar({
   const homeUrl = buildLocalizedRoute(locale);
   const sectionLinks = [
     { hash: "#creative-world", label: t.nav.creativeWorld },
+    { hash: "#workshop-research", label: t.nav.workshop },
     { hash: "#selected-work", label: t.nav.selectedWork },
     { hash: "#social-archive", label: t.nav.socialArchive },
     { hash: "#websites", label: t.nav.liveProjects },
