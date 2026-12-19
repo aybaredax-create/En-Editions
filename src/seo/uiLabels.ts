@@ -84,18 +84,18 @@ export const SEO_UI_COPY: Record<Locale, SeoUiCopy> = {
     languageBannerTitle: "Bu sayfayı kendi dilinizde görüntülemek ister misiniz?",
     languageBannerSwitch: "Dile Geç",
     languageBannerDismiss: "Mevcut Dilde Kal",
-    servicesHubTitle: "Specialized 360° Creative Services",
+    servicesHubTitle: "360° Yaratıcı Hizmetler ve Uzmanlık Alanları",
     servicesHubSubtitle:
-      "Moda, güzellik, lüks yaşam ve yaratıcı markalar için strateji, sanat yönetimi, dijital tasarım, animasyon ve prodüksiyon çözümlerimizin her biri için ayrıntılı kapsam sayfaları.",
+      "Reklam kampanyaları, yaratıcı yönetim, marka kimliği, görsel sistem tasarımı, illüstrasyon, animasyon, stop motion, dijital prodüksiyon ve yaratıcı araştırma.",
     insightsHubTitle: "Editorial Journal — Marka, Sanat Yönetimi ve Prodüksiyon",
     insightsHubSubtitle:
-      "Markalaşma, sosyal medya görsel dili, lüks iletişim, stop motion zanaatı ve yaratıcı endüstri analizlerimiz.",
+      "Markalaşma, görsel iletişim, stop motion ve yaratıcı endüstri üzerine kısa editoryal notlar.",
     workHubTitle: "Seçili Vaka Çalışmaları ve Görsel Etütler",
     workHubSubtitle:
-      "EN EDITIONS yaratıcı yönetimi altında kurgulanan moda, otelcilik, parfümeri ve fiziksel stop motion prodüksiyonlarının arka planı.",
+      "Moda, otelcilik, parfümeri ve fiziksel stop motion prodüksiyonlarından seçili çalışmalar.",
     marketsHubTitle: "Uluslararası Pazarlar ve Küresel İş Birliği",
     marketsHubSubtitle:
-      "İstanbul merkezli bağımsız yaratıcı stüdyo yapımızla Londra, New York, Milano, Paris, Dubai ve Avrupa markalarıyla sınır ötesi ortaklık modeli.",
+      "İstanbul merkezli bağımsız yaratıcı şirket yapımızla uluslararası markalarla sınır ötesi ortaklık modeli.",
     readArticle: "Yazıyı Oku",
     exploreService: "Kapsamı İncele",
     exploreCase: "Vakayı İncele",
@@ -136,18 +136,18 @@ export const SEO_UI_COPY: Record<Locale, SeoUiCopy> = {
     languageBannerTitle: "Would you prefer viewing EN EDITIONS in your language?",
     languageBannerSwitch: "Switch Language",
     languageBannerDismiss: "Stay Here",
-    servicesHubTitle: "Specialized 360° Creative Services",
+    servicesHubTitle: "360° Creative Services & Disciplines",
     servicesHubSubtitle:
-      "Deep-dive service pages covering brand strategy, luxury social media direction, visual identity, animation, tabletop stop motion, web engineering, and AI visual production.",
-    insightsHubTitle: "Editorial Journal — Creative Direction, Luxury & Craft",
+      "Advertising, creative direction, brand identity, visual system design, illustration, animation, stop motion, digital production, workshops, and creative research.",
+    insightsHubTitle: "Editorial Journal — Creative Direction, Design & Production",
     insightsHubSubtitle:
-      "In-depth essays on building enduring fashion, beauty, hospitality, and lifestyle brands globally.",
-    workHubTitle: "Portfolio Case Studies & Visual Craft",
+      "Concise essays on visual communication, brand architecture, stop motion craft, and creative production.",
+    workHubTitle: "Selected Case Studies & Visual Craft",
     workHubSubtitle:
-      "Selected studies in seasonal fashion direction, hospitality illustration, fragrance staging, and tabletop stop motion.",
-    marketsHubTitle: "Global Markets & International Studio Partnerships",
+      "Editorial fashion direction, hospitality illustration, fragrance staging, and tabletop stop motion.",
+    marketsHubTitle: "Global Markets & International Partnerships",
     marketsHubSubtitle:
-      "How EN EDITIONS partners across Istanbul, London, New York, Milan, Paris, Dubai, and Europe seamlessly without local overhead.",
+      "Seamless international collaboration from Istanbul across Europe, the UK, North America, and the Gulf.",
     readArticle: "Read Article",
     exploreService: "Explore Service",
     exploreCase: "View Case Study",

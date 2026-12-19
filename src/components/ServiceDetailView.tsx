@@ -80,7 +80,13 @@ export function ServiceDetailView({
                       <SafeImage
                         src={item.previewImage}
                         alt={item.title[locale]}
-                        className="w-full h-full object-cover"
+                        className={`w-full h-full ${
+                          item.previewImage.includes("DF4CCF4A") ||
+                          item.previewImage.includes("62CD9E23") ||
+                          item.previewImage.includes("51C36CF1")
+                            ? "object-contain bg-[#181722]"
+                            : "object-cover"
+                        }`}
                       />
                     </div>
                     <div className="flex items-center justify-between text-[10px] tracking-[0.22em] uppercase">
@@ -218,11 +224,26 @@ export function ServiceDetailView({
           </div>
 
           <div className="lg:col-span-5">
-            <div className="aspect-[4/5] bg-[#10101A] border border-white/12 overflow-hidden">
+            <div
+              className={`${
+                service.previewImage.includes("DF4CCF4A") ||
+                service.previewImage.includes("62CD9E23") ||
+                service.previewImage.includes("46F7A683")
+                  ? "aspect-square"
+                  : service.previewImage.includes("51C36CF1")
+                  ? "aspect-[1265/860]"
+                  : "aspect-[4/5]"
+              } bg-[#10101A] border border-white/12 overflow-hidden`}
+            >
               <SafeImage
                 src={service.previewImage}
                 alt={service.h1[locale]}
-                className="w-full h-full object-cover"
+                className={`w-full h-full ${
+                  service.previewImage.includes("DF4CCF4A") ||
+                  service.previewImage.includes("62CD9E23")
+                    ? "object-contain bg-[#1A1925]"
+                    : "object-cover object-center"
+                }`}
               />
             </div>
           </div>

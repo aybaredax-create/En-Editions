@@ -13,8 +13,10 @@ export function buildWhatsAppUrl(message: string): string {
  * Every editorial image slot maps to distinct, authentic assets with zero duplication:
  * - Hero centerpiece uses the isolated Frosted Glass & Travertine sculpture (cubes/pedestals removed).
  * - ENI Studio Assistant displays her bespoke blonde pixel-art character avatar.
- * - Görsel Kimlik showcases the surrealist frosted-glass & travertine 3D artwork.
- * - Marka Stratejisi showcases the minimalist smoked-glass prism & basalt equilibrium piece.
+ * - Marka Kimliği uses the uploaded Brand Identity Guidelines spread (DF4CCF4A).
+ * - Görsel Sistem Tasarımı uses the uploaded Modular Visual System book spread (62CD9E23).
+ * - Workshop uses the uploaded Studio Workshop collaboration photo (46F7A683).
+ * - Yaratıcı Araştırma uses the uploaded Editorial Research flatlay photo (51C36CF1).
  * - Stop Motion replaces Stone/Vessel across both Selected Work and Disciplines.
  */
 export const STUDIO_ASSETS = {
@@ -40,14 +42,14 @@ export const STUDIO_ASSETS = {
     moodboard: "/src/assets/images/art_direction_moodboard_1796815035412.jpg",
   },
 
-  // 03 Marka Stratejisi (Dedicated Frosted Glass Prism & Basalt Equilibrium)
-  brandStrategy: {
-    prismEquilibrium: "/src/assets/images/brand_strategy_glass_equilibrium_1796821102397.jpg",
+  // 03 Görsel Sistem Tasarımı (Original Modular Visual System spread — 1024x1024)
+  visualSystem: {
+    modularSpread: "/assets/aistudio/62CD9E23-2E08-4315-8808-918749C5050D_0996d6c3.jpeg",
   },
 
-  // 04 Görsel Kimlik (Dedicated Surrealist Frosted Glass & Travertine 3D Sculpture)
+  // 04 Marka Kimliği (Original Brand Identity Guidelines spread — 1024x1024)
   brandIdentity: {
-    frostedSculpture: "/src/assets/images/brand_identity_frosted_sculpture_1796821102465.jpg",
+    guidelinesSpread: "/assets/aistudio/DF4CCF4A-8305-40E7-811C-A1CE52311AA1_4e0dbd2c.jpeg",
   },
 
   // 05 Dijital Tasarım
@@ -110,10 +112,10 @@ export const STUDIO_ASSETS = {
     fairmontResidence: "/assets/aistudio/IMG_7329_98c1ecbd.jpeg",
   },
 
-  // Workshop & Yaratıcı Araştırma
+  // Workshop & Yaratıcı Araştırma (Original uploaded studio workshop & research flatlay photos)
   workshopResearch: {
-    experimentalSet: "/src/assets/images/hero_sculpture_noscale_1796815031993.jpg",
-    surrealTabletop: "/src/assets/images/hero_surreal_stopmotion_1796747992997.jpg",
+    workshopStudio: "/assets/aistudio/46F7A683-4122-4FC1-BEF2-E1E32F824590_bccd840d.jpeg",
+    creativeResearchFlatlay: "/assets/aistudio/51C36CF1-1BBE-46A3-9390-3145B5D951D5_7b77227e.jpeg",
     tactileProcess: "/src/assets/images/stopmotion_tabletop_set_1796817003992.jpg",
     pearlSymbol: "/src/assets/images/brand_identity_pearl_sculpture_1796819106517.jpg",
   },

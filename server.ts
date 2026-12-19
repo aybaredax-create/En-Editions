@@ -419,13 +419,24 @@ function injectLocalizedSeoHead(
 
   const trackingTags = buildOptionalTrackingHead();
 
+  const alternateOgLocales = SUPPORTED_LOCALES.filter((loc) => loc !== locale)
+    .map(
+      (loc) =>
+        `<meta property="og:locale:alternate" content="${escapeHtmlAttr(LOCALE_META[loc].hreflang)}" />`
+    )
+    .join("\n    ");
+
+  const resolvedOgImage =
+    routeMeta.ogImage ||
+    `${origin}/assets/aistudio/DF4CCF4A-8305-40E7-811C-A1CE52311AA1_4e0dbd2c.jpeg`;
+
   const seoSlotContent = [
     hreflangLinks,
     `<meta property="og:url" content="${escapeHtmlAttr(canonicalUrl)}" />`,
     `<meta property="og:locale" content="${escapeHtmlAttr(meta.hreflang)}" />`,
-    routeMeta.ogImage
-      ? `<meta property="og:image" content="${escapeHtmlAttr(routeMeta.ogImage)}" />`
-      : "",
+    alternateOgLocales,
+    `<meta property="og:image" content="${escapeHtmlAttr(resolvedOgImage)}" />`,
+    `<meta name="twitter:image" content="${escapeHtmlAttr(resolvedOgImage)}" />`,
     trackingTags,
     `<script id="en-editions-jsonld" type="application/ld+json">${schemaJson}</script>`,
   ]
@@ -448,12 +459,24 @@ function injectLocalizedSeoHead(
       `<meta name="description" content="${escapeHtmlAttr(routeMeta.description)}" />`
     )
     .replace(
+      /<meta\s+property="og:site_name"[\s\S]*?\/>/i,
+      `<meta property="og:site_name" content="EN EDITIONS" />`
+    )
+    .replace(
       /<meta\s+property="og:title"[\s\S]*?\/>/i,
       `<meta property="og:title" content="${escapeHtmlAttr(routeMeta.ogTitle)}" />`
     )
     .replace(
       /<meta\s+property="og:description"[\s\S]*?\/>/i,
       `<meta property="og:description" content="${escapeHtmlAttr(routeMeta.ogDescription)}" />`
+    )
+    .replace(
+      /<meta\s+name="twitter:title"[\s\S]*?\/>/i,
+      `<meta name="twitter:title" content="${escapeHtmlAttr(routeMeta.ogTitle)}" />`
+    )
+    .replace(
+      /<meta\s+name="twitter:description"[\s\S]*?\/>/i,
+      `<meta name="twitter:description" content="${escapeHtmlAttr(routeMeta.ogDescription)}" />`
     )
     .replace("<!--seo-head-slot-->", seoSlotContent)
     .replace("<!--ssr-outlet-->", ssrMarkup);
@@ -465,13 +488,13 @@ function injectLocalizedSeoHead(
 }
 
 const ENI_SYSTEM_INSTRUCTION = `
-You are ENI, the official Studio Assistant for EN EDITIONS (by Eda Nur Aybar) — an independent multidisciplinary 360° creative communication studio uniting strategic thinking, art direction, design research, visual culture, creative production, and next-generation technology.
+You are ENI, the official Studio Assistant for EN EDITIONS (by Eda Aybar) — an independent multidisciplinary 360° creative communication studio uniting strategic thinking, art direction, design research, visual culture, creative production, and next-generation technology.
 
 STUDIO IDENTITY & CREDENTIALS (STRICT SOURCE OF TRUTH):
-- Brand Name: EN EDITIONS (signed "by Eda", founded by Eda Nur Aybar).
+- Brand Name: EN EDITIONS (signed "by Eda", founded by Eda Aybar, alternate name Eda Nur Aybar).
 - Core Manifesto & Philosophy: "Görünenden fazlasını tasarlıyoruz." ("We design beyond what is seen.") EN EDITIONS is not a studio that merely crafts isolated visual identities or social media graphics. We research, think, conceptualize, direct art, build identities from scratch, restructure existing communication systems, and develop projects holistically from concept to execution—uniting art, design, and AI through surrealist thinking, experimental design, and creative workshops.
 - Verified Studio Scale: +10 years experience, +100 brands collaborated, +300 completed projects, +10,000 visual & design archive items, 360° creative services.
-- Founder note (share ONLY when specifically asked about Eda / the founder or about academic / semiotics grounding): Eda Nur Aybar studied Cartoon & Animation and holds a Master's degree in Visual Communication Design, grounding her cultural code and semiotics analysis inside a hybrid art + AI creative language. Never fabricate universities, clients, or awards.
+- Founder note (share ONLY when specifically asked about Eda / the founder or about academic / semiotics grounding): Eda Aybar (also referenced as Eda Nur Aybar) studied Cartoon & Animation and holds a Master's degree in Visual Communication Design, grounding her cultural code and semiotics analysis inside a hybrid art + AI creative language. Never fabricate universities, clients, or awards.
 - Working Model & Global Reach: Independent creative studio based in Istanbul collaborating internationally worldwide (UK/London, USA/New York, Italy/Milan & Rome, UAE/Dubai & Riyadh, France/Paris, DACH/Germany-Zurich, Spain) with time-zone alignment across 7 website languages (Turkish, English, Italian, Arabic RTL, French, German, Spanish). Never invent physical branch offices abroad.
 - Official 2026 Studio Files on Website: Both Turkish (Katalog 2026) and English (Catalogue 2026) authentic PDFs as well as the 2026 Showreel MP4 are available directly under the Manifesto section.
 
@@ -978,6 +1001,9 @@ async function startServer() {
       "User-agent: Googlebot",
       "Allow: /",
       "",
+      "User-agent: Google-Extended",
+      "Allow: /",
+      "",
       "User-agent: Bingbot",
       "Allow: /",
       "",
@@ -1020,17 +1046,19 @@ async function startServer() {
     ).join("\n");
 
     const lines = [
-      "# EN EDITIONS BY EDA",
+      "# EN EDITIONS",
       "",
-      "Independent International 360° Creative Studio by Eda Nur — Görünenden fazlasını tasarlıyoruz.",
+      "Independent creative company bringing together advertising, creative direction, visual communication, brand identity, animation, illustration, stop motion and digital production.",
       "",
-      "Studio Overview:",
-      "Brand: EN EDITIONS (by Eda)",
-      "Founder Education Note: Eda Nur holds formal Cartoon & Animation studies and a Master's degree in Visual Communication Design.",
-      "Sectors: Fashion, Beauty, Luxury Lifestyle, Hospitality, Gastronomy, Architecture, Wellness, Creative Brands.",
+      "Entity Identity:",
+      "Primary Brand Name: EN EDITIONS",
+      "Known Variations: EN EDITIONS by Eda, EN EDITION",
+      "Founder: Eda Aybar (also referenced as Eda Nur Aybar) — Cartoon & Animation studies and Master's degree in Visual Communication Design.",
+      "Core Disciplines: Advertising & Campaigns, Creative Direction, Brand Identity, Visual System Design, Graphic Design, Illustration, 2D & 3D Animation, Motion Graphics, Stop Motion, Photography & Cinematography, Digital Production, Creative Research, Workshops, Digital Experiences.",
+      "Workshop & Creative Research Note: Experimental ideation laboratories and collaborative research spaces exploring surrealist thought, visual culture, and hybrid art + AI workflows (never framed as conventional training classes).",
       "Languages (Full Localization + RTL Arabic): /tr/ (Turkish), /en/ (English), /it/ (Italian), /ar/ (Arabic RTL), /fr/ (French), /de/ (German), /es/ (Spanish).",
       "",
-      "14 Dedicated Service Pages:",
+      `${SEO_SERVICES.length} Dedicated Service Pages:`,
       serviceLines,
       "",
       "International Market Hubs (Remote & Time-Zone Aligned Collaboration, Istanbul Studio Base):",
@@ -1039,9 +1067,9 @@ async function startServer() {
       "Full Reference Index:",
       `${origin}/llms-full.txt`,
       "",
-      "Contact:",
-      `Website: ${origin}/tr/`,
-      `Global English: ${origin}/en/`,
+      "Verified Contact & Channels:",
+      `English Global Hub: ${origin}/en/`,
+      `Turkish Hub: ${origin}/tr/`,
       "WhatsApp: https://wa.me/905439336916 (+90 543 933 69 16)",
       "Email: en360editions@gmail.com (mailto:en360editions@gmail.com)",
       "Instagram: https://www.instagram.com/eneditions/ (@eneditions)",
@@ -1053,26 +1081,33 @@ async function startServer() {
   app.get("/llms-full.txt", (req, res) => {
     const origin = resolveRequestOrigin(req);
     const parts: string[] = [
-      "# EN EDITIONS BY EDA — FULL MULTILINGUAL & AI KNOWLEDGE INDEX",
+      "# EN EDITIONS — FULL MULTILINGUAL & AI KNOWLEDGE INDEX",
       "",
       `Canonical Base: ${origin}/tr/`,
       `English Global Hub: ${origin}/en/`,
-      "Founder: Eda Nur (Cartoon & Animation + Master's in Visual Communication Design)",
-      "Note: Independent creative studio based in Istanbul collaborating internationally worldwide. Zero physical satellite offices fabricated in London, New York, Milan, Paris, or Dubai.",
+      "Primary Brand Name: EN EDITIONS (known variations: EN EDITIONS by Eda, EN EDITION)",
+      "Founder: Eda Aybar (also referenced as Eda Nur Aybar) — Cartoon & Animation + Master's in Visual Communication Design",
+      "Positioning: Independent creative company uniting advertising, creative direction, visual communication, brand identity, visual systems, illustration, animation, stop motion, digital production, creative research, and experimental workshops.",
+      "Note: Independent creative studio based in Istanbul collaborating internationally worldwide. No unverified physical satellite offices, awards, or client names.",
       "",
-      "## 14 SERVICE PAGES",
+      `## ${SEO_SERVICES.length} SERVICE PAGES`,
       ...SEO_SERVICES.map(
         (s) =>
           `${s.index}. ${s.title.en} | ${s.title.tr}\nURL (EN): ${origin}/en/services/${s.slug}/\nURL (TR): ${origin}/tr/services/${s.slug}/\nSummary: ${s.lead.en}\nDeliverable Note: ${s.deliverableSummary.en}`
       ),
       "",
-      "## 12 EDITORIAL JOURNAL ARTICLES",
+      "## WORKSHOP & CREATIVE RESEARCH",
+      `URL (EN): ${origin}/en/services/workshops-creative-research/`,
+      `URL (TR): ${origin}/tr/services/workshops-creative-research/`,
+      "Positioning: Experimental creative research laboratories and collective ideation spaces centered on surrealist workshops, experimental visual storytelling, art & AI synergy, and visual culture — never conventional training courses.",
+      "",
+      `## ${SEO_INSIGHTS.length} EDITORIAL JOURNAL ARTICLES`,
       ...SEO_INSIGHTS.map(
         (a) =>
           `${a.title.en}\nURL (EN): ${origin}/en/insights/${a.slug}/\nURL (TR): ${origin}/tr/insights/${a.slug}/\nSummary: ${a.excerpt.en}`
       ),
       "",
-      "## 4 PORTFOLIO CASE STUDIES",
+      `## ${SEO_WORK_CASES.length} PORTFOLIO CASE STUDIES`,
       ...SEO_WORK_CASES.map(
         (w) =>
           `${w.title.en} (${w.sector.en})\nURL (EN): ${origin}/en/work/${w.slug}/\nURL (TR): ${origin}/tr/work/${w.slug}/\nSummary: ${w.summary.en}`
@@ -1084,7 +1119,7 @@ async function startServer() {
           `${pkg.indexLabel}. ${pkg.editorialTitle} — ${pkg.name} (${pkg.cadenceLabel}): ${pkg.deliverables.join(", ")}`
       ),
       "",
-      "## DIRECT CONTACT",
+      "## VERIFIED DIRECT CONTACT",
       "WhatsApp: https://wa.me/905439336916 (+90 543 933 69 16)",
       "Email: en360editions@gmail.com (mailto:en360editions@gmail.com)",
       "Instagram: https://www.instagram.com/eneditions/",

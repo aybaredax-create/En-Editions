@@ -1,19 +1,36 @@
 import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { STUDIO_ASSETS, buildWhatsAppUrl } from "../data/studioData";
-import type { StudioTranslations } from "../i18n";
+import type { Locale, StudioTranslations } from "../i18n";
+import { buildLocalizedRoute } from "../seo/routes";
 import { SafeImage } from "./SafeImage";
 
 interface WorkshopResearchSectionProps {
   t: StudioTranslations;
+  locale: Locale;
   onInquire: (summary: string) => void;
+  onNavigate?: (path: string) => void;
 }
+
+const IMAGE_CAPTIONS: Record<Locale, { workshop: string; research: string; explore: string }> = {
+  tr: { workshop: "Workshop", research: "Yaratıcı Araştırma", explore: "Detaylı İncele" },
+  en: { workshop: "Workshop", research: "Creative Research", explore: "Explore Practice" },
+  it: { workshop: "Workshop", research: "Ricerca Creativa", explore: "Esplora" },
+  ar: { workshop: "ورشة العمل", research: "البحث الإبداعي", explore: "التفاصيل" },
+  fr: { workshop: "Workshop", research: "Recherche Créative", explore: "Découvrir" },
+  de: { workshop: "Workshop", research: "Kreative Forschung", explore: "Entdecken" },
+  es: { workshop: "Workshop", research: "Investigación Creativa", explore: "Explorar" },
+};
 
 export function WorkshopResearchSection({
   t,
+  locale,
   onInquire,
+  onNavigate,
 }: WorkshopResearchSectionProps) {
   const { workshopResearch } = t;
+  const captions = IMAGE_CAPTIONS[locale];
+  const serviceHref = buildLocalizedRoute(locale, "services/workshops-creative-research/");
 
   return (
     <section
@@ -48,7 +65,7 @@ export function WorkshopResearchSection({
           </div>
         </motion.div>
 
-        {/* Laboratory Pillars (4 Numbered Columns) + Visual Study Plates */}
+        {/* Laboratory Pillars (4 Numbered Columns) + Original Visual Plates (Uncropped True Ratios) */}
         <div className="mt-12 grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <div className="lg:col-span-7 grid sm:grid-cols-2 gap-px bg-white/10 border border-white/10">
             {workshopResearch.pillars.map((pillar) => (
@@ -72,21 +89,32 @@ export function WorkshopResearchSection({
           </div>
 
           <div className="lg:col-span-5 space-y-6">
-            <div className="grid grid-cols-2 gap-4">
-              <div className="aspect-[4/5] overflow-hidden bg-[#10101A] border border-white/12">
-                <SafeImage
-                  src={STUDIO_ASSETS.workshopResearch.experimentalSet}
-                  alt={workshopResearch.pillars[0]?.title || workshopResearch.title}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div className="aspect-[4/5] overflow-hidden bg-[#10101A] border border-white/12 mt-6 sm:mt-8">
-                <SafeImage
-                  src={STUDIO_ASSETS.workshopResearch.surrealTabletop}
-                  alt={workshopResearch.pillars[1]?.title || workshopResearch.title}
-                  className="w-full h-full object-cover"
-                />
-              </div>
+            <div className="grid grid-cols-1 gap-5">
+              <figure className="space-y-2">
+                <div className="aspect-square overflow-hidden bg-[#10101A] border border-white/12">
+                  <SafeImage
+                    src={STUDIO_ASSETS.workshopResearch.workshopStudio}
+                    alt={`${captions.workshop} — EN EDITIONS`}
+                    className="w-full h-full object-cover object-center"
+                  />
+                </div>
+                <figcaption className="flex items-center justify-between text-[10px] tracking-[0.2em] uppercase text-[#C4B3D6]/80">
+                  <span>01 / {captions.workshop}</span>
+                </figcaption>
+              </figure>
+
+              <figure className="space-y-2">
+                <div className="aspect-[1265/860] overflow-hidden bg-[#10101A] border border-white/12">
+                  <SafeImage
+                    src={STUDIO_ASSETS.workshopResearch.creativeResearchFlatlay}
+                    alt={`${captions.research} — EN EDITIONS`}
+                    className="w-full h-full object-cover object-center"
+                  />
+                </div>
+                <figcaption className="flex items-center justify-between text-[10px] tracking-[0.2em] uppercase text-[#C4B3D6]/80">
+                  <span>02 / {captions.research}</span>
+                </figcaption>
+              </figure>
             </div>
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -98,6 +126,20 @@ export function WorkshopResearchSection({
                 <span>{workshopResearch.ctaLabel}</span>
                 <ArrowUpRight className="w-3.5 h-3.5 rtl:-scale-x-100" />
               </button>
+
+              {onNavigate && (
+                <a
+                  href={serviceHref}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(serviceHref);
+                  }}
+                  className="inline-flex items-center gap-1.5 px-4 py-3 border border-white/20 text-[10px] sm:text-[11px] tracking-[0.18em] uppercase text-[#FAF6EE]/85 hover:border-[#C4B3D6] hover:text-white transition-colors"
+                >
+                  <span>{captions.explore}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 rtl:-scale-x-100" />
+                </a>
+              )}
 
               <a
                 href={buildWhatsAppUrl(workshopResearch.whatsappMessage)}

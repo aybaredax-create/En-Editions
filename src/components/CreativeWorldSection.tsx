@@ -13,7 +13,7 @@ const DISCIPLINE_TO_SERVICE_SLUG: Record<string, string> = {
   "kampanya-konsepti-produksiyon": "advertising-campaigns",
   "instagram-profil-kurgusu": "social-media-management",
   "sosyal-medya-gorsel-tasarimi": "social-media-design",
-  "illustrasyon-kapak-tasarimi": "creative-direction",
+  "illustrasyon-kapak-tasarimi": "illustration-cover-design",
   "stop-motion-animasyon": "stop-motion-production",
   "yapay-zeka-gorsel-uretim": "ai-visual-production",
   "katalog-editoryal-tasarim": "catalogue-editorial-design",
@@ -37,18 +37,23 @@ interface PlateMedia {
   src: string;
   alt: string;
   contain?: boolean;
+  aspectClass?: string;
 }
 
 // 1-to-1 curated editorial plates across all 14 disciplines matching the 2026 Catalogue
 const SERVICE_GALLERIES: Record<string, PlateMedia[]> = {
   "marka-kimligi-gorsel-sistem": [
     {
-      src: STUDIO_ASSETS.brandIdentity.frostedSculpture,
-      alt: "Marka Kimliği ve Heykelsi Görsel Sistem",
+      src: STUDIO_ASSETS.brandIdentity.guidelinesSpread,
+      alt: "Marka Kimliği — EN EDITIONS Brand Identity Guidelines & Typography System",
+      contain: true,
+      aspectClass: "aspect-square",
     },
     {
-      src: STUDIO_ASSETS.brandStrategy.prismEquilibrium,
-      alt: "Logo, Monogram ve Görsel Sistem Yapılandırması",
+      src: STUDIO_ASSETS.visualSystem.modularSpread,
+      alt: "Görsel Sistem Tasarımı — Modular Grid & Editorial Visual System",
+      contain: true,
+      aspectClass: "aspect-square",
     },
   ],
   "sanat-yonetimi-yaratici-yonlendirme": [
@@ -261,14 +266,18 @@ function HorizontalDragTrack({ items }: { items: PlateMedia[] }) {
         {items.map((plate, i) => (
           <figure
             key={`${plate.src}-${i}`}
-            className="shrink-0 snap-start w-[260px] sm:w-[310px] space-y-2.5"
+            className="shrink-0 snap-start w-[260px] sm:w-[340px] space-y-2.5"
           >
-            <div className="relative aspect-[4/5] w-full bg-[#BDB7AA] overflow-hidden border border-[#15161B]/15">
+            <div
+              className={`relative ${
+                plate.aspectClass || "aspect-[4/5]"
+              } w-full bg-[#BDB7AA] overflow-hidden border border-[#15161B]/15`}
+            >
               <SafeImage
                 src={plate.src}
                 alt={plate.alt}
                 className={`w-full h-full pointer-events-none ${
-                  plate.contain ? "object-contain p-1.5" : "object-cover"
+                  plate.contain ? "object-contain" : "object-cover"
                 }`}
               />
             </div>
@@ -343,12 +352,16 @@ export function CreativeWorldSection({
               >
                 <div className="flex items-start gap-5">
                   {cover && (
-                    <div className="relative w-22 sm:w-28 aspect-[4/5] shrink-0 overflow-hidden bg-[#B5AFA2] border border-[#15161B]/15">
+                    <div
+                      className={`relative w-24 sm:w-28 ${
+                        cover.aspectClass || "aspect-[4/5]"
+                      } shrink-0 overflow-hidden bg-[#B5AFA2] border border-[#15161B]/15`}
+                    >
                       <SafeImage
                         src={cover.src}
                         alt={cover.alt}
                         className={`w-full h-full transition-transform duration-500 group-hover:scale-[1.03] ${
-                          cover.contain ? "object-contain p-1" : "object-cover"
+                          cover.contain ? "object-contain" : "object-cover"
                         }`}
                       />
                     </div>

@@ -143,7 +143,7 @@ export function TopBar({
                 e.preventDefault();
                 handleGoHomeTop();
               }}
-              aria-label="EN EDITIONS by Eda"
+              aria-label="EN EDITIONS"
               className="text-start cursor-pointer focus:outline-none inline-flex flex-col items-end shrink-0"
             >
               <BrandWordmark

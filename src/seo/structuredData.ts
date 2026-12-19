@@ -90,7 +90,7 @@ export function resolveRouteMetadata(
   }
 
   if (route.kind === "services-hub") {
-    const title = `${t.creativeWorld.title} | EN EDITIONS by Eda`;
+    const title = `${t.creativeWorld.title} | EN EDITIONS`;
     return {
       title,
       description: t.creativeWorld.subtitle,
@@ -101,7 +101,7 @@ export function resolveRouteMetadata(
   }
 
   if (route.kind === "insights-hub") {
-    const title = `Editorial Journal | EN EDITIONS by Eda`;
+    const title = `Editorial Journal | EN EDITIONS`;
     return {
       title,
       description: t.seo.description,
@@ -112,7 +112,7 @@ export function resolveRouteMetadata(
   }
 
   if (route.kind === "work-hub") {
-    const title = `${t.selectedWork.title} | EN EDITIONS by Eda`;
+    const title = `${t.selectedWork.title} | EN EDITIONS`;
     return {
       title,
       description: t.selectedWork.subtitle,
@@ -123,7 +123,7 @@ export function resolveRouteMetadata(
   }
 
   if (route.kind === "markets-hub") {
-    const title = `Global Creative Markets | EN EDITIONS by Eda`;
+    const title = `Global Creative Markets | EN EDITIONS`;
     return {
       title,
       description: t.seo.description,
@@ -165,14 +165,33 @@ export function buildSchemaOrgGraph(
     "@type": "Organization",
     "@id": `${cleanOrigin}/#organization`,
     name: "EN EDITIONS",
-    alternateName: "EN EDITIONS by Eda",
-    url: `${cleanOrigin}/tr/`,
-    description: t.hero.servicesLine,
+    alternateName: ["EN EDITIONS by Eda", "EN EDITION"],
+    url: `${cleanOrigin}/${locale}/`,
+    description: t.seo.description,
     founder: {
       "@type": "Person",
-      name: "Eda Nur",
+      name: "Eda Aybar",
+      alternateName: "Eda Nur Aybar",
       description: t.footer.shortBio,
     },
+    knowsAbout: [
+      "Advertising & Campaigns",
+      "Creative Direction",
+      "Art Direction",
+      "Visual Communication",
+      "Brand Identity",
+      "Visual System Design",
+      "Graphic Design",
+      "Illustration",
+      "2D & 3D Animation",
+      "Motion Graphics",
+      "Stop Motion",
+      "Photography & Cinematography",
+      "Digital Production",
+      "Creative Research",
+      "Workshops",
+      "Digital Experiences",
+    ],
     sameAs: ["https://www.instagram.com/eneditions/"],
     email: STUDIO_EMAIL,
     contactPoint: {
@@ -195,7 +214,9 @@ export function buildSchemaOrgGraph(
   const professionalServiceEntity = {
     "@type": "ProfessionalService",
     "@id": `${cleanOrigin}/#service`,
-    name: "EN EDITIONS by Eda",
+    additionalType: "https://schema.org/AdvertisingAgency",
+    name: "EN EDITIONS",
+    alternateName: ["EN EDITIONS by Eda", "EN EDITION"],
     description: t.seo.description,
     url: `${cleanOrigin}/${locale}/`,
     provider: { "@id": `${cleanOrigin}/#organization` },
@@ -217,7 +238,8 @@ export function buildSchemaOrgGraph(
     "@type": "WebSite",
     "@id": `${cleanOrigin}/#website`,
     url: `${cleanOrigin}/tr/`,
-    name: "EN EDITIONS by Eda",
+    name: "EN EDITIONS",
+    alternateName: ["EN EDITIONS by Eda", "EN EDITION"],
     inLanguage: SUPPORTED_LOCALES.map((l) => LOCALE_META[l].hreflang),
     publisher: { "@id": `${cleanOrigin}/#organization` },
   };
@@ -341,7 +363,8 @@ export function buildSchemaOrgGraph(
         inLanguage: meta.hreflang,
         author: {
           "@type": "Person",
-          name: "Eda Nur",
+          name: "Eda Aybar",
+          alternateName: "Eda Nur Aybar",
         },
         publisher: { "@id": `${cleanOrigin}/#organization` },
         mainEntityOfPage: pageUrl,

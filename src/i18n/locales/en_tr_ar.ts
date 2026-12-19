@@ -303,14 +303,14 @@ export const PACKAGES_EN: PackageTier[] = [
 export const TR_TRANSLATIONS: StudioTranslations = {
   locale: "tr",
   seo: {
-    title: "EN EDITIONS by Eda — 360° Yaratıcı Stüdyo",
+    title: "EN EDITIONS | Reklam Ajansı, Yaratıcı Stüdyo ve Görsel İletişim",
     description:
-      "Görünenden fazlasını tasarlıyoruz. Markalar için strateji, yaratıcı yönetim, görsel kimlik, dijital tasarım ve 360° iletişim çözümleri üreten bağımsız yaratıcı stüdyo.",
-    ogTitle: "EN EDITIONS by Eda — 360° Yaratıcı Stüdyo",
+      "EN EDITIONS; reklam, yaratıcı yönetim, görsel iletişim, marka kimliği, animasyon, illüstrasyon, stop motion ve dijital prodüksiyonu bir araya getiren bağımsız yaratıcı şirkettir.",
+    ogTitle: "EN EDITIONS | Reklam Ajansı, Yaratıcı Stüdyo ve Görsel İletişim",
     ogDescription:
-      "Görünenden fazlasını tasarlıyoruz. Yaratıcı Yönetim, Sanat Yönetimi, Marka Stratejisi, Görsel Kimlik, Stop Motion ve Web Sitesi tasarımı.",
-    notFoundTitle: "Sayfa Bulunamadı — EN EDITIONS by Eda",
-    notFoundDescription: "Aradığınız sayfa EN EDITIONS by Eda üzerinde bulunamadı.",
+      "EN EDITIONS; reklam, yaratıcı yönetim, görsel iletişim, marka kimliği, animasyon, illüstrasyon, stop motion ve dijital prodüksiyonu bir araya getiren bağımsız yaratıcı şirkettir.",
+    notFoundTitle: "Sayfa Bulunamadı | EN EDITIONS",
+    notFoundDescription: "Aradığınız sayfa EN EDITIONS üzerinde bulunamadı.",
   },
   marqueeServices: [
     { serviceId: "marka-kimligi-gorsel-sistem", label: "Marka Kimliği" },
@@ -756,7 +756,7 @@ export const TR_TRANSLATIONS: StudioTranslations = {
     languagesLabel: "Diller",
     signature: "EN EDITIONS BY EDA",
     shortBio:
-      "Eda Nur imzalı bağımsız 360° yaratıcı stüdyo; çizgi film ve animasyon altyapısı ile görsel iletişim tasarımı uzmanlığını uluslararası marka dünyalarına taşır.",
+      "Eda Aybar imzalı bağımsız 360° yaratıcı stüdyo; çizgi film ve animasyon altyapısı ile görsel iletişim tasarımı uzmanlığını uluslararası marka dünyalarına taşır.",
   },
   notFound: {
     code: "404",
@@ -769,13 +769,13 @@ export const TR_TRANSLATIONS: StudioTranslations = {
 export const EN_TRANSLATIONS: StudioTranslations = {
   locale: "en",
   seo: {
-    title: "EN EDITIONS by Eda — 360° Creative Studio",
+    title: "EN EDITIONS | Creative Agency, Advertising & Visual Communication",
     description:
-      "We design beyond what is seen. Independent creative studio crafting strategy, creative direction, visual identity, digital design, and 360° brand communication.",
-    ogTitle: "EN EDITIONS by Eda — 360° Creative Studio",
+      "EN EDITIONS is an independent creative company bringing together advertising, creative direction, visual communication, brand identity, animation, illustration, stop motion and digital production.",
+    ogTitle: "EN EDITIONS | Creative Agency, Advertising & Visual Communication",
     ogDescription:
-      "We design beyond what is seen. Creative direction, art direction, visual identity, photography, animation, stop motion, and web design.",
-    notFoundTitle: "Page Not Found — EN EDITIONS by Eda",
+      "EN EDITIONS is an independent creative company bringing together advertising, creative direction, visual communication, brand identity, animation, illustration, stop motion and digital production.",
+    notFoundTitle: "Page Not Found | EN EDITIONS",
     notFoundDescription: "The requested page could not be found.",
   },
   marqueeServices: [
@@ -1214,7 +1214,7 @@ export const EN_TRANSLATIONS: StudioTranslations = {
     languagesLabel: "Languages",
     signature: "EN EDITIONS BY EDA",
     shortBio:
-      "An independent 360° creative studio by Eda Nur—uniting academic roots in animation and visual communication design with multidisciplinary international brand direction.",
+      "An independent 360° creative studio by Eda Aybar — uniting academic roots in animation and visual communication design with multidisciplinary international brand direction.",
   },
   notFound: {
     code: "404",
@@ -1227,12 +1227,13 @@ export const EN_TRANSLATIONS: StudioTranslations = {
 export const AR_TRANSLATIONS: StudioTranslations = {
   locale: "ar",
   seo: {
-    title: "EN EDITIONS by Eda — استوديو إبداعي 360°",
+    title: "EN EDITIONS | وكالة إعلانات واستوديو إبداعي وتواصل بصري",
     description:
-      "نصمم أبعد مما يُرى. استوديو إبداعي مستقل للاستراتيجية والتوجيه الإبداعي والهوية البصرية والتصميم الرقمي والتواصل المتكامل 360°.",
-    ogTitle: "EN EDITIONS by Eda — استوديو إبداعي 360°",
-    ogDescription: "نصمم أبعد مما يُرى. التوجيه الفني، الهوية البصرية، التصوير، الرسوم المتحركة، ستوب موشن وتصميم المواقع.",
-    notFoundTitle: "الصفحة غير موجودة — EN EDITIONS by Eda",
+      "EN EDITIONS شركة إبداعية مستقلة تجمع بين الإعلان والتوجيه الإبداعي والتواصل البصري وهوية العلامة والرسوم المتحركة والرسم التوضيحي وستوب موشن والإنتاج الرقمي.",
+    ogTitle: "EN EDITIONS | وكالة إعلانات واستوديو إبداعي وتواصل بصري",
+    ogDescription:
+      "EN EDITIONS شركة إبداعية مستقلة تجمع بين الإعلان والتوجيه الإبداعي والتواصل البصري وهوية العلامة والرسوم المتحركة والرسم التوضيحي وستوب موشن والإنتاج الرقمي.",
+    notFoundTitle: "الصفحة غير موجودة | EN EDITIONS",
     notFoundDescription: "تعذر العثور على الصفحة المطلوبة.",
   },
   marqueeServices: [
@@ -1464,7 +1465,7 @@ export const AR_TRANSLATIONS: StudioTranslations = {
     connectLabel: "تواصل",
     languagesLabel: "اللغات",
     signature: "EN EDITIONS BY EDA",
-    shortBio: "استوديو إبداعي مستقل 360° أسسته إدا نور؛ يجمع بين خلفية أكاديمية في الرسوم المتحركة وتصميم الاتصال المرئي مع التوجيه الإبداعي المعاصر.",
+    shortBio: "استوديو إبداعي مستقل 360° أسسته إدا أيبار (Eda Aybar)؛ يجمع بين خلفية أكاديمية في الرسوم المتحركة وتصميم الاتصال المرئي مع التوجيه الإبداعي المعاصر.",
   },
   notFound: { code: "404", title: "الصفحة غير موجودة", description: "الرابط المطلوب غير متاح.", backHome: "العودة للرئيسية" },
 };

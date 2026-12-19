@@ -44,7 +44,7 @@ class StudioErrorBoundary extends Component<
     if (this.state.hasError) {
       return (
         <div className="min-h-screen bg-[#161621] text-[#FAF6EE] flex flex-col items-center justify-center p-6 text-center space-y-4">
-          <h1 className="font-editorial text-4xl">EN EDITIONS by Eda</h1>
+          <h1 className="font-editorial text-4xl">EN EDITIONS</h1>
           <p className="text-sm text-[#D4CFC6]/75">
             Sayfayı yenileyin veya WhatsApp üzerinden (+90 543 933 69 16) bize ulaşın.
           </p>
@@ -90,15 +90,20 @@ export default function App() {
     document.documentElement.dir = meta.dir;
     document.title = routeMeta.title;
 
-    const descTag = document.querySelector('meta[name="description"]');
-    if (descTag) {
-      descTag.setAttribute("content", routeMeta.description);
-    }
+    const setMetaTag = (selector: string, attr: string, value: string) => {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute(attr, value);
+    };
 
-    const canonicalEl = document.querySelector('link[rel="canonical"]');
-    if (canonicalEl) {
-      canonicalEl.setAttribute("href", routeMeta.canonicalUrl);
-    }
+    setMetaTag('meta[name="description"]', "content", routeMeta.description);
+    setMetaTag('meta[property="og:title"]', "content", routeMeta.ogTitle);
+    setMetaTag('meta[property="og:description"]', "content", routeMeta.ogDescription);
+    setMetaTag('meta[property="og:url"]', "content", routeMeta.canonicalUrl);
+    setMetaTag('meta[property="og:locale"]', "content", meta.hreflang);
+    setMetaTag('meta[property="og:site_name"]', "content", "EN EDITIONS");
+    setMetaTag('meta[name="twitter:title"]', "content", routeMeta.ogTitle);
+    setMetaTag('meta[name="twitter:description"]', "content", routeMeta.ogDescription);
+    setMetaTag('link[rel="canonical"]', "href", routeMeta.canonicalUrl);
 
     const schemaScriptId = "en-editions-jsonld";
     let scriptEl = document.getElementById(schemaScriptId) as HTMLScriptElement | null;
@@ -326,7 +331,9 @@ export default function App() {
         />
         <WorkshopResearchSection
           t={t}
+          locale={locale}
           onInquire={(topic) => handleSelectPackageForContact(topic)}
+          onNavigate={navigateToPath}
         />
         <SelectedWorkSection
           t={t}

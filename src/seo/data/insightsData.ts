@@ -364,7 +364,7 @@ export const SEO_INSIGHTS: InsightSeoArticle[] = [
     slug: "what-makes-luxury-brand-identity-successful",
     publishDate: "2026-03-01",
     readingMinutes: 6,
-    coverImage: STUDIO_ASSETS.brandIdentity.frostedSculpture,
+    coverImage: STUDIO_ASSETS.brandIdentity.guidelinesSpread,
     category: {
       tr: "Marka Kimliği",
       en: "Brand Identity",
@@ -588,7 +588,7 @@ export const SEO_INSIGHTS: InsightSeoArticle[] = [
     slug: "branding-vs-marketing-difference",
     publishDate: "2026-03-07",
     readingMinutes: 5,
-    coverImage: STUDIO_ASSETS.brandStrategy.prismEquilibrium,
+    coverImage: STUDIO_ASSETS.visualSystem.modularSpread,
     category: {
       tr: "Marka Stratejisi",
       en: "Brand Strategy",

@@ -77,7 +77,12 @@ export function InsightsView({
                       <SafeImage
                         src={item.coverImage}
                         alt={item.title[locale]}
-                        className="w-full h-full object-cover"
+                        className={`w-full h-full ${
+                          item.coverImage.includes("DF4CCF4A") ||
+                          item.coverImage.includes("62CD9E23")
+                            ? "object-contain bg-[#C4C2BD]"
+                            : "object-cover"
+                        }`}
                       />
                     </div>
                     <div className="flex items-center justify-between text-[10px] tracking-[0.18em] uppercase text-[#15161B]/65">
@@ -172,7 +177,12 @@ export function InsightsView({
           <SafeImage
             src={article.coverImage}
             alt={article.title[locale]}
-            className="w-full h-full object-cover"
+            className={`w-full h-full ${
+              article.coverImage.includes("DF4CCF4A") ||
+              article.coverImage.includes("62CD9E23")
+                ? "object-contain bg-[#1C1B26]"
+                : "object-cover"
+            }`}
           />
         </div>
 

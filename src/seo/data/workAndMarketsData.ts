@@ -417,13 +417,13 @@ export const SEO_MARKETS: InternationalMarketPage[] = [
       es: "Estudio Creativo 360° para Marcas en Estambul y Turquía",
     },
     seoTitle: {
-      tr: "İstanbul 360° Kreatif Ajans & Yaratıcı Stüdyo | EN EDITIONS by Eda",
-      en: "Istanbul Creative Studio & Branding Agency | EN EDITIONS by Eda",
+      tr: "İstanbul 360° Kreatif Ajans & Yaratıcı Stüdyo | EN EDITIONS",
+      en: "Istanbul Creative Studio & Branding Agency | EN EDITIONS",
       it: "Studio Creativo Istanbul & Brand Strategy | EN EDITIONS",
       ar: "استوديو إبداعي في إسطنبول للعلامات الفاخرة | EN EDITIONS",
       fr: "Studio Créatif Istanbul & Direction Artistique | EN EDITIONS",
       de: "Kreativstudio Istanbul für Marken & Design | EN EDITIONS",
-      es: "Estudio Creativo en Estambul | EN EDITIONS by Eda",
+      es: "Estudio Creativo en Estambul | EN EDITIONS",
     },
     seoDescription: {
       tr: "Türkiye merkezli ve dünyaya açılan moda, güzellik, gastronomi, mimari ve yaşam tarzı markaları için marka stratejisi, görsel kimlik, sosyal medya ve prodüksiyon.",
@@ -542,7 +542,7 @@ export const SEO_MARKETS: InternationalMarketPage[] = [
     },
     seoTitle: {
       tr: "Londra & UK Markaları İçin Yaratıcı Stüdyo | EN EDITIONS",
-      en: "Creative Studio for London & UK Luxury Brands | EN EDITIONS by Eda",
+      en: "Creative Studio for London & UK Luxury Brands | EN EDITIONS",
       it: "Studio Creativo per Brand Londra & UK | EN EDITIONS",
       ar: "استوديو إبداعي لعلامات لندن وبريطانيا | EN EDITIONS",
       fr: "Studio Créatif pour Marques Londres & Royaume-Uni | EN EDITIONS",
@@ -1038,7 +1038,7 @@ export const SEO_MARKETS: InternationalMarketPage[] = [
     },
     seoTitle: {
       tr: "Dubai & MENA Lüks Yaratıcı Stüdyo (Arapça & İngilizce) | EN EDITIONS",
-      en: "Dubai & MENA Luxury Creative Branding Studio | EN EDITIONS by Eda",
+      en: "Dubai & MENA Luxury Creative Branding Studio | EN EDITIONS",
       it: "Studio Creativo Lusso Dubai & MENA | EN EDITIONS",
       ar: "استوديو إبداعي وهويات بصرية فاخرة في دبي والإمارات | EN EDITIONS",
       fr: "Studio Créatif Luxe Dubaï & Moyen-Orient | EN EDITIONS",
