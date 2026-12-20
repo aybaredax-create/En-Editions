@@ -100,7 +100,7 @@ export function VisualWorldAndContact({
       {/* PROJE BAŞLAT / İLETİŞİM (Deep Midnight Backdrop, Direct Working WhatsApp Flow) */}
       <section
         id="contact"
-        className="bg-[#1D1C2A] text-[#FAF6EE] py-16 lg:py-24 border-t border-white/10"
+        className="bg-[#1D1C2A] text-[#FAF6EE] py-20 lg:py-28 border-t border-white/10"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-5 flex flex-col justify-between space-y-10">

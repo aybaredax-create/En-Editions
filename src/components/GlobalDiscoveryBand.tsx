@@ -25,9 +25,9 @@ export function GlobalDiscoveryBand({
   return (
     <section
       id="global-directory"
-      className="bg-[#161621] text-[#FAF6EE] py-16 lg:py-22 border-t border-white/10"
+      className="bg-[#161621] text-[#FAF6EE] py-20 lg:py-24 border-t border-white/10"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-14">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-8 border-b border-white/15">
           <div className="space-y-2 max-w-3xl">
             <p className="text-[10px] tracking-[0.3em] uppercase text-[#C4B3D6] font-semibold">

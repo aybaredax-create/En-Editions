@@ -349,12 +349,11 @@ export const TR_TRANSLATIONS: StudioTranslations = {
   },
   manifesto: {
     kicker: "MANİFESTO",
-    lead: "Yalnızca tasarlamıyoruz. Araştırıyor, düşünüyor, kavramsallaştırıyor, sanat yönetimini üstleniyor ve fikirleri farklı disiplinlerde özgün görsel deneyimlere dönüştürüyoruz.",
-    body: "EN EDITIONS, yalnızca görsel kimlik ya da sosyal medya üreten bir yapı değil; stratejik düşünceyi, sanat yönetimini, tasarım araştırmasını, görsel kültürü ve yeni nesil teknolojileri buluşturan çok disiplinli bir yaratıcı iletişim pratiğidir.",
+    lead: "Fikirleri deneyime, estetiği etkiye dönüştürüyoruz. Her proje, tek baskılık bir edisyondur.",
+    body: "EN EDITIONS; stratejik düşünceyi, sanat yönetimini, tasarım araştırmasını ve yeni nesil teknolojileri buluşturan bağımsız bir yaratıcı iletişim yapısıdır.",
     paragraphs: [
-      "EN EDITIONS, yalnızca görsel kimlik oluşturan veya sosyal medya tasarlayan bir yapı değildir. Stratejik düşünceyi, sanat yönetimini, tasarım araştırmasını, görsel kültürü, yaratıcı üretimi ve yeni nesil teknolojileri bir araya getiren çok disiplinli bir yaratıcı iletişim yapısıdır.",
-      "Görsel kimlikleri sıfırdan oluşturuyor, mevcut iletişim sistemlerini yeniden yapılandırıyor, yaratıcı fikirleri görsel anlatılara dönüştürüyor ve projeleri konsept aşamasından uygulamaya kadar bütüncül biçimde geliştiriyoruz.",
-      "Sanat, tasarım ve yapay zekâyı hibrit bir üretim modeliyle birleştiriyoruz. Sürrealist düşünce, deneysel tasarım ve yaratıcı workshop çalışmalarımızla alışılmış üretim biçimlerinin ötesinde yeni ifade alanları araştırıyoruz.",
+      "Göstergebilim temelli bir bakışla görsel kimlikler kurar, iletişim sistemlerini yeniden yapılandırır ve projeleri konseptten uygulamaya bütüncül biçimde yönetiriz.",
+      "Sanat, tasarım ve yapay zekâyı hibrit bir üretim modelinde birleştirerek sürrealist düşünce ve deneysel araştırmayla alışılmışın ötesinde ifade alanları açarız.",
     ],
   },
   manifestoMedia: {
@@ -381,7 +380,7 @@ export const TR_TRANSLATIONS: StudioTranslations = {
     kicker: "360° Uzmanlık Alanları",
     title: "Hizmetlerimiz",
     subtitle:
-      "Marka kurgusundan göstergebilimsel araştırmaya, fiziksel zanaatten hibrit yapay zekâ ve CGI prodüksiyonuna uzanan on dört disiplin.",
+      "Marka tasarımından göstergebilime, fiziksel zanaatten hibrit yapay zekâ ve CGI prodüksiyonuna uzanan 14 disiplin.",
     inspectCta: "İncele",
     inquireService: "Bu Hizmet İçin Yaz",
     dragHint: "Kareleri yatayda sürükleyerek inceleyin",
@@ -392,110 +391,90 @@ export const TR_TRANSLATIONS: StudioTranslations = {
         index: "01",
         title: "Marka kimliği ve görsel sistem tasarımı",
         editionColumn: "Kimlik ve Sistem",
-        summary:
-          "Logodan tipografiye, ambalajdan basılı dile kadar markayı sıfırdan kuran veya bütüncül olarak yeniden yapılandıran görsel mimari.",
-        detailText:
-          "Markanın kavramsal özünü tanımlayan logo, monogram, renk hiyerarşisi, malzeme seçkisi ve tüm temas noktalarını kapsayan tutarlı görsel sistemler tasarlıyoruz.",
-        tags: ["Logo ve Monogram", "Tipografi", "Görsel Sistem", "Yeniden Yapılandırma"],
+        summary: "Logodan tipografiye, her temas noktası için tek ve tutarlı bir marka sistemi.",
+        detailText: "Logo, monogram, renk hiyerarşisi ve basılı-dijital görsel kimliği sıfırdan kurar veya yeniden yapılandırırız.",
+        tags: ["Logo ve Monogram", "Tipografi", "Görsel Sistem"],
       },
       {
         id: "sanat-yonetimi-yaratici-yonlendirme",
         index: "02",
         title: "Sanat yönetimi ve yaratıcı yönlendirme",
         editionColumn: "Vizyon ve Estetik",
-        summary:
-          "Markanın tüm mecralardaki büyük fikrini, anlatı tonunu, ışık, renk ve kompozisyon dilini tek yaratıcı merkezden yöneten disiplin.",
-        detailText:
-          "Kavramsallaştırma aşamasından set yönetimine, moodboard kurgusundan post-prodüksiyon onayına kadar görsel kalitenin bütünlüğünü üstleniyoruz.",
-        tags: ["Yaratıcı Yönetim", "Sanat Yönetimi", "Moodboard", "Işık ve Kompozisyon"],
+        summary: "Büyük fikir, ışık, renk ve anlatı tonunu tek yaratıcı merkezden yönetiriz.",
+        detailText: "Moodboard kurgusundan set yönetimine ve son renk onayına kadar görsel bütünlüğü üstleniriz.",
+        tags: ["Yaratıcı Yönetim", "Sanat Yönetimi", "Kompozisyon"],
       },
       {
         id: "kampanya-konsepti-produksiyon",
         index: "03",
         title: "Kampanya konsepti ve prodüksiyon",
         editionColumn: "Konsept ve Çekim",
-        summary:
-          "Sezon lansmanları ve marka hikâyeleri için konsept geliştirme, görsel senaryo ve fotoğraf/video prodüksiyon yönetimi.",
-        detailText:
-          "Gerçek kamera, optik ve yönlendirilmiş ışıkla stüdyo ya da lokasyon çekimlerini konsept aşamasından nihai teslimata kadar kurguluyoruz.",
-        tags: ["Kampanya Fikri", "Fotoğraf Prodüksiyonu", "Video Prodüksiyonu", "Set Yönetimi"],
+        summary: "Sezon lansmanları için konsept, senaryo ve fotoğraf/video prodüksiyon yönetimi.",
+        detailText: "Stüdyo ve lokasyon çekimlerini konsept aşamasından nihai teslimata kadar kurgularız.",
+        tags: ["Kampanya Fikri", "Fotoğraf", "Video"],
       },
       {
         id: "instagram-profil-kurgusu",
         index: "04",
         title: "Instagram profil kurgusu ve dijital iletişim stratejisi",
         editionColumn: "Dijital Mimari",
-        summary:
-          "Sosyal vitrinleri sıradan paylaşım akışından çıkarıp bütüncül bir yayın ritmine dönüştüren stratejik profil kurgusu.",
-        detailText:
-          "Markanın dijital dünyadaki ilk izlenimini belirleyen profil mimarisi, konu sütunları, içerik takvimi ve görsel akış düzenini stratejik olarak planlıyoruz.",
-        tags: ["Profil Kurgusu", "İçerik Stratejisi", "Yayın Takvimi", "Grid Mimarisi"],
+        summary: "Bir profil, bir dünya: sosyal vitrinleri tutarlı bir yayın ritmine dönüştürürüz.",
+        detailText: "Profil mimarisi, konu sütunları, yayın takvimi ve görsel akış düzenini stratejik olarak planlarız.",
+        tags: ["Profil Kurgusu", "İçerik Stratejisi", "Grid"],
       },
       {
         id: "sosyal-medya-gorsel-tasarimi",
         index: "05",
         title: "Sosyal medya görsel tasarımı",
         editionColumn: "Editoryal Görsel Dil",
-        summary:
-          "Hazır şablonlardan uzak; tipografik denge, özgün kadraj ve hikâye bütünlüğü taşıyan gönderi, carousel ve Reels kapak tasarımları.",
-        detailText:
-          "Her kareyi markanın editoryal dergisinin bir sayfası gibi ele alarak yüksek estetik standartta sosyal medya görsel sistemleri üretiyoruz.",
-        tags: ["Post Tasarımı", "Editoryal Carousel", "Story Serileri", "Reels Kapakları"],
+        summary: "Şablondan uzak; tipografi ve kadraj odaklı gönderi, carousel ve Reels kapakları.",
+        detailText: "Her kareyi bir dergi sayfası titizliğiyle kurgulayan özgün sosyal medya sistemleri üretiriz.",
+        tags: ["Post", "Carousel", "Reels Kapak"],
       },
       {
         id: "illustrasyon-kapak-tasarimi",
         index: "06",
         title: "İllüstrasyon ve kapak tasarımı",
         editionColumn: "Çizim ve Baskı Zanaatı",
-        summary:
-          "El çizimi ve dijital illüstrasyonlarla markalara özgün karakter kazandıran dergi, kitap, özel edisyon ve kampanya kapakları.",
-        detailText:
-          "Çizgi film ve animasyon kökenimizden gelen anlatı gücüyle mimari sahnelerden özel ürün illüstrasyonlarına uzanan özgün kapak çalışmaları üretiyoruz.",
-        tags: ["El Çizimi", "Kapak Tasarımı", "Karakter Anlatısı", "Özel Edisyon"],
+        summary: "El çizimi ve dijital illüstrasyonlarla dergi, kitap ve özel edisyon kapakları.",
+        detailText: "Animasyon kökenimizden gelen anlatı gücüyle mimari ve ürün illüstrasyonları üretiriz.",
+        tags: ["El Çizimi", "Kapak Tasarımı", "Özel Edisyon"],
       },
       {
         id: "stop-motion-animasyon",
         index: "07",
         title: "Stop motion ve animasyon",
         editionColumn: "Fiziksel ve Hareketli",
-        summary:
-          "Masaüstü minyatür setlerde kare kare çekilen fiziksel stop motion filmler ile 2D illüstratif ve 3D hareket tasarımları.",
-        detailText:
-          "Gerçek nesneleri, kâğıt dokularını ve kamera rig kurulumlarını dijital animasyon teknikleriyle birleştirerek dokunsal hareketli anlatılar kuruyoruz.",
-        tags: ["Stop Motion", "2D Animasyon", "3D Hareket", "Minyatür Set"],
+        summary: "Minyatür setlerde kare kare stop motion filmler ile 2D/3D hareket tasarımları.",
+        detailText: "Fiziksel objeleri kamera rig kurulumu ve animasyon teknikleriyle dokunsal anlatılara dönüştürürüz.",
+        tags: ["Stop Motion", "2D Animasyon", "3D Hareket"],
       },
       {
         id: "yapay-zeka-gorsel-uretim",
         index: "08",
         title: "Yapay zekâ destekli görsel üretim",
         editionColumn: "Hibrit Görsel Üretim",
-        summary:
-          "Sanat yönetimi süzgecinden geçmiş, yüksek gerçekçilik ve estetik disiplinle üretilen moda, güzellik ve konsept görsel serileri.",
-        detailText:
-          "Yapay zekâyı tek başına bir araç olarak değil, ışık, doku ve kadraj bilgisini çoğaltan hibrit bir sanat yönetimi ortağı olarak konumluyoruz.",
-        tags: ["Hibrit Üretim", "Moda ve Portre", "Konsept Keşfi", "Art Direction"],
+        summary: "Araç değil, his. Gerçek bir çekim kadar inandırıcı moda ve konsept görselleri.",
+        detailText: "Işık, doku ve kadrajı her karede sanat yönetimi süzgecinden geçirerek hibrit üretiriz.",
+        tags: ["Hibrit Üretim", "Moda ve Portre", "Art Direction"],
       },
       {
         id: "katalog-editoryal-tasarim",
         index: "09",
         title: "Katalog ve editoryal tasarım",
         editionColumn: "Yayın ve Mizanpaj",
-        summary:
-          "Marka kitapları, koleksiyon katalogları, sergileme dosyaları ve dijital ya da basılı yayınlar için zamansız editoryal mizanpaj.",
-        detailText:
-          "Okuma ritmi, ızgara sistemi, tipografik hiyerarşi ve kâğıt-doku duyarlılığıyla markanın düşünsel derinliğini yayına dönüştürüyoruz.",
-        tags: ["Katalog Tasarımı", "Editoryal Mizanpaj", "Marka Kitabı", "Baskı Hazırlık"],
+        summary: "Sayfada sessiz bir devrim: katalog, marka kitabı ve dijital yayın mizanpajı.",
+        detailText: "Okuma ritmi, ızgara sistemi ve tipografik hiyerarşiyle basılı ve dijital yayınlar tasarlarız.",
+        tags: ["Katalog", "Editoryal", "Marka Kitabı"],
       },
       {
         id: "web-tasarimi-dijital-deneyim",
         index: "10",
         title: "Web tasarımı ve dijital deneyim",
         editionColumn: "Web ve Arayüz Mimarisi",
-        summary:
-          "Kalabalık şablonlardan arındırılmış, editoryal tipografiyi akıcı etkileşim ve çok dilli mimariyle buluşturan web deneyimleri.",
-        detailText:
-          "Arayüz tasarımından (UI/UX) etkileşim kurgusuna, e-ticaretten etkileşimli dijital vitrinlere kadar marka ağırlığını taşıyan web platformları geliştiriyoruz.",
-        tags: ["Web Tasarımı", "UI / UX Mimarisi", "Etkileşimli Deneyim", "SEO Altyapısı"],
+        summary: "Estetik, işlevsel, ölçeklenebilir ve çok dilli web deneyimleri.",
+        detailText: "UI/UX tasarımından e-ticaret ve SEO altyapısına kadar markanın dijital vitrinini kurarız.",
+        tags: ["Web Tasarımı", "UI / UX", "SEO"],
       },
       {
         id: "yapay-zeka-cgi-icerik-aboneligi",
@@ -503,11 +482,9 @@ export const TR_TRANSLATIONS: StudioTranslations = {
         title: "Yapay zekâ ve CGI içerik aboneliği",
         editionColumn: "Öne Çıkan / Hibrit Abonelik",
         featured: true,
-        summary:
-          "Her ay, tek bir sanat yönetimi çizgisinde süreklilikle üretilen ürün görselleri, CGI sahneler ve kısa kampanya videoları.",
-        detailText:
-          "Sürekli stüdyo kurulumu beklemeden ürün lansmanları ve dijital vitrinler için her ay düzenli, tutarlı ve rafine yapay zekâ + CGI içerik akışı sunar.",
-        tags: ["Aylık İçerik Akışı", "CGI Ürün", "Yapay Zekâ", "Kısa Video"],
+        summary: "Her ay, tek bir sanat yönetimi çizgisinde ürün görselleri ve kısa videolar.",
+        detailText: "Stüdyo kurulumu beklemeden düzenli, tutarlı ve rafine yapay zekâ + CGI içerik akışı sunar.",
+        tags: ["Aylık Abonelik", "CGI Ürün", "Kısa Video"],
       },
       {
         id: "yapay-zeka-kampanya-filmi",
@@ -515,11 +492,9 @@ export const TR_TRANSLATIONS: StudioTranslations = {
         title: "Yapay zekâ destekli kampanya filmi",
         editionColumn: "Öne Çıkan / Hareketli Film",
         featured: true,
-        summary:
-          "Fiziksel set, mekân ve kalabalık ekip yükü olmadan üretilen atmosferik ve sinematik kampanya filmleri.",
-        detailText:
-          "Hikâye anlatımı, kurgu ritmi ve yönetmen bakışıyla kurgulanmış; konsept sınırlarını aşan özgün kampanya filmleri hayata geçiriyoruz.",
-        tags: ["Sinematik Film", "Senaryo ve Kurgu", "Hibrit Prodüksiyon", "Lansman"],
+        summary: "Set ve ekip yükü olmadan üretilen sinematik kampanya filmleri.",
+        detailText: "Yönetmen bakışı ve kurgu ritmiyle sınırları aşan özgün kampanya filmleri üretiriz.",
+        tags: ["Sinematik Film", "Kurgu", "Lansman"],
       },
       {
         id: "kulturel-kod-trend-ongoru",
@@ -527,11 +502,9 @@ export const TR_TRANSLATIONS: StudioTranslations = {
         title: "Kültürel kod ve trend öngörü danışmanlığı",
         editionColumn: "Öne Çıkan / Göstergebilim",
         featured: true,
-        summary:
-          "Göstergebilim (semiyotik) temelli marka analizi: bugünün kültürel kodlarını okur, yarının görsel ve toplumsal yönelimlerini öngörür.",
-        detailText:
-          "Görsel kültür ve akademik tasarım araştırması zemininde markaların renk, simge, dil ve konumlandırma kararlarını derinlemesine analiz ederek geleceğe hazırlar.",
-        tags: ["Göstergebilim", "Kültürel Kodlar", "Trend Öngörüsü", "Tasarım Araştırması"],
+        summary: "Göstergebilim temelli analiz: bugünü okur, yarını öngörür.",
+        detailText: "Akademik tasarım araştırmasıyla renk, simge ve konumlandırma kararlarını geleceğe hazırlarız.",
+        tags: ["Göstergebilim", "Kültürel Kodlar", "Trend Öngörüsü"],
       },
       {
         id: "luks-gayrimenkul-otel-gorsellestirme",
@@ -539,53 +512,47 @@ export const TR_TRANSLATIONS: StudioTranslations = {
         title: "Lüks gayrimenkul ve otel görselleştirme",
         editionColumn: "Öne Çıkan / Mekân Atmosferi",
         featured: true,
-        summary:
-          "Henüz inşa edilmemiş veya yenilenen ayrıcalıklı mimari projeler, rezidanslar ve oteller için atmosfer ve lansman filmleri.",
-        detailText:
-          "Mekânın ışığını, malzeme ruhunu ve yaşam senaryosunu daha inşaat tamamlanmadan duyusal görsellere ve lansman deneyimlerine dönüştürüyoruz.",
-        tags: ["Mekân Atmosferi", "Lansman Filmi", "Mimari Görselleştirme", "Otelcilik"],
+        summary: "Henüz inşa edilmemiş projeler için atmosfer görselleri ve lansman filmleri.",
+        detailText: "Mekânın ışığını, malzemesini ve ruhunu inşaat tamamlanmadan duyusal deneyime dönüştürürüz.",
+        tags: ["Mekân Atmosferi", "Lansman Filmi", "Otelcilik"],
       },
     ],
   },
   workshopResearch: {
-    kicker: "YARATICI DÜŞÜNCE & LABORATUVAR",
+    kicker: "YARATICI LABORATUVAR",
     title: "Workshop & Yaratıcı Araştırma",
-    lead: "Üretim pratiğimizi yalnızca ticari teslimatlarla sınırlamıyor; fikrin doğasını, yeni anlatım biçimlerini ve disiplinler arası deneyimi sürekli araştırıyoruz.",
-    body: "EN EDITIONS bünyesindeki workshop çalışmaları birer eğitim kursu değil; markalar, yaratıcı ekipler ve konuk disiplinlerle birlikte yeni görme biçimleri geliştirilen deneysel düşünme ve kolektif üretim alanlarıdır.",
-    ctaLabel: "Araştırma ve Workshop İş Birliği Başlat",
+    lead: "Güzel bir görsel yetmez; fikrin doğasını araştırır, yeni ifade alanları açarız.",
+    body: "Workshop çalışmalarımız birer eğitim kursu değil; markalar ve yaratıcı ekiplerle yeni görme biçimleri üretilen deneysel düşünme alanlarıdır.",
+    ctaLabel: "İş Birliği Başlat",
     whatsappMessage:
       "Merhaba EN EDITIONS by Eda, markamız veya ekibimiz için Workshop & Yaratıcı Araştırma iş birliği hakkında görüşmek istiyorum.",
     pillars: [
       {
         index: "01",
         title: "Sürrealist Workshop Kurguları",
-        description:
-          "Alışılmış görsel mantığı askıya alan, ölçek, malzeme ve düşsel çağrışımlar üzerinden yeni marka anlatıları üreten yaratıcı araştırma oturumları.",
+        description: "Ölçek, malzeme ve düşsel çağrışımlarla yeni anlatılar üreten araştırma oturumları.",
       },
       {
         index: "02",
-        title: "Deneysel Görsel Hikâye Anlatımı",
-        description:
-          "Fotoğraf, fiziksel obje, illüstrasyon ve hareketli görüntünün sınırlarını zorlayan, geleneksel kampanya kalıplarının ötesinde deneysel ifade çalışmaları.",
+        title: "Deneysel Hikâye Anlatımı",
+        description: "Fotoğraf, obje, illüstrasyon ve hareketli görüntüyü kalıpların dışında birleştiren çalışmalar.",
       },
       {
         index: "03",
         title: "Sanat ve Yapay Zekâ Sinerjisi",
-        description:
-          "Akademik görsel iletişim birikimini yapay zekâ ve üretken tasarım yöntemleriyle birleştiren hibrit yaratıcı üretim laboratuvarı.",
+        description: "Akademik görsel iletişim birikimini üretken tasarım yöntemleriyle buluşturan hibrit laboratuvar.",
       },
       {
         index: "04",
-        title: "Görsel Kültür ve Disiplinler Arası Keşif",
-        description:
-          "Göstergebilim, mimari, edebiyat ve çağdaş tasarım kuramından beslenerek markalara uzun ömürlü kültürel kodlar kazandıran araştırma alanı.",
+        title: "Görsel Kültür Araştırması",
+        description: "Göstergebilim, mimari ve tasarım kuramından beslenen uzun ömürlü kültürel kod çalışmaları.",
       },
     ],
   },
   selectedWork: {
     kicker: "Görsel Arşiv",
     title: "Seçili İşler",
-    subtitle: "Farklı yaratıcı disiplinlerden tam kadraj stüdyo etütleri.",
+    subtitle: "Farklı disiplinlerden tam kadraj stüdyo etütleri.",
     openCaseStudy: "Detay",
     directionLabel: "Sanat Yönetimi",
     servicesLabel: "Disiplinler",
@@ -595,61 +562,53 @@ export const TR_TRANSLATIONS: StudioTranslations = {
         id: "triko-winter",
         title: "Triko Kış Hikâyesi",
         category: "Dokunsal Etüt",
-        description:
-          "Fitilli bordo triko dokusu ve el yapımı kış objeleriyle ölçek algısını tersyüz eden dokunsal sahne çalışması.",
-        direction:
-          "Kumaşın doğal dokusunu ve nakış detaylarını kesintisiz tam planda koruyan kompozisyon.",
+        description: "Bordo triko ve el yapımı kış objeleriyle ölçek etüdü.",
+        direction: "Kumaş dokusunu koruyan tam kadraj kompozisyon.",
         services: ["Yaratıcı Yönetim", "Sanat Yönetimi", "Dokunsal Tasarım"],
       },
       {
         id: "parisian-concierge",
         title: "Parisian Concierge",
         category: "2D İllüstrasyon",
-        description:
-          "Klasik taş mimari önünde el çizimi karakterlerin hikâyeleştiği hibrit görsel anlatı.",
-        direction:
-          "Mimari oranlar ile çizim karakterlerin ışığını tek çerçevede buluşturan tam kadraj kurgusu.",
+        description: "Taş mimari önünde el çizimi karakterlerle hibrit anlatı.",
+        direction: "Mimari oran ve çizim ışığını buluşturan kadraj.",
         services: ["Sanat Yönetimi", "Animasyon", "Görsel Hikâye"],
       },
       {
         id: "seaside-flacon",
         title: "Sahil Promenadı Dioraması",
         category: "CGI ve Sahneleme",
-        description:
-          "Gün ışığındaki ahşap iskele üzerinde heykelsi cam parfüm formlarıyla kurulan ölçek oyunu.",
-        direction:
-          "Doğal kıyı ışığı ile şeffaf cam kırılmalarını dengeleyen görsel etüt.",
+        description: "Ahşap iskelede cam parfüm formlarıyla kurulan ölçek oyunu.",
+        direction: "Doğal kıyı ışığı ve cam kırılmaları.",
         services: ["Animasyon", "Sanat Yönetimi", "Görsel Sahneleme"],
       },
       {
         id: "stop-motion-production",
         title: "Stop Motion",
         category: "Masaüstü Prodüksiyon",
-        description:
-          "Kamera rig kurulumu, kontrollü stüdyo ışığı, minyatür set kurgusu ve kare kare obje animasyonuyla gerçek stop motion prodüksiyon sahnesi.",
-        direction:
-          "Fiziksel objeler, hareket sürekliliği, kamera açısı ve ışık kontrolünün stüdyo setindeki uyumu.",
-        services: ["Stop Motion", "Sanat Yönetimi", "Fotoğraf ve Video Prodüksiyonu"],
+        description: "Minyatür set ve kamera rig kurulumuyla kare kare obje animasyonu.",
+        direction: "Fiziksel obje, ışık ve hareket sürekliliği.",
+        services: ["Stop Motion", "Sanat Yönetimi", "Prodüksiyon"],
       },
     ],
   },
   phoneGallery: {
     kicker: "Sosyal Medya Arşivi",
     title: "Mobil Feed Kurguları",
-    dragHint: "10 farklı marka için kurgulanan mobil akışları yatayda sürükleyerek inceleyin; büyütmek için dokunun",
+    dragHint: "Sürükleyerek inceleyin, büyütmek için dokunun.",
     closeLabel: "Kapat",
   },
   liveWebsites: {
     kicker: "Dijital Seçki",
     title: "Web Sitesi",
-    dragHint: "Açılış ekranı canlı önizlemeleri",
+    dragHint: "Canlı önizlemeler",
   },
   packages: {
     kicker: "Çalışma Modelleri",
     title: "Çalışma Paketleri",
-    note: "Her paketin kapsamı başlangıç teslimat çerçevesini sunar; proje hedeflerinize göre ölçeklenebilir.",
+    note: "Her paket başlangıç kapsamını sunar; hedeflerinize göre ölçeklenir.",
     scopeDisclaimer:
-      "Teslimat adetleri başlangıç kapsamıdır. Fiyatlandırma proje özelinde teklif üzerinden yapılır; revizyon sayısı, çekim günü, reklam bütçesi ve topluluk yönetimi gibi değişkenler teklif aşamasında ayrıca netleştirilir.",
+      "Fiyatlandırma proje özelinde belirlenir. Revizyon, çekim günü ve medya bütçesi ayrıca netleştirilir.",
     requestQuote: "Teklif Talep Et",
     detailToggleOpen: "Kapsamı Aç",
     detailToggleClose: "Kapsamı Gizle",
@@ -672,7 +631,7 @@ export const TR_TRANSLATIONS: StudioTranslations = {
   projectModal: {
     kicker: "Proje Başlat",
     title: "Kapsam Seçimi",
-    subtitle: "İlgilendiğiniz hizmet alanını veya çalışma paketini seçerek doğrudan teklif talebi oluşturabilirsiniz.",
+    subtitle: "Hizmet alanını veya paketi seçerek teklif talebi oluşturun.",
     categoriesTitle: "Hizmet Alanları",
     packagesTitle: "Çalışma Paketleri",
     continueContact: "Formda Devam Et",
@@ -700,7 +659,7 @@ export const TR_TRANSLATIONS: StudioTranslations = {
     name: "ENI",
     subtitle: "Stüdyo Asistanı",
     welcome:
-      "Merhaba, ben ENI. EN EDITIONS’ın 14 yaratıcı disiplini, araştırma & workshop yaklaşımı ve çalışma paketleri hakkında sorularınızı yanıtlayabilirim.",
+      "Merhaba, ben ENI. Hizmetlerimiz, çalışma paketlerimiz ve araştırma laboratuvarımız hakkında yardımcı olabilirim.",
     starters: [
       "Hangi hizmetleriniz ve paketleriniz bulunuyor?",
       "Kültürel kod ve trend öngörü danışmanlığı nedir?",
@@ -719,7 +678,7 @@ export const TR_TRANSLATIONS: StudioTranslations = {
   contact: {
     kicker: "İletişim",
     title: "Projenizi Başlatın",
-    subtitle: "Markanızın ihtiyaçlarını paylaşın; uygun çalışma modelini ve teklif kapsamını birlikte netleştirelim.",
+    subtitle: "Yeni projeler, yeni hikâyeler. Bir sonraki edisyon için bize ulaşın.",
     studioLabel: "Stüdyo",
     whatsappLabel: "WhatsApp",
     instagramLabel: "Instagram",
@@ -756,7 +715,7 @@ export const TR_TRANSLATIONS: StudioTranslations = {
     languagesLabel: "Diller",
     signature: "EN EDITIONS BY EDA",
     shortBio:
-      "Eda Aybar imzalı bağımsız 360° yaratıcı stüdyo; çizgi film ve animasyon altyapısı ile görsel iletişim tasarımı uzmanlığını uluslararası marka dünyalarına taşır.",
+      "EN EDITIONS; Eda Aybar imzalı bağımsız 360° yaratıcı stüdyo ve reklam ajansıdır. İstanbul’dan dünyaya.",
   },
   notFound: {
     code: "404",
@@ -815,12 +774,11 @@ export const EN_TRANSLATIONS: StudioTranslations = {
   },
   manifesto: {
     kicker: "MANIFESTO",
-    lead: "We do not merely design. We research, think, conceptualize, direct art, and translate ideas into distinct visual experiences across disciplines.",
-    body: "EN EDITIONS is a multidisciplinary creative communication practice uniting strategic thinking, art direction, design research, visual culture, creative production, and next-generation technology.",
+    lead: "We turn ideas into experience and aesthetics into impact. Every project is a single-edition issue.",
+    body: "EN EDITIONS is an independent creative communication company uniting strategy, art direction, design research, and emerging technology.",
     paragraphs: [
-      "EN EDITIONS is not a studio that merely crafts isolated graphics or social templates. It is a multidisciplinary creative communication structure bridging strategic thought, art direction, design research, visual culture, creative production, and emerging technology.",
-      "We build visual identities from the ground up, restructure existing communication architectures, transform original ideas into visual narratives, and develop projects holistically from early concept to final execution.",
-      "We unite art, design, and artificial intelligence within a hybrid production model. Through surrealist inquiry, experimental design, and creative workshops, we explore new territories of expression beyond conventional production.",
+      "Guided by semiotics, we build visual identities from the ground up, restructure communication systems, and direct projects holistically from concept to execution.",
+      "Uniting art, design, and AI in a hybrid production model, we explore new territories of expression through surrealist thought and experimental research.",
     ],
   },
   manifestoMedia: {
@@ -1014,37 +972,33 @@ export const EN_TRANSLATIONS: StudioTranslations = {
     ],
   },
   workshopResearch: {
-    kicker: "CREATIVE THOUGHT & EXPERIMENTAL LAB",
+    kicker: "CREATIVE LAB",
     title: "Workshop & Creative Research",
-    lead: "We do not confine our practice to commercial execution; we continuously investigate the nature of ideas, visual culture, and experimental production.",
-    body: "EN EDITIONS workshops are never conventional classes or training courses. They are collaborative creative research spaces and experiential laboratories where brands and multidisciplinary thinkers co-create outside habitual boundaries.",
-    ctaLabel: "Inquire About Workshop & Research Collaboration",
+    lead: "A beautiful image is not enough. We investigate ideas to craft lasting emotion.",
+    body: "EN EDITIONS workshops are never conventional courses—they are collaborative laboratories exploring new ways of seeing.",
+    ctaLabel: "Start Collaboration",
     whatsappMessage:
       "Hello EN EDITIONS by Eda, I would like to discuss a Workshop & Creative Research collaboration for our brand or team.",
     pillars: [
       {
         index: "01",
         title: "Surrealist Workshop Sessions",
-        description:
-          "Ideation laboratories that suspend literal visual habits—reimagining scale, material tension, and poetic metaphor for distinct brand worlds.",
+        description: "Ideation labs reimagining scale, material tension, and poetic metaphor.",
       },
       {
         index: "02",
-        title: "Experimental Visual Storytelling",
-        description:
-          "Investigating expressive languages beyond standard campaign formulas by intersecting physical objects, film, drawing, and typography.",
+        title: "Experimental Storytelling",
+        description: "Intersecting physical objects, film, drawing, and typography beyond campaign formulas.",
       },
       {
         index: "03",
-        title: "Art & AI Hybrid Synergy",
-        description:
-          "Bridging academic visual communication depth with generative AI workflows inside directed creative research experiments.",
+        title: "Art & AI Synergy",
+        description: "Academic visual communication depth paired with directed generative workflows.",
       },
       {
         index: "04",
-        title: "Visual Culture & Interdisciplinary Inquiry",
-        description:
-          "Semiotics-informed studies drawing from architecture, literature, and contemporary art to uncover durable cultural codes.",
+        title: "Visual Culture Research",
+        description: "Semiotics, architecture, and contemporary art translated into durable cultural codes.",
       },
     ],
   },
@@ -1094,20 +1048,20 @@ export const EN_TRANSLATIONS: StudioTranslations = {
   phoneGallery: {
     kicker: "Social Media Archive",
     title: "Curated Feed Presentations",
-    dragHint: "Swipe or drag across all 10 mobile feed productions; tap any frame to inspect full size",
+    dragHint: "Drag horizontally; tap to inspect.",
     closeLabel: "Close",
   },
   liveWebsites: {
     kicker: "Digital Selection",
     title: "Website",
-    dragHint: "Live opening-screen visual previews",
+    dragHint: "Live opening-screen previews",
   },
   packages: {
     kicker: "Collaboration Models",
     title: "Work Packages",
-    note: "Deliverable counts represent initial package scopes and adapt organically to your brand roadmap.",
+    note: "Baseline scopes that scale to your project goals.",
     scopeDisclaimer:
-      "Listed counts define baseline deliverables. Pricing is tailored per proposal; variable scopes including revision rounds, shoot days, ad spend, and community management are quoted separately.",
+      "Pricing is tailored per proposal. Revisions, shoot days, and media spend are quoted separately.",
     requestQuote: "Request Quote",
     detailToggleOpen: "View Scope",
     detailToggleClose: "Hide Scope",
@@ -1158,7 +1112,7 @@ export const EN_TRANSLATIONS: StudioTranslations = {
     name: "ENI",
     subtitle: "Studio Assistant",
     welcome:
-      "Hello, I am ENI. Ask me about EN EDITIONS' 14 creative practices, our Workshop & Creative Research lab, or compare our collaboration models.",
+      "Hello, I am ENI. Ask me about our services, work packages, or creative research lab.",
     starters: [
       "Explore your 14 creative disciplines",
       "What is Cultural Code & Trend Foresight?",
@@ -1214,7 +1168,7 @@ export const EN_TRANSLATIONS: StudioTranslations = {
     languagesLabel: "Languages",
     signature: "EN EDITIONS BY EDA",
     shortBio:
-      "An independent 360° creative studio by Eda Aybar — uniting academic roots in animation and visual communication design with multidisciplinary international brand direction.",
+      "EN EDITIONS is an independent 360° creative studio and agency by Eda Aybar. From Istanbul to the world.",
   },
   notFound: {
     code: "404",
@@ -1273,12 +1227,11 @@ export const AR_TRANSLATIONS: StudioTranslations = {
   },
   manifesto: {
     kicker: "البيان",
-    lead: "نحن لا نصمم فحسب؛ بل نبحث ونفكر ونصوغ المفاهيم ونتولى التوجيه الفني لنحوّل الأفكار إلى تجارب بصرية متفردة.",
-    body: "EN EDITIONS منظومة تواصل إبداعي متعددة التخصصات تجمع بين الفكر الاستراتيجي، التوجيه الفني، بحث التصميم، الثقافة البصرية، والتقنيات الحديثة.",
+    lead: "نحوّل الأفكار إلى تجربة، والجماليات إلى أثر. كل مشروع إصدار فريد.",
+    body: "EN EDITIONS منظومة تواصل إبداعي مستقلة تجمع الفكر الاستراتيجي والتوجيه الفني وأبحاث التصميم والتقنيات الحديثة.",
     paragraphs: [
-      "لا يقتصر دور EN EDITIONS على بناء الهوية البصرية أو تصميم محتوى التواصل الاجتماعي؛ بل هو هيكل تواصل إبداعي متعدد التخصصات يجمع الفكر الاستراتيجي، التوجيه الفني، أبحاث التصميم، الثقافة البصرية، الإنتاج الإبداعي والتقنيات الحديثة.",
-      "نبتكر الهويات البصرية من الصفر، نعيد هيكلة أنظمة التواصل القائمة، ونحوّل الأفكار إلى سرد بصري متكامل من المفهوم الأولي حتى التنفيذ.",
-      "نمزج الفن والتصميم والذكاء الاصطناعي في نموذج إنتاج هجين، ونستكشف عبر الفكر السريالي والتصميم التجريبي وورش البحث الإبداعية مساحات تعبير تتجاوز المألوف.",
+      "بمنهج سيميائي نصمم الهويات البصرية من الصفر، نعيد هيكلة أنظمة التواصل، وندير المشاريع من الفكرة حتى التنفيذ.",
+      "نمزج الفن والتصميم والذكاء الاصطناعي في نموذج إنتاج هجين يستكشف عبر التجريب والبحث مساحات تعبير تتجاوز المألوف.",
     ],
   },
   manifestoMedia: {
@@ -1327,10 +1280,10 @@ export const AR_TRANSLATIONS: StudioTranslations = {
     ],
   },
   workshopResearch: {
-    kicker: "الفكر الإبداعي ومختبر التجربة",
+    kicker: "المختبر الإبداعي",
     title: "ورشة العمل والبحث الإبداعي",
-    lead: "لا نحصر ممارستنا في التنفيذ التجاري فحسب؛ بل نستكشف طبيعة الفكرة والثقافة البصرية والتجريب الإبداعي باستمرار.",
-    body: "ليست ورش العمل في EN EDITIONS دورات تدريبية تقليدية، بل مساحات بحث إبداعي ومختبرات إنتاج جماعي تتجاوز القوالب المعتادة.",
+    lead: "لا تكفي الصورة الجميلة؛ نبحث في جوهر الفكرة لصناعة أثرٍ يبقى.",
+    body: "ورش العمل لدينا ليست دورات تدريبية، بل مختبرات بحث وتجريب جماعي.",
     ctaLabel: "بدء تعاون في ورشة العمل والبحث",
     whatsappMessage: "مرحباً EN EDITIONS، أود التواصل حول تعاون في مجال ورشة العمل والبحث الإبداعي.",
     pillars: [
@@ -1360,8 +1313,8 @@ export const AR_TRANSLATIONS: StudioTranslations = {
   packages: {
     kicker: "نماذج العمل",
     title: "باقات العمل",
-    note: "تمثل الأرقام نطاق البداية ويمكن تخصيصها وفق احتياج كل علامة.",
-    scopeDisclaimer: "التسعير يتم بناءً على عرض مخصص حسب المشروع؛ يتم تحديد جولات التعديل وأيام التصوير وإدارة المجتمع لاحقاً.",
+    note: "نطاق بداية مرن يتكيف مع أهداف مشروعك.",
+    scopeDisclaimer: "التسعير مخصص لكل عرض. تُحدد التعديلات وأيام التصوير بشكل منفصل.",
     requestQuote: "طلب عرض سعر",
     detailToggleOpen: "عرض التفاصيل",
     detailToggleClose: "إخفاء التفاصيل",
@@ -1411,7 +1364,7 @@ export const AR_TRANSLATIONS: StudioTranslations = {
   elin: {
     name: "ENI",
     subtitle: "مساعدة الاستوديو",
-    welcome: "مرحباً، أنا ENI. اسألني عن التخصصات الـ 14 لـ EN EDITIONS، أو مختبر ورش العمل والبحث الإبداعي، أو قارن باقاتنا.",
+    welcome: "مرحباً، أنا ENI. يمكنني مساعدتك حول خدماتنا وباقاتنا ومختبر البحث الإبداعي.",
     starters: [
       "استكشف التخصصات الـ 14 والباقات",
       "ما هي استشارات الرموز الثقافية واستشراف التوجهات؟",
@@ -1465,7 +1418,7 @@ export const AR_TRANSLATIONS: StudioTranslations = {
     connectLabel: "تواصل",
     languagesLabel: "اللغات",
     signature: "EN EDITIONS BY EDA",
-    shortBio: "استوديو إبداعي مستقل 360° أسسته إدا أيبار (Eda Aybar)؛ يجمع بين خلفية أكاديمية في الرسوم المتحركة وتصميم الاتصال المرئي مع التوجيه الإبداعي المعاصر.",
+    shortBio: "EN EDITIONS استوديو إبداعي مستقل 360° أسسته إدا أيبار (Eda Aybar). من إسطنبول إلى العالم.",
   },
   notFound: { code: "404", title: "الصفحة غير موجودة", description: "الرابط المطلوب غير متاح.", backHome: "العودة للرئيسية" },
 };

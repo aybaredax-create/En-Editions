@@ -34,7 +34,7 @@ export function InsightsView({
   if (!article) {
     return (
       <main className="flex-1 bg-[#CEC8BC] text-[#15161B]">
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20">
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-16 sm:py-24">
           <nav
             aria-label="Breadcrumb"
             className="flex flex-wrap items-center gap-2 text-[11px] tracking-[0.2em] uppercase text-[#15161B]/60 mb-8"

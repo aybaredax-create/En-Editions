@@ -37,14 +37,14 @@ export function WorkshopResearchSection({
       id="workshop-research"
       className="bg-[#161621] text-[#FAF6EE] border-t border-white/10"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-16 sm:py-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-20 sm:py-28">
         {/* Top Editorial Thesis Header */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.55 }}
-          className="grid lg:grid-cols-12 gap-8 lg:gap-14 pb-12 border-b border-white/12 items-start"
+          className="grid lg:grid-cols-12 gap-10 lg:gap-16 pb-14 border-b border-white/12 items-start"
         >
           <div className="lg:col-span-5 space-y-3">
             <p className="text-[10px] tracking-[0.32em] uppercase text-[#B81D2B] font-semibold">
@@ -66,7 +66,7 @@ export function WorkshopResearchSection({
         </motion.div>
 
         {/* Laboratory Pillars (4 Numbered Columns) + Original Visual Plates (Uncropped True Ratios) */}
-        <div className="mt-12 grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div className="mt-14 grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           <div className="lg:col-span-7 grid sm:grid-cols-2 gap-px bg-white/10 border border-white/10">
             {workshopResearch.pillars.map((pillar) => (
               <div

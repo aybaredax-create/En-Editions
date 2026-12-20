@@ -41,7 +41,7 @@ export function HeroAndManifesto({ t }: HeroAndManifestoProps) {
           >
             <BrandWordmark
               tone="light"
-              className="h-7 sm:h-9 w-auto mx-auto drop-shadow-[0_2px_16px_rgba(8,8,16,0.7)]"
+              className="h-8 sm:h-10 lg:h-12 w-auto mx-auto drop-shadow-[0_2px_16px_rgba(8,8,16,0.7)]"
               alt="EN EDITIONS"
             />
           </motion.div>
@@ -71,13 +71,13 @@ export function HeroAndManifesto({ t }: HeroAndManifestoProps) {
         id="manifesto"
         className="border-t border-white/10 bg-[#1D1C2A] text-[#F2EFE9]"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-16 sm:py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-20 sm:py-28 lg:py-32">
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.6 }}
-            className="grid lg:grid-cols-12 gap-8 lg:gap-14 items-start"
+            className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start"
           >
             <div className="lg:col-span-4 space-y-3">
               <h2 className="text-[11px] tracking-[0.34em] uppercase text-[#B81D2B] font-semibold">
@@ -88,16 +88,16 @@ export function HeroAndManifesto({ t }: HeroAndManifestoProps) {
               </p>
             </div>
 
-            <div className="lg:col-span-8 space-y-8">
-              <p className="font-editorial text-2xl sm:text-4xl leading-[1.24] text-[#FAF6EE] [text-wrap:pretty]">
+            <div className="lg:col-span-8 space-y-9">
+              <p className="font-editorial text-2xl sm:text-4xl leading-[1.22] text-[#FAF6EE] [text-wrap:pretty] max-w-2xl">
                 {t.manifesto.lead}
               </p>
 
-              <div className="grid sm:grid-cols-1 gap-5 border-t border-white/10 pt-7">
+              <div className="grid sm:grid-cols-1 gap-5 border-t border-white/10 pt-8">
                 {t.manifesto.paragraphs.map((para, idx) => (
                   <p
                     key={idx}
-                    className="text-sm sm:text-base leading-[1.78] text-[#E3DFEC]/82 max-w-3xl"
+                    className="text-sm sm:text-base leading-[1.8] text-[#E3DFEC]/82 max-w-2xl"
                   >
                     {para}
                   </p>

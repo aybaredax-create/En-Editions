@@ -185,7 +185,7 @@ export const LIVE_WEBSITES: LiveWebsitePreview[] = [
 export const MANIFESTO_MEDIA_ASSETS = {
   catalogue: {
     tr: {
-      pdfUrl: "/assets/aistudio/EN_EDITIONS_Katalog_2026_TR_5e08df01.pdf",
+      pdfUrl: "/assets/aistudio/EN_EDITIONS_Katalog_2026_TR_sade_v2_1451fe0d.pdf",
       coverUrl: "/assets/media/katalog_2026_tr_cover.jpg",
       downloadName: "EN_EDITIONS_Katalog_2026_TR.pdf",
     },

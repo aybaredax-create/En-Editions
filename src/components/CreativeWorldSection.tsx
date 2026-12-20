@@ -45,13 +45,13 @@ const SERVICE_GALLERIES: Record<string, PlateMedia[]> = {
   "marka-kimligi-gorsel-sistem": [
     {
       src: STUDIO_ASSETS.brandIdentity.guidelinesSpread,
-      alt: "Marka Kimliği — EN EDITIONS Brand Identity Guidelines & Typography System",
+      alt: "Marka Kimliği ve Tipografi Sistemi",
       contain: true,
       aspectClass: "aspect-square",
     },
     {
       src: STUDIO_ASSETS.visualSystem.modularSpread,
-      alt: "Görsel Sistem Tasarımı — Modular Grid & Editorial Visual System",
+      alt: "Modüler Görsel Sistem Tasarımı",
       contain: true,
       aspectClass: "aspect-square",
     },
@@ -59,81 +59,81 @@ const SERVICE_GALLERIES: Record<string, PlateMedia[]> = {
   "sanat-yonetimi-yaratici-yonlendirme": [
     {
       src: STUDIO_ASSETS.artDirection.coutureTableau,
-      alt: "Sanat Yönetimi — Işık ve Kompozisyon",
+      alt: "Sanat Yönetimi, Işık ve Kompozisyon",
       contain: true,
     },
     {
       src: STUDIO_ASSETS.artDirection.moodboard,
-      alt: "Editoryal Sanat Yönetimi ve Yaratıcı Yönlendirme",
+      alt: "Editoryal Yaratıcı Yönlendirme",
     },
   ],
   "kampanya-konsepti-produksiyon": [
     {
       src: STUDIO_ASSETS.photoVideoProduction.cinemaSet,
-      alt: "Kampanya Konsepti ve Prodüksiyon Seti",
+      alt: "Kampanya ve Prodüksiyon Seti",
     },
     {
       src: STUDIO_ASSETS.photoVideoProduction.cameraPhotographer,
-      alt: "Gerçek Kamera Stüdyo ve Lokasyon Çekimi",
+      alt: "Stüdyo ve Lokasyon Çekimi",
     },
     {
       src: STUDIO_ASSETS.creativeDirection.storyboard,
-      alt: "Kampanya Konsepti ve Storyboard Kurgusu",
+      alt: "Kampanya Storyboard Kurgusu",
     },
   ],
   "instagram-profil-kurgusu": [
     {
       src: STUDIO_ASSETS.socialManagement.strategyFlatlay,
-      alt: "Instagram Profil Kurgusu ve Dijital İletişim Stratejisi",
+      alt: "Instagram Profil Kurgusu",
     },
   ],
   "sosyal-medya-gorsel-tasarimi": [
     {
       src: STUDIO_ASSETS.creativeDirection.conceptStaging,
-      alt: "Özgün Sosyal Medya Görsel Tasarımı",
+      alt: "Sosyal Medya Görsel Tasarımı",
     },
   ],
   "illustrasyon-kapak-tasarimi": [
     {
       src: STUDIO_ASSETS.selectedWork.parisianConcierge,
-      alt: "Özel İllüstrasyon ve Editoryal Kapak Tasarımı",
+      alt: "İllüstrasyon ve Kapak Tasarımı",
       contain: true,
     },
     {
       src: STUDIO_ASSETS.animationCgi.streetTrolley2D,
-      alt: "El Çizimi Karakter ve Sahne İllüstrasyonu",
+      alt: "El Çizimi Sahne İllüstrasyonu",
       contain: true,
     },
   ],
   "stop-motion-animasyon": [
     {
       src: STUDIO_ASSETS.stopMotion.behindScenesRig,
-      alt: "Stop Motion Kamera Rig Kurulumu ve Masaüstü Set",
+      alt: "Stop Motion Kamera Kurulumu",
     },
     {
       src: STUDIO_ASSETS.stopMotion.frameMotionStudy,
-      alt: "Kare Kare Fiziksel Stop Motion Çekimi",
+      alt: "Kare Kare Stop Motion Çekimi",
     },
     {
       src: STUDIO_ASSETS.animationCgi.cabrio2D,
-      alt: "2D Hareketli Animasyon Sahnesi",
+      alt: "2D Animasyon Sahnesi",
       contain: true,
     },
   ],
   "yapay-zeka-gorsel-uretim": [
     {
       src: STUDIO_ASSETS.aiModels.emeraldWindowPortrait,
-      alt: "Yapay Zekâ Moda Portre — Sanat Yönetimi",
+      alt: "Yapay Zekâ Moda Portresi",
       contain: true,
     },
     {
       src: STUDIO_ASSETS.aiModels.monochromeCloseBeauty,
-      alt: "Yapay Zekâ Monokrom Güzellik Portresi",
+      alt: "Monokrom Güzellik Portresi",
       contain: true,
     },
     {
       src: STUDIO_ASSETS.aiModels.monochromeBoucleEditorial,
-      alt: "Yapay Zekâ Moda Lookbook Çalışması",
+      alt: "Yapay Zekâ Moda Lookbook",
       contain: true,
     },
     {
@@ -145,54 +145,54 @@ const SERVICE_GALLERIES: Record<string, PlateMedia[]> = {
   "katalog-editoryal-tasarim": [
     {
       src: STUDIO_ASSETS.editorialDesign.hardcoverSpread,
-      alt: "Katalog, Marka Kitabı ve Editoryal Baskı Tasarımı",
+      alt: "Katalog ve Editoryal Tasarım",
     },
     {
       src: STUDIO_ASSETS.editorialDesign.catalogueCoverTr,
-      alt: "EN EDITIONS Katalog 2026 Editoryal Tasarım",
+      alt: "EN EDITIONS Katalog 2026",
       contain: true,
     },
   ],
   "web-tasarimi-dijital-deneyim": [
     {
       src: STUDIO_ASSETS.digitalDesign.darkShowcaseMonitor,
-      alt: "Minimalist Web Tasarımı ve Dijital Deneyim",
+      alt: "Web Tasarımı ve Dijital Deneyim",
     },
   ],
   "yapay-zeka-cgi-icerik-aboneligi": [
     {
       src: STUDIO_ASSETS.animationCgi.cgiPerfumeWaves,
-      alt: "Aylık Yapay Zekâ ve CGI Ürün Görselleri",
+      alt: "Yapay Zekâ ve CGI Ürün Görselleri",
     },
     {
       src: STUDIO_ASSETS.aiSubscription.stonewareVessels,
-      alt: "Süreklilik Taşıyan CGI ve Ürün İçerik Aboneliği",
+      alt: "Aylık CGI İçerik Aboneliği",
     },
   ],
   "yapay-zeka-kampanya-filmi": [
     {
       src: STUDIO_ASSETS.aiCampaignFilm.showreelStill,
-      alt: "Yapay Zekâ Destekli Sinematik Kampanya Filmi",
+      alt: "Yapay Zekâ Kampanya Filmi",
     },
     {
       src: STUDIO_ASSETS.photoVideoProduction.cinemaFrame,
-      alt: "Hibrit Kampanya Filmi Sahne Kurgusu",
+      alt: "Hibrit Kampanya Sahne Kurgusu",
     },
   ],
   "kulturel-kod-trend-ongoru": [
     {
       src: STUDIO_ASSETS.culturalCodes.pearlRibbonSculpture,
-      alt: "Göstergebilim Temelli Kültürel Kod ve Sembol Analizi",
+      alt: "Kültürel Kod ve Sembol Analizi",
     },
   ],
   "luks-gayrimenkul-otel-gorsellestirme": [
     {
       src: STUDIO_ASSETS.luxuryRealEstate.fairmontResidence,
-      alt: "Lüks Gayrimenkul ve Otel Lansman Görselleştirme",
+      alt: "Lüks Gayrimenkul ve Otel Görselleştirme",
     },
     {
       src: STUDIO_ASSETS.photoVideoProduction.architecture,
-      alt: "Mekân Atmosferi ve Mimari Işık Etüdü",
+      alt: "Mimari Işık ve Atmosfer",
     },
   ],
 };
@@ -317,9 +317,9 @@ export function CreativeWorldSection({
       id="creative-world"
       className="bg-[#CEC8BC] text-[#15161B] border-y border-white/10"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-16 sm:py-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-20 sm:py-28">
         {/* Preserved Smoked Editorial Newspaper Broadsheet Header */}
-        <div className="border-b-2 border-[#15161B] pb-6 mb-10 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+        <div className="border-b-2 border-[#15161B] pb-7 mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
           <div className="space-y-2">
             <p className="text-[10px] tracking-[0.3em] uppercase text-[#B81D2B] font-semibold">
               {t.creativeWorld.kicker}
@@ -344,7 +344,7 @@ export function CreativeWorldSection({
               <article
                 key={service.id}
                 onClick={() => onSelectService(service.id)}
-                className={`group cursor-pointer p-6 sm:p-8 border-b border-[#15161B]/20 transition-colors ${
+                className={`group cursor-pointer p-7 sm:p-9 border-b border-[#15161B]/20 transition-colors ${
                   idx % 2 === 1 ? "md:border-s md:border-[#15161B]/20" : ""
                 } ${
                   service.featured ? "border-s-2 border-s-[#B81D2B]" : ""
@@ -412,9 +412,9 @@ export function CreativeWorldSection({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.25 }}
-            className="mt-10 pt-10 border-t-2 border-[#15161B]"
+            className="mt-12 pt-12 border-t-2 border-[#15161B]"
           >
-            <div className="grid lg:grid-cols-12 gap-8 items-start">
+            <div className="grid lg:grid-cols-12 gap-10 items-start">
               <div className="lg:col-span-5 space-y-4">
                 <span className="font-mono-code text-xs text-[#B81D2B]">
                   {activeService.index} / {activeService.editionColumn}

@@ -78,10 +78,10 @@ export function SelectedWorkSection({
   return (
     <section
       id="selected-work"
-      className="bg-[#1D1C2A] text-[#FAF6EE] py-16 lg:py-24 border-t border-white/10"
+      className="bg-[#1D1C2A] text-[#FAF6EE] py-20 lg:py-28 border-t border-white/10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-white/15">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-10 border-b border-white/15">
           <div>
             <p className="text-[10px] tracking-[0.3em] text-[#C4B3D6] uppercase font-semibold mb-2">
               {t.selectedWork.kicker}
@@ -102,7 +102,7 @@ export function SelectedWorkSection({
             return (
               <article
                 key={item.id}
-                className={`py-8 flex flex-col ${
+                className={`py-10 flex flex-col ${
                   idx > 0 ? "border-t sm:border-t-0 lg:border-s border-white/12" : ""
                 } ${idx % 2 === 1 ? "sm:ps-6 lg:ps-5" : "sm:pe-6 lg:pe-5"} ${
                   idx > 0 && idx < 3 ? "lg:px-5" : ""

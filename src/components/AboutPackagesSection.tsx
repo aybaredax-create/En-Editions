@@ -42,11 +42,11 @@ export function AboutPackagesSection({
   return (
     <section
       id="packages"
-      className="bg-[#FAF6EE] text-[#161621] py-20 lg:py-28 border-t border-[#161621]/10"
+      className="bg-[#FAF6EE] text-[#161621] py-24 lg:py-32 border-t border-[#161621]/10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
         {/* Clean Editorial Heading on Preserved Cream Canvas */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-[#161621]/15">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-12 border-b border-[#161621]/15">
           <div>
             <p className="text-[10px] tracking-[0.3em] text-[#B81D2B] uppercase font-semibold mb-2">
               {t.packages.kicker}
@@ -62,7 +62,7 @@ export function AboutPackagesSection({
         </div>
 
         {/* 6 Clean, Open, Unhidden Editorial Package Cards in #161621 Family */}
-        <div className="pt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="pt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
           {t.packages.tiers.map((pkg) => {
             const isFeatured = Boolean(pkg.featured);
 

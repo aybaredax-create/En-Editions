@@ -50,12 +50,11 @@ export const FR_TRANSLATIONS: StudioTranslations = {
   },
   manifesto: {
     kicker: "MANIFESTE",
-    lead: "Nous ne faisons pas que concevoir. Nous cherchons, pensons, conceptualisons, assurons la direction artistique et traduisons les idées en expériences visuelles singulières.",
-    body: "EN EDITIONS est une structure de communication créative pluridisciplinaire réunissant pensée stratégique, direction artistique, recherche en design, culture visuelle et technologies émergentes.",
+    lead: "Nous transformons les idées en expériences et l’esthétique en impact. Chaque projet est une édition unique.",
+    body: "EN EDITIONS réunit pensée stratégique, direction artistique, recherche en design et technologies émergentes.",
     paragraphs: [
-      "EN EDITIONS n’est pas une structure qui se limite à dessiner des identités graphiques ou des contenus sociaux isolés. C’est une maison de communication créative pluridisciplinaire articulant pensée stratégique, direction artistique, recherche en design, culture visuelle, production créative et technologies de nouvelle génération.",
-      "Nous bâtissons des identités visuelles ex nihilo, restructurons les systèmes de communication existants, transformons les idées créatives en récits visuels et accompagnons chaque projet de l’amorce conceptuelle jusqu’au déploiement.",
-      "Nous unissons art, design et intelligence artificielle dans un modèle de production hybride. Par la pensée surréaliste, le design expérimental et nos workshops créatifs, nous explorons de nouveaux territoires d’expression au-delà des modes de production conventionnels.",
+      "Guidés par la sémiotique, nous bâtissons des identités visuelles ex nihilo, restructurons la communication et pilotons chaque projet du concept à l’exécution.",
+      "Art, design et IA s’unissent dans un modèle hybride qui explore de nouveaux langages par le surréalisme et la recherche expérimentale.",
     ],
   },
   manifestoMedia: {
@@ -198,12 +197,11 @@ export const DE_TRANSLATIONS: StudioTranslations = {
   hero: { studioTagline: "EN EDITIONS by Eda / 360° Kreativstudio", headline: "Wir gestalten jenseits des Sichtbaren.", servicesLine: "Multidisziplinäres Kreativstudio für strategisches Denken, Artdirektion, Designforschung, visuelle Kultur und Technologie." },
   manifesto: {
     kicker: "MANIFEST",
-    lead: "Wir gestalten nicht nur. Wir forschen, denken, konzeptualisieren, übernehmen die Artdirektion und übersetzen Ideen in eigenständige visuelle Erfahrungen.",
-    body: "EN EDITIONS verbindet strategisches Denken, Art Direction, Designforschung, visuelle Kultur, kreative Produktion und neue Technologien unter einem multidisziplinären Dach.",
+    lead: "Wir verwandeln Ideen in Erfahrung und Ästhetik in Wirkung. Jedes Projekt ist eine Einzelausgabe.",
+    body: "EN EDITIONS verbindet strategisches Denken, Artdirektion, Designforschung und neue Technologien.",
     paragraphs: [
-      "EN EDITIONS ist keine Struktur, die lediglich visuelle Identitäten oder Social-Media-Grafiken liefert. Als multidisziplinäre Kreativagentur verbinden wir strategisches Denken, Artdirektion, Designforschung, visuelle Kultur, kreative Produktion und Zukunftstechnologien.",
-      "Wir entwickeln Markenidentitäten von Grund auf neu, strukturieren bestehende Kommunikationssysteme um, verwandeln kreative Ideen in visuelle Erzählungen und begleiten Projekte ganzheitlich vom Konzept bis zur Umsetzung.",
-      "Kunst, Design und künstliche Intelligenz greifen bei uns in einem hybriden Produktionsmodell ineinander. Durch surrealistische Denkansätze, experimentelles Design und kreative Workshops erschließen wir Ausdrucksräume jenseits gewohnter Muster.",
+      "Semiotisch fundiert entwickeln wir Markenidentitäten von Grund auf, strukturieren Kommunikation neu und führen Projekte vom Konzept bis zur Umsetzung.",
+      "Kunst, Design und KI verschmelzen in einem hybriden Modell zu Ausdrucksräumen jenseits gewohnter Muster.",
     ],
   },
   manifestoMedia: {
@@ -313,12 +311,11 @@ export const ES_TRANSLATIONS: StudioTranslations = {
   hero: { studioTagline: "EN EDITIONS by Eda / Estudio Creativo 360°", headline: "Diseñamos más allá de lo visible.", servicesLine: "Estudio creativo multidisciplinar que une estrategia, dirección de arte, investigación en diseño, cultura visual y tecnología." },
   manifesto: {
     kicker: "MANIFIESTO",
-    lead: "No nos limitamos a diseñar. Investigamos, pensamos, conceptualizamos, asumimos la dirección de arte y transformamos las ideas en experiencias visuales singulares.",
-    body: "EN EDITIONS es una estructura multidisciplinar de comunicación creativa que reúne pensamiento estratégico, dirección artística, investigación en diseño, cultura visual y nuevas tecnologías.",
+    lead: "Convertimos ideas en experiencia y estética en impacto. Cada proyecto es una edición única.",
+    body: "EN EDITIONS une pensamiento estratégico, dirección de arte, investigación en diseño y nuevas tecnologías.",
     paragraphs: [
-      "EN EDITIONS no es únicamente un estudio que diseña identidades visuales o piezas para redes sociales. Es una estructura multidisciplinar de comunicación creativa que articula pensamiento estratégico, dirección de arte, investigación en diseño, cultura visual, producción creativa y tecnologías emergentes.",
-      "Construimos identidades visuales desde cero, reestructuramos sistemas de comunicación existentes, convertimos ideas en relatos visuales y desarrollamos proyectos de forma integral desde el concepto hasta la ejecución.",
-      "Unimos arte, diseño e inteligencia artificial mediante un modelo híbrido de producción. A través del pensamiento surrealista, el diseño experimental y nuestros workshops creativos exploramos nuevos territorios de expresión más allá de lo convencional.",
+      "Desde una mirada semiótica creamos identidades visuales desde cero, reestructuramos sistemas de comunicación y dirigimos proyectos del concepto a la ejecución.",
+      "Arte, diseño e IA convergen en un modelo híbrido que abre nuevos territorios expresivos mediante el pensamiento surrealista y la experimentación.",
     ],
   },
   manifestoMedia: {
@@ -428,12 +425,11 @@ export const IT_TRANSLATIONS: StudioTranslations = {
   hero: { studioTagline: "EN EDITIONS by Eda / Studio Creativo 360°", headline: "Progettiamo oltre ciò che appare.", servicesLine: "Studio creativo multidisciplinare che unisce pensiero strategico, art direction, ricerca, cultura visiva e nuove tecnologie." },
   manifesto: {
     kicker: "MANIFESTO",
-    lead: "Non ci limitiamo a progettare. Ricerchiamo, pensiamo, concettualizziamo, assumiamo la direzione artistica e trasformiamo le idee in esperienze visive originali.",
-    body: "EN EDITIONS è una struttura multidisciplinare di comunicazione creativa che unisce pensiero strategico, art direction, ricerca nel design, cultura visiva e tecnologie emergenti.",
+    lead: "Trasformiamo le idee in esperienza e l’estetica in impatto. Ogni progetto è un’edizione unica.",
+    body: "EN EDITIONS unisce pensiero strategico, art direction, ricerca nel design e tecnologie emergenti.",
     paragraphs: [
-      "EN EDITIONS non è semplicemente uno studio dedicato a identità grafiche o contenuti social. È una realtà multidisciplinare di comunicazione creativa che integra pensiero strategico, direzione artistica, ricerca sul design, cultura visiva, produzione creativa e tecnologie di nuova generazione.",
-      "Costruiamo identità visive da zero, ristrutturiamo sistemi di comunicazione esistenti, traduciamo idee creative in narrazioni visive e sviluppiamo ogni progetto in modo olistico dall’idea iniziale alla realizzazione.",
-      "Uniamo arte, design e intelligenza artificiale attraverso un modello produttivo ibrido. Con il pensiero surrealista, il design sperimentale e i nostri workshop creativi esploriamo nuovi territori espressivi oltre gli schemi convenzionali.",
+      "Con approccio semiotico costruiamo identità visive da zero, ristrutturiamo sistemi di comunicazione e guidiamo i progetti dal concept alla realizzazione.",
+      "Arte, design e AI si fondono in un modello ibrido che esplora nuovi linguaggi attraverso pensiero surrealista e ricerca sperimentale.",
     ],
   },
   manifestoMedia: {
